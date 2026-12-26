@@ -283,6 +283,8 @@
       }).filter(Boolean);
     }
     function titoloVideo(v) { return testo(trad(v.raw, "titolo")); }
+    function notaVideo(v) { return testo(trad(v.raw, "nota")); }
+    function testoVideo(v) { return lista(trad(v.raw, "testo")); }
 
     /* Un file da scaricare: { file: "/scarica/...pdf", testo: "scarica ...", testo_en: "download ..." } */
     function scaricaDati(s) {
@@ -356,6 +358,7 @@
         anteprime: lista(p.anteprime).map(relativo),
         video: videoLista(p.video),
         immagini: immagini,
+        sequenza: testo(p.presentazione) === "sequenza" && immagini.length > 1,
         scarica: scaricaDati(p.scarica),
         libri: libri
       };
@@ -1139,9 +1142,14 @@
 
     function lettore(voce, p) {
       var v = riconosciVideo(voce.file);
-      var titolo = titoloVideo(voce);
+      var titolo = titoloVideo(voce), notaV = notaVideo(voce), righeV = testoVideo(voce);
       var cornice = el("div", { class: "video__cornice" });
-      var figura = el("figure", { class: "video" }, [cornice]);
+      /* titolo, nota e testo stanno sopra il video a cui si riferiscono */
+      var testaV = titolo || notaV || righeV.length ? el("header", { class: "video__testa" }, [
+        titolo ? el("h2", { class: "video__titolo", text: titolo }) : null,
+        notaV ? el("p", { class: "video__sottotitolo", text: notaV }) : null
+      ].concat(righeV.map(function (x) { return el("p", { class: "video__testo", text: x }); })).filter(Boolean)) : null;
+      var figura = el("figure", { class: "video" }, [testaV, cornice].filter(Boolean));
       /* nessun video supera l'85% dell'altezza dello schermo */
       function proporzione(x) {
         cornice.style.aspectRatio = String(x);
@@ -1151,7 +1159,6 @@
       var r = rapporto(voce.formato);
       if (r) proporzione(r);
       var didascalia = [];
-      if (titolo) didascalia.push(el("span", { class: "video__titolo", text: titolo }));
 
       if (v.tipo === "file") {
         var video = el("video", { controls: true, playsinline: true, preload: "metadata", poster: voce.anteprima || p.copertina || null });
@@ -1216,6 +1223,85 @@
         }
         box.appendChild(b);
       });
+      return box;
+    }
+
+    /* ---------- sequenza ----------
+       Le fotografie appese in fila, come su una parete: quella al centro è in piena luce,
+       le altre restano in penombra. Si scorre col dito, con le frecce o cliccando su quella accanto;
+       un clic su quella al centro la apre a tutto schermo. */
+    function sequenza(p) {
+      var titolo = titoloDi(p), n = p.immagini.length, qui = 0, meta = -1, arrivo = 0;
+      var note = testo(trad(p.raw, "didascalie")).split(/\n+/).map(testo);
+      var pezzi = p.immagini.map(function (src, i) {
+        var img = seManca(el("img", { src: src, alt: titolo + ", " + (note[i] || t("immagine") + " " + (i + 1)), loading: i < 3 ? "eager" : "lazy", decoding: "async", draggable: "false" }));
+        return el("button", { class: "sequenza__pezzo", type: "button", "aria-label": t("apriImmagine", { n: i + 1, m: n }) }, [img]);
+      });
+      var fila = el("div", { class: "sequenza__fila", tabindex: "-1" }, pezzi);
+      var conta = el("span", { class: "sequenza__conta" });
+      var nota = el("span", { class: "sequenza__didascalia" });
+      var indietro = el("button", { class: "sequenza__freccia", type: "button", "aria-label": t("immPrec") }, [el("span", { "aria-hidden": "true", text: "←" })]);
+      var avanti = el("button", { class: "sequenza__freccia", type: "button", "aria-label": t("immSucc") }, [el("span", { "aria-hidden": "true", text: "→" })]);
+      function segna(i) {
+        qui = i;
+        pezzi.forEach(function (b, k) {
+          b.classList.toggle("sequenza__pezzo--qui", k === i);
+          if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+        });
+        conta.textContent = due(i + 1) + " / " + due(n);
+        nota.textContent = note[i] || "";
+        indietro.disabled = i === 0;
+        avanti.disabled = i === n - 1;
+      }
+      /* Il punto guardato scorre insieme alla fila: parte dal centro della prima immagine e arriva
+         al centro dell'ultima, così la parete resta sempre piena, anche agli estremi. */
+      function mezzo(b) { return b.offsetLeft + b.offsetWidth / 2; }
+      function corsa() {
+        return { max: Math.max(1, fila.scrollWidth - fila.clientWidth), da: mezzo(pezzi[0]), a: mezzo(pezzi[n - 1]) };
+      }
+      function vaiA(i) {
+        i = Math.max(0, Math.min(n - 1, i));
+        var c = corsa();
+        meta = i;
+        clearTimeout(arrivo); arrivo = setTimeout(function () { meta = -1; }, 900);
+        fila.scrollTo({ left: c.max * (mezzo(pezzi[i]) - c.da) / Math.max(1, c.a - c.da), behavior: calma ? "auto" : "smooth" });
+        segna(i);
+      }
+      function centro() {
+        var c = corsa(), punto = c.da + (c.a - c.da) * fila.scrollLeft / c.max, m = 0, d = Infinity;
+        pezzi.forEach(function (b, k) {
+          var x = Math.abs(mezzo(b) - punto);
+          if (x < d) { d = x; m = k; }
+        });
+        if (meta >= 0) { if (m === meta) meta = -1; return; }   // durante lo scorrimento comandato resta accesa la meta
+        if (m !== qui) segna(m);
+      }
+      /* a mano ferma la fila si assesta sull'immagine scelta */
+      var posa = 0, tocco = false;
+      function assesta() { clearTimeout(posa); if (!tocco) posa = setTimeout(function () { vaiA(qui); }, 180); }
+      var attesa = 0;
+      fila.addEventListener("touchstart", function () { tocco = true; meta = -1; clearTimeout(posa); }, { passive: true });
+      ["touchend", "touchcancel"].forEach(function (x) { fila.addEventListener(x, function () { tocco = false; assesta(); }, { passive: true }); });
+      fila.addEventListener("wheel", function () { meta = -1; }, { passive: true });
+      fila.addEventListener("scroll", function () {
+        if (meta < 0) assesta();
+        if (attesa) return;
+        attesa = requestAnimationFrame(function () { attesa = 0; centro(); });
+      }, { passive: true });
+      pezzi.forEach(function (b, i) {
+        b.addEventListener("click", function () { if (i === qui) apriLightbox(p, i, b); else vaiA(i); });
+      });
+      indietro.addEventListener("click", function () { vaiA(qui - 1); });
+      avanti.addEventListener("click", function () { vaiA(qui + 1); });
+      var box = el("section", { class: "sequenza", "aria-label": t("immaginiLavoro") }, [
+        fila,
+        el("div", { class: "sequenza__piede" }, [conta, nota, el("span", { class: "sequenza__comandi" }, [indietro, avanti])])
+      ]);
+      box.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); vaiA(qui + 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); vaiA(qui - 1); }
+      });
+      segna(0);
       return box;
     }
 
@@ -1546,7 +1632,7 @@
       ].filter(Boolean);
       var materiali = [p.video.length ? el("div", { class: "lavoro__video" }, p.video.map(function (v) { return lettore(v, p); })) : null]
         .concat(p.libri.map(libro))
-        .concat([p.immagini.length ? galleria(p) : null])
+        .concat([p.immagini.length && !p.sequenza ? galleria(p) : null])
         .filter(Boolean);
 
       box.appendChild(el("article", { class: "lavoro pagina" }, [
@@ -1559,6 +1645,7 @@
           el("h1", { class: "lavoro__titolo", text: titoloDi(p) }),
           breveL ? el("p", { class: "lavoro__breve", text: breveL }) : null
         ]),
+        p.sequenza ? sequenza(p) : null,
         el("div", { class: "lavoro__corpo" + (materiali.length ? "" : " lavoro__corpo--testo") }, [
           colonna.length ? el("div", { class: "lavoro__colonna" }, colonna) : null,
           materiali.length ? el("div", { class: "lavoro__materiali" }, materiali) : null

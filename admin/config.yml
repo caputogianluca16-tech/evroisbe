@@ -126,10 +126,28 @@ singletons:
                 label: Titolo del video
                 widget: string
                 required: false
-                hint: Facoltativo, compare sotto il video.
+                hint: Facoltativo, compare sopra il video.
               - name: titolo_en
                 label: 🇬🇧 Titolo del video in inglese
                 widget: string
+                required: false
+              - name: nota
+                label: Riga sotto il titolo
+                widget: string
+                required: false
+                hint: Facoltativa, per esempio titolo originale e durata.
+              - name: nota_en
+                label: 🇬🇧 Riga sotto il titolo in inglese
+                widget: string
+                required: false
+              - name: testo
+                label: Testo del video
+                widget: text
+                required: false
+                hint: Facoltativo. Compare sopra il video, sotto il titolo.
+              - name: testo_en
+                label: 🇬🇧 Testo del video in inglese
+                widget: text
                 required: false
               - name: anteprima
                 label: Immagine prima del play
@@ -179,6 +197,10 @@ singletons:
                 label: Crediti in inglese
                 widget: string
                 required: false
+              - name: didascalie
+                label: Didascalie della sequenza in inglese
+                widget: text
+                required: false
           - name: immagini
             label: 📷 Immagini
             widget: image
@@ -186,6 +208,17 @@ singletons:
             required: false
             choose_url: false
             hint: Compaiono nell'ordine in cui sono qui; si aprono a schermo intero con un clic. Se la prima è orizzontale, occupa tutta la larghezza.
+          - name: presentazione
+            label: 🎞️ Come si vedono le immagini
+            widget: select
+            required: false
+            options: [griglia, sequenza]
+            hint: "«sequenza» le mette in fila su fondo nero, grandi, una al centro per volta: adatta alle fotografie. Se lo lasci vuoto vale «griglia»."
+          - name: didascalie
+            label: Didascalie della sequenza
+            widget: text
+            required: false
+            hint: Facoltative. Una riga per immagine, nello stesso ordine.
           - name: scarica
             label: 📄 File da scaricare
             widget: object
