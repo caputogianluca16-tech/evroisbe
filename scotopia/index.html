@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Scotopia, la stanza | Gianluca Caputo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Bozzetto interattivo di Scotopia, progetto di ricerca di Gianluca Caputo. Si cammina in una stanza: se qualcuno si muove la illuminano due fari bianchi, se tutti si fermano una parete si accende di rosso.">
+<link rel="canonical" href="https://evroisbe.com/scotopia/">
+<meta property="og:type" content="website"><meta property="og:title" content="Scotopia, la stanza"><meta property="og:description" content="Bozzetto interattivo di un progetto di ricerca di Gianluca Caputo."><meta property="og:url" content="https://evroisbe.com/scotopia/"><meta property="og:image" content="https://evroisbe.com/scotopia/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(lib/jost-latin-400-normal.woff2) format("woff2")}@font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(lib/jost-latin-500-normal.woff2) format("woff2")}@font-face{font-family:Jost;font-weight:600;font-display:swap;src:url(lib/jost-latin-600-normal.woff2) format("woff2")}</style>
+<style>
+:root{color-scheme:dark;--nero:#050404;--ink:#f1ece6;--tenue:#a79f97;--rosso:#ff2416;--penna:#100e11;--carta:#f3f1ea}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:var(--carta);color:var(--ink);font:17px/1.5 Jost,"Century Gothic",Futura,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--rosso);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas#c:active{cursor:grabbing}
+</style></head><body>
+<canvas id="c" aria-label="La stanza in tre dimensioni"></canvas>
+
+<style>
+#foto{position:fixed;left:0;top:0;transform-origin:0 0;pointer-events:none;max-width:none}
+#linee{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;color:#f6f1ea}
+#linee path{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:traccia .5s ease-out forwards;filter:drop-shadow(0 0 3px #0008)}
+@keyframes traccia{to{stroke-dashoffset:0}}
+#etichette{position:fixed;inset:0;pointer-events:none;color:#f6f1ea}
+.et{position:absolute;left:0;top:0;min-height:0;padding:0;pointer-events:auto;filter:drop-shadow(0 0 4px #000a);animation:scrive .55s ease-out both}
+.et::after{content:"";position:absolute;inset:-12px}
+.et[data-en]:not([data-en=""])::before{content:attr(data-en);position:absolute;left:50%;bottom:calc(100% + 1px);transform:translateX(-50%);white-space:nowrap;font-size:14px;line-height:1.2;font-weight:500;letter-spacing:.01em}
+.et i{position:absolute;inset:0;background:currentColor;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+.et:hover{color:#ff8d80}
+@keyframes scrive{from{clip-path:inset(-30px 100% -20px -90px)}to{clip-path:inset(-30px -90px -20px -90px)}}
+.carta #linee,.carta #etichette{color:var(--penna)}.carta .et,.carta #linee path{filter:none}.carta .et:hover{color:#c02a4c}
+</style>
+<img id="foto" alt="" hidden>
+<svg id="linee" aria-hidden="true"></svg>
+<div id="etichette"></div>
+
+<style>
+#avvio{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:max(24px,env(safe-area-inset-top)) max(28px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left));color:var(--penna);background:linear-gradient(80deg,#f3f1eaf5 8%,#f3f1eab0 34%,#f3f1ea00 58%);transition:opacity .7s;pointer-events:none}
+#avvio>*{pointer-events:auto}#avvio.via{opacity:0}#avvio.via>*{pointer-events:none}
+#avvio h1{margin:0;font-weight:500;font-size:clamp(46px,8.4vw,104px);line-height:.95;letter-spacing:-.02em}
+#avvio p{margin:0;max-width:27em}
+#avvio .b{display:flex;flex-wrap:wrap;gap:10px;max-width:640px}
+.pieno{background:var(--rosso);color:#0a0000;font-weight:600;padding:0 28px;min-height:52px}
+.vuoto{border:1px solid #100e11;background:#f3f1eacc;padding:0 20px;min-height:52px}.vuoto:hover{background:var(--penna);color:var(--carta)}
+#avvio button:disabled{opacity:.55;cursor:default}
+#avvio small{color:#55504e;font-size:14px;max-width:42em}#avvio .lin{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex}#avvio .lin button{min-width:44px;color:#55504e;font-size:17px}#avvio .lin button[aria-pressed=true]{color:var(--penna);text-decoration:underline;text-decoration-color:var(--rosso);text-decoration-thickness:2px;text-underline-offset:5px}#avvio .firma{font-size:15px;color:#55504e;max-width:none}#avvio .firma a{color:var(--penna);text-underline-offset:3px;display:inline-block;padding:6px 0}
+#barra{height:2px;width:min(320px,70vw);background:#100e1126}#barra i{display:block;height:100%;width:0;background:var(--rosso)}
+@media(max-width:640px){#avvio{background:linear-gradient(#f3f1ea00 20%,#f3f1eaf2 56%)}}
+</style>
+<section id="avvio">
+<div class="lin" role="group" aria-label="Lingua / Language"><button data-lingua="it" lang="it" aria-pressed="true">it</button><button data-lingua="en" lang="en" aria-pressed="false">en</button></div>
+<h1>Scotopia</h1>
+<p>Una stanza di cemento, pochi mobili di casa, altre persone. Entra, cammina, poi prova a stare fermo. Chi sceglie di restare a guardare non può più entrare.</p>
+<div id="barra"><i></i></div>
+<div class="b"><button class="pieno" id="entra" disabled>Carico la stanza…</button><button class="vuoto" id="resta" disabled>Resta a guardare</button><button class="vuoto" id="guarda" disabled>Segui la visita</button><button class="vuoto" id="fogli" disabled>Parti dagli schizzi</button></div>
+<small>Meglio con le cuffie e lo schermo luminoso. È un bozzetto: i visitatori sono simulati e i tempi sono più corti di quelli veri. La luce passa dal bianco a un rosso forte, senza mai lampeggiare.</small>
+<p class="firma">Bozzetto interattivo del progetto di ricerca di Gianluca Caputo, 2026 · <a href="crediti.html">Crediti</a> · <a href="https://evroisbe.com/">evroisbe.com</a></p>
+</section>
+
+<style>
+#did{position:fixed;left:0;right:0;bottom:18vh;margin:0;text-align:center;padding:0 24px;font-size:clamp(18px,2.3vw,26px);line-height:1.35;opacity:0;transition:opacity .9s;pointer-events:none;text-wrap:balance;text-shadow:0 0 18px #000,0 0 4px #000}
+#did.on{opacity:1}
+.barra{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:end;gap:8px 12px;padding:14px max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));font-size:15px;pointer-events:none}
+.barra>*{pointer-events:auto}
+.barra button{padding:0 14px;background:#0a0808c8;border:1px solid #ffffff2e;color:var(--ink)}
+.barra button:hover{border-color:#ffffff90}.barra button[aria-pressed=true]{background:var(--ink);color:#0a0808;border-color:var(--ink)}
+.carta .barra button{background:#f3f1eae6;color:var(--penna);border-color:#100e1166}.carta .barra button:hover{border-color:var(--penna)}.carta .barra button[aria-pressed=true]{background:var(--penna);color:var(--carta)}
+.gr{display:flex}.gr button+button{border-left:0}
+#aiuto{flex:1 1 200px;color:#d9d2ca;text-shadow:0 0 6px #000,0 0 2px #000;line-height:1.35;pointer-events:none}
+.carta #aiuto,.carta #nota,.carta #fTit{color:#3a3636;text-shadow:none}
+#fTit{flex:1 1 100%;color:#efe9e2;text-shadow:0 0 6px #000}
+#pianta{position:fixed;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));width:min(260px,48vw);background:#0a0808d9;border:1px solid #ffffff2e;padding:10px}
+#pianta canvas{display:block;width:100%;aspect-ratio:520/384}#pianta p{margin:8px 0 0;font-size:14px;line-height:1.35;color:#d9d2ca}
+#nota{position:fixed;left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));max-width:26em;font-size:15px;color:#e6dfd7;text-shadow:0 0 6px #000;transition:opacity .5s;pointer-events:none}
+#leva{position:fixed;width:110px;height:110px;border:1px solid #ffffff55;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}#leva i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#ffffff40}
+#scheda{position:fixed;left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));width:min(352px,calc(100vw - 32px));max-height:calc(100vh - 130px);overflow:auto;background:var(--carta);color:var(--penna);padding:16px;box-shadow:0 10px 40px #0007}
+#scheda h2{margin:0 44px 10px 0;font-size:20px;line-height:1.2;font-weight:600}#scheda p{margin:12px 0 0;font-size:16px;line-height:1.45}#sch-r{background-repeat:no-repeat;border:1px solid #100e1122}#sch-x{position:absolute;right:4px;top:4px;width:44px;font-size:22px}
+@media(max-width:640px){.barra{font-size:14px;gap:6px 8px}.barra button{padding:0 10px}#aiuto{flex-basis:100%;order:-1}}
+</style>
+<p id="did" role="status"></p>
+<div id="leva" hidden><i></i></div>
+<div id="nota"></div>
+<aside id="pianta" hidden><canvas width="520" height="384"></canvas><p></p></aside>
+<aside id="scheda" hidden><button id="sch-x" aria-label="Chiudi l’appunto">×</button><h2 id="sch-t"></h2><div id="sch-r" role="img" aria-label="Ritaglio dello schizzo"></div><p id="sch-p"></p></aside>
+<div id="hud" class="barra" hidden>
+<button id="bindic" aria-pressed="false">Indicazioni</button>
+<button id="bdis" aria-pressed="false">Disegno</button>
+<button id="bfogli">Schizzi</button>
+<button id="visita">Fai entrare qualcuno</button>
+<div id="regole" class="gr" role="group" aria-label="Regola della stanza"></div>
+<button id="bpianta" aria-pressed="false">Pianta</button>
+<button id="audio" aria-pressed="true">Suono</button>
+<button id="capo">Ricomincia</button>
+<div id="aiuto"></div>
+</div>
+<div id="barraF" class="barra" hidden>
+<div id="fTit" role="status"></div>
+<div class="gr" role="group" aria-label="Fogli del quaderno"><button data-f="0">1</button><button data-f="1">2</button><button data-f="2">3</button><button data-f="3">4</button></div>
+<button id="fLuce" aria-pressed="false">Accendi la stanza</button>
+<button id="fEntra">Entra nella stanza</button>
+<button id="fEsci">Torna all’inizio</button>
+</div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module" src="lingua.js"></script>
+<script type="module" src="stanza.js"></script>
+</body></html>
