@@ -396,7 +396,13 @@ singletons:
         widget: image
         required: false
         choose_url: false
-        hint: Facoltativa. Va nella sezione about, accanto al testo.
+        hint: Facoltativa. Va nella sezione about, accanto al testo. Si vede se «Grafica con il ritratto a retino» è spento.
+      - name: grafica
+        label: 🕸️ Grafica con il ritratto a retino
+        widget: boolean
+        required: false
+        default: true
+        hint: Acceso, nell'about c'è il tuo ritratto a retino con i lavori del portfolio collegati. Spento, si vede la foto normale.
       - name: about
         label: 📝 About
         widget: text

@@ -220,7 +220,7 @@
       "anno": "2025",
       "categoria": "graphics",
       "breve": "Una graphic novel in dieci doppie tavole, nata da un haiku e presente in «R-esistenze»: un automa difende il cemento dalla natura, finché la natura entra nei suoi circuiti.",
-      "copertina": "/immagini/infrangere-il-cemento/tavola-06.jpg",
+      "copertina": "/immagini/infrangere-il-cemento/2.jpg",
       "testo": "«Infrangere il cemento» è una graphic novel muta in dieci doppie tavole, sviluppo per immagini di un haiku: «Gaia scienza / cemento avanza / resilienza». Il suo tema è il conflitto fra l'artificio tecnologico e la forza vitale della natura.\n\n## La storia\n\nIn una metropoli brutalista da cui l'uomo è scomparso, il robot X-7 sigilla le crepe ed estirpa ogni forma di vita che turbi l'ordine. La vegetazione avanza comunque, prima nelle fessure del cemento, poi nella sua corazza e nei suoi circuiti. Il guasto ne altera lo sguardo. X-7 tenta di strapparsi il braccio invaso, si arresta, osserva; infine raccoglie un seme e lo pianta. Il suo corpo si fa terreno, e l'ultima tavola è un albero che ne porta il nome.\n\n## Dalla parola all'immagine\n\nIl progetto nasce nel 2025 come esercizio di traduzione fra linguaggi: dall'haiku alla sceneggiatura per un cortometraggio con il suo storyboard, poi al testo teatrale in cinque scene e alle tavole. A ogni passaggio la parola si ritira, finché resta soltanto l'haiku, inciso sulla corteccia dell'albero finale. Anche il colore è racconto: le prime tavole sono in bianco e nero, con il solo rosso dell'occhio e il verde della linfa, e si aprono al colore man mano che la natura avanza.\n\n## La pubblicazione\n\nLa sintesi dell'opera occupa la pagina 93 di «R-esistenze. Culture etiche ed artistiche differenti», Antologia 2025/2026 (Albertina Press / Gli Ori), su invito del curatore, prof. Andrea Balzola. Il volume raccoglie, fra gli altri, contributi di Marina Abramović, Tony Cragg, Franko B, Shilpa Gupta e Fritjof Capra.\n\nQui si sfogliano la pagina del volume e, subito dopo, la graphic novel completa.",
       "en": {
         "titolo": "Breaking the Concrete",
@@ -264,16 +264,12 @@
       "crediti": "Nata nel corso di Drammaturgia multimediale del prof. Andrea Balzola, Accademia Albertina",
       "nascosto": false,
       "anteprime": [
-        "/immagini/infrangere-il-cemento/tavola-01.jpg",
-        "/immagini/infrangere-il-cemento/tavola-02.jpg",
-        "/immagini/infrangere-il-cemento/tavola-03.jpg",
-        "/immagini/infrangere-il-cemento/tavola-04.jpg",
-        "/immagini/infrangere-il-cemento/tavola-05.jpg",
-        "/immagini/infrangere-il-cemento/tavola-06.jpg",
-        "/immagini/infrangere-il-cemento/tavola-07.jpg",
-        "/immagini/infrangere-il-cemento/tavola-08.jpg",
-        "/immagini/infrangere-il-cemento/tavola-09.jpg",
-        "/immagini/infrangere-il-cemento/tavola-10.jpg"
+        "/immagini/infrangere-il-cemento/2.jpg",
+        "/immagini/infrangere-il-cemento/1.jpg",
+        "/immagini/infrangere-il-cemento/3.jpg",
+        "/immagini/infrangere-il-cemento/4.jpg",
+        "/immagini/infrangere-il-cemento/6.jpg",
+        "/immagini/infrangere-il-cemento/8.jpg"
       ]
     },
     {
@@ -448,21 +444,20 @@
         "testo": "The photomontages are the practical part of the bachelor's thesis “L. Moholy-Nagy: dare forma alla luce” (Giving Form to Light), defended at the Accademia di Belle Arti di Bari in 2023.\n\n## The thesis\n\nThe research retraces how, at the Bauhaus, photography stopped documenting the visible and became a means of producing it. At its centre is László Moholy-Nagy, who from 1923 brought to the school, in Weimar and then in Dessau, the idea of an art founded on the unity of technique and expression. For him the camera does not imitate the eye but extends its faculties: it reveals angles, scales and relations of light that natural vision cannot grasp. Seeing is therefore a skill to be trained, and the artist is answerable for it to society.\n\n## Giving form to light\n\nThe thesis follows this idea through the techniques that put it to work. The photogram does away with the lens and records the meeting of light and object directly on sensitive paper. Photomontage, double exposure and solarisation compose images that no gaze could encounter in reality. The viewpoints of the New Vision (Neues Sehen) wrest the subject from habit. In the Light-Space Modulator, finally, light no longer illuminates a form: it is the form. The research also discusses the objections raised against this vision, judged too detached and mechanical, and traces its legacy in contemporary photography and digital art.\n\n## The photomontages\n\nThe project translates that grammar into the human body. Each image starts from black-and-white photographs and rebuilds its subject through the methods studied in the thesis: the negative, mirror symmetry, superimposition, the shadow detached from the body that casts it. The figure loses its unity and becomes material to be composed. Two torsos open like the wings of a moth; a goat-headed man crosses a sequence of reclining bodies; a hand splits into its own negative. The standing figure, with the profile of its shadow on the wall, directly takes up a photograph by Moholy-Nagy.\n\nThe images are composed entirely by hand, digitally, without artificial intelligence.\n\n## What followed\n\nTrust in an apparatus able to order vision is the point from which the next research begins. “Genealogies of Instability” observes the same problem from the opposite side and asks what happens when that form gives way.",
         "tecnica": "Black-and-white photography, digital photomontage",
         "crediti": "Bachelor's thesis in New Technologies of Art, Accademia di Belle Arti di Bari, supervisor Prof. Maurizio Guerri",
-        "didascalie": "Shadow: the figure and its profile on the wall, after a photograph by Moholy-Nagy\nMirror symmetry and superimposition\nRepetition and grafting\nPositive and negative\nMirror symmetry\nNegative and double exposure"
+        "didascalie": "Shadow: the figure and its profile on the wall, after a photograph by Moholy-Nagy\nMirror symmetry and superimposition\nRepetition and grafting\nPositive and negative\nMirror symmetry"
       },
       "immagini": [
         "/immagini/fotomontaggi/5.jpg",
         "/immagini/fotomontaggi/1.jpg",
         "/immagini/fotomontaggi/2.jpg",
         "/immagini/fotomontaggi/4.jpg",
-        "/immagini/fotomontaggi/3.jpg",
-        "/immagini/fotomontaggi/6.jpg"
+        "/immagini/fotomontaggi/3.jpg"
       ],
       "tecnica": "Fotografia in bianco e nero, fotomontaggio digitale",
       "crediti": "Tesi di laurea triennale in Nuove Tecnologie dell'Arte, Accademia di Belle Arti di Bari, relatore prof. Maurizio Guerri",
       "nascosto": false,
       "presentazione": "sequenza",
-      "didascalie": "Ombra: la figura e il suo profilo sul muro, da una fotografia di Moholy-Nagy\nSimmetria speculare e sovrapposizione\nRipetizione e innesto\nPositivo e negativo\nSimmetria speculare\nNegativo e doppia esposizione"
+      "didascalie": "Ombra: la figura e il suo profilo sul muro, da una fotografia di Moholy-Nagy\nSimmetria speculare e sovrapposizione\nRipetizione e innesto\nPositivo e negativo\nSimmetria speculare"
     },
     {
       "titolo": "Grafiche per l'Accademia Albertina",

@@ -43,5 +43,6 @@
       }
     }
   ],
-  "foto": "/immagini/profilo/gianluca-caputo.jpg"
+  "foto": "/immagini/profilo/gianluca-caputo.jpg",
+  "grafica": true
 }

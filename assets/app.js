@@ -54,7 +54,7 @@
       sezioni: "Sezioni", indice: "Indice del sito",
       portfolio: "portfolio", about: "about", curriculum: "curriculum", contatti: "contatti",
       filtra: "Filtra i lavori per categoria", tutti: "tutti",
-      apriPortfolio: "Mostra le categorie", apriCurriculum: "Mostra le sezioni del curriculum",
+      ritratto: "Ritratto di {n}, a retino", parole: "luce, errore, corpo", apriPortfolio: "Mostra le categorie", apriCurriculum: "Mostra le sezioni del curriculum",
       scaricaCv: "scarica il cv (pdf)", scaricaCvBreve: "scarica il cv (pdf)",
       copia: "copia", copiato: "copiato", tornaSu: "torna su",
       immaginiLavoro: "Immagini del lavoro", chiudi: "chiudi", immPrec: "Immagine precedente", immSucc: "Immagine successiva",
@@ -80,7 +80,7 @@
       sezioni: "Sections", indice: "Site index",
       portfolio: "portfolio", about: "about", curriculum: "cv", contatti: "contact",
       filtra: "Filter works by category", tutti: "all",
-      apriPortfolio: "Show categories", apriCurriculum: "Show cv sections",
+      ritratto: "Halftone portrait of {n}", parole: "light, error, body", apriPortfolio: "Show categories", apriCurriculum: "Show cv sections",
       scaricaCv: "download cv (pdf)", scaricaCvBreve: "download cv (pdf)",
       copia: "copy", copiato: "copied", tornaSu: "back to top",
       immaginiLavoro: "Work images", chiudi: "close", immPrec: "Previous image", immSucc: "Next image",
@@ -971,11 +971,151 @@
     }
 
     /* ---------- about ---------- */
+    /* ---------- la grafica dell'about ----------
+       Il ritratto a retino e, sopra, i lavori del portfolio: piccoli, a retino anche loro,
+       ciascuno con un cavo che arriva alla testa. Vengono dalle copertine, quindi seguono da soli
+       quello che c'è nel portfolio. Un clic apre il lavoro. */
+    var TAGLI = {   /* il punto da inquadrare quando la copertina intera sarebbe illeggibile: x, y, ingrandimento */
+      "evroisbe-identita-visiva": ["", 0.152, 0.385, 4.4],
+      "noia-paura-pelle": ["/immagini/noia-paura-pelle/noia.jpg", 0.545, 0.42, 1],
+      "laszlo-moholy-nagy-dare-forma-alla-luce": ["/immagini/fotomontaggi/1.jpg", 0.46, 0.5, 1.25],
+      "infrangere-il-cemento": ["", 0.57, 0.36, 1.45]
+    };
+    var reteCavi = null;
+    function retino(ctx, w, h) {
+      var im = ctx.getImageData(0, 0, w, h), px = im.data, v = new Float32Array((w + 4) * (h + 2)), L = w + 4, x, y, i, ist = [], tot = w * h;
+      for (i = 0; i < 256; i++) ist[i] = 0;
+      for (i = 0; i < tot; i++) ist[Math.round(0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2])]++;
+      var cum = 0, basso = 0, alto = 255;
+      for (i = 0; i < 256; i++) { cum += ist[i]; if (cum < tot * 0.04) basso = i; if (cum < tot * 0.95) alto = i; }
+      var ampio = Math.max(30, alto - basso);
+      for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+        i = (y * w + x) * 4;
+        v[y * L + x + 1] = Math.pow(Math.max(0, Math.min(1, (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2] - basso) / ampio)), 1.35);
+      }
+      for (y = 0; y < h; y++) for (x = 1; x <= w; x++) {
+        var q = v[y * L + x], n = q >= 0.5 ? 1 : 0, e = (q - n) / 8;
+        v[y * L + x + 1] += e; v[y * L + x + 2] += e;
+        v[(y + 1) * L + x - 1] += e; v[(y + 1) * L + x] += e; v[(y + 1) * L + x + 1] += e;
+        if (y + 2 < h + 2) v[(y + 2) * L + x] += e;
+        i = (y * w + x - 1) * 4;
+        px[i] = 227; px[i + 1] = 36; px[i + 2] = 27; px[i + 3] = n ? 255 : 0;
+      }
+      return im;
+    }
+    function tessera(p, k) {
+      var cv = el("canvas", { "aria-hidden": "true" }), titolo = titoloDi(p);
+      var a = el("a", { class: "rete__tessera", href: "#" + p.slug, "aria-label": titolo }, [
+        cv, el("span", { class: "rete__num", "aria-hidden": "true", text: due(k + 1) }), el("span", { class: "rete__nome", "aria-hidden": "true", text: titolo })
+      ]);
+      var taglio = TAGLI[p.slug] || [], img = new Image();
+      a.disegna = function () {
+        var w = Math.round(cv.clientWidth), h = Math.round(cv.clientHeight);
+        if (!w || !h || !img.naturalWidth) return;
+        cv.width = w; cv.height = h;
+        var c = cv.getContext("2d", { willReadFrequently: true });
+        var s = Math.max(w / img.naturalWidth, h / img.naturalHeight) * (taglio[3] || 1), lw = w / s, lh = h / s;
+        var sx = Math.max(0, Math.min(img.naturalWidth - lw, img.naturalWidth * (taglio[1] || 0.5) - lw / 2));
+        var sy = Math.max(0, Math.min(img.naturalHeight - lh, img.naturalHeight * (taglio[2] || 0.5) - lh / 2));
+        c.imageSmoothingQuality = "high";
+        c.drawImage(img, sx, sy, lw, lh, 0, 0, w, h);
+        try { a.fermo = retino(c, w, h); c.putImageData(a.fermo, 0, 0); } catch (e) { /* resta l'immagine com'è */ }
+      };
+      /* il disturbo: per un istante alcune righe slittano, come nei ritratti di Störungsbild */
+      a.disturba = function () {
+        if (!a.fermo) return;
+        var c = cv.getContext("2d"), h = cv.height, giri = 0;
+        (function passo() {
+          c.clearRect(0, 0, cv.width, h);
+          c.putImageData(a.fermo, 0, 0);
+          if (++giri > 5) return;
+          for (var j = 0; j < 4; j++) {
+            var y = Math.floor(Math.random() * h), sp = 2 + Math.floor(Math.random() * h * 0.12), dx = Math.round((Math.random() - 0.5) * cv.width * 0.5);
+            c.clearRect(0, y, cv.width, sp);
+            c.putImageData(a.fermo, dx, 0, 0, y, cv.width, sp);
+          }
+          setTimeout(passo, 70);
+        })();
+      };
+      img.onload = a.disegna;
+      img.src = taglio[0] ? relativo(taglio[0]) : p.copertina;
+      return a;
+    }
+    function disegnaRete() {
+      var box = $("#about-rete");
+      if (!box) return false;
+      var attiva = (D.grafica === true || D.grafica === "true") && progetti.length > 0;
+      box.hidden = !attiva;
+      box.textContent = "";
+      reteCavi = null;
+      if (!attiva) return false;
+      var NS = "http://www.w3.org/2000/svg", k = 0, tessere = [];
+      var fila = el("div", { class: "rete__lavori", style: "--tutte:" + progetti.length + ";--gruppi:" + CATEGORIE.length }, CATEGORIE.map(function (c) {
+        return el("div", { class: "rete__gruppo", style: "--n:" + c.lavori.length }, [
+          el("span", { class: "rete__cat", text: c.titolo || c.nome || c.chiave }),
+          el("div", { class: "rete__fila" }, c.lavori.map(function (p) { var x = tessera(p, k++); tessere.push(x); return x; }))
+        ]);
+      }));
+      var svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("class", "rete__cavi"); svg.setAttribute("aria-hidden", "true");
+      var figura = el("div", { class: "rete__figura", role: "img", "aria-label": t("ritratto", { n: NOME || FIRMA }) });
+      box.appendChild(fila); box.appendChild(svg); box.appendChild(figura);
+      box.appendChild(el("p", { class: "rete__parole" }, t("parole").split(" ").map(function (x) { return el("span", { text: x }); })));
+      var cavi = tessere.map(function (x) {
+        var g = document.createElementNS(NS, "g"), a = document.createElementNS(NS, "path"), b = document.createElementNS(NS, "path");
+        a.setAttribute("class", "rete__cavo"); b.setAttribute("class", "rete__segnale");
+        g.appendChild(a); g.appendChild(b); svg.appendChild(g);
+        function su(si) { return function () { g.classList.toggle("rete__acceso", si); }; }
+        x.addEventListener("mouseenter", su(true)); x.addEventListener("mouseleave", su(false));
+        x.addEventListener("focus", su(true)); x.addEventListener("blur", su(false));
+        return [a, b];
+      });
+      reteCavi = function () {
+        var R = box.parentNode.getBoundingClientRect(), F = figura.getBoundingClientRect();
+        if (!R.width) return;
+        svg.setAttribute("viewBox", "0 0 " + R.width + " " + R.height);
+        var rett = tessere.map(function (x) {
+          if (Math.round(x.firstChild.clientWidth) !== x.firstChild.width) x.disegna();
+          return x.firstChild.getBoundingClientRect();
+        });
+        /* da sinistra a destra: così i cavi non si incrociano */
+        var posto = rett.map(function (T, i) { return i; }).sort(function (a, b) { return rett[a].left - rett[b].left || rett[b].top - rett[a].top; });
+        rett.forEach(function (T, i) {
+          var x0 = T.left - R.left + T.width / 2, y0 = T.bottom - R.top;
+          var u = rett.length > 1 ? posto.indexOf(i) / (rett.length - 1) : 0.5;
+          /* i punti d'arrivo seguono la curva dei capelli, da sinistra a destra */
+          var x1 = F.left - R.left + F.width * (0.45 + 0.36 * u), y1 = F.top - R.top + F.height * (0.035 + 0.17 * u * u);
+          var giu = y1 - y0, d = "M" + x0.toFixed(1) + " " + y0.toFixed(1) + "C" + x0.toFixed(1) + " " + (y0 + giu * 0.75).toFixed(1) + " " + (x1 + (x0 - x1) * 0.12).toFixed(1) + " " + (y1 - giu * 0.7).toFixed(1) + " " + x1.toFixed(1) + " " + y1.toFixed(1);
+          cavi[i][0].setAttribute("d", d); cavi[i][1].setAttribute("d", d);
+          var lungo = cavi[i][0].getTotalLength();
+          cavi[i][1].style.setProperty("--l", Math.ceil(lungo));
+          cavi[i][1].style.animationDelay = (-(i * 1.7) % 6) + "s";
+        });
+      };
+      requestAnimationFrame(reteCavi);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (reteCavi) reteCavi(); });
+      if ("ResizeObserver" in window) new ResizeObserver(function () { if (reteCavi && box.contains(svg)) reteCavi(); }).observe(box.parentNode);
+      if (!calma && "IntersectionObserver" in window) {
+        var giro = 0;
+        new IntersectionObserver(function (v) {
+          clearInterval(giro);
+          if (v[0].isIntersecting) giro = setInterval(function () {
+            if (!box.contains(svg)) { clearInterval(giro); return; }
+            if (!document.hidden) tessere[Math.floor(Math.random() * tessere.length)].disturba();
+          }, 1500);
+        }).observe(fila);
+      }
+      return true;
+    }
+
     function disegnaAbout() {
+      var rete = disegnaRete();
       var c = testo(trad(D, "citazione")).replace(/^["“«]+|["”»]+$/g, "");
       var q = $("#citazione");
       /* una tua foto, se c'è, prende il posto della frase */
-      var foto = relativo(D.foto), fig = $("#about-foto");
+      var foto = rete ? "" : relativo(D.foto), fig = $("#about-foto");
+      if (rete) c = "";
+      $(".about").classList.toggle("about--rete", rete);
       if (fig) {
         fig.hidden = !foto;
         if (foto) { var im = $("img", fig); im.src = foto; im.alt = NOME || FIRMA; c = ""; }
@@ -985,8 +1125,8 @@
       var box = $("#about-testo");
       box.textContent = "";
       var righe = lista(trad(D, "about"));
-      righe.forEach(function (x) { box.appendChild(el("p", { text: x })); });
-      $("#about").hidden = !c && !foto && !righe.length;
+      righe.forEach(function (x) { box.appendChild(el("p", { text: x.replace(/R-esistenze/g, "R\u2060-\u2060esistenze") })); });
+      $("#about").hidden = !rete && !c && !foto && !righe.length;
     }
 
     /* ---------- curriculum ---------- */
