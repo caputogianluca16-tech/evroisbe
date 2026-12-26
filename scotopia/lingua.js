@@ -2,7 +2,7 @@
 const CHIAVE='evroisbe-lingua';
 const EN={
 'Scotopia, la stanza | Gianluca Caputo':'Scotopia, the room | Gianluca Caputo',
-'Una stanza di cemento, pochi mobili di casa, altre persone. Entra, cammina, poi prova a stare fermo. Chi sceglie di restare a guardare non può più entrare.':'A concrete room, a few pieces of household furniture, other people. Go in, walk around, then try standing still. Those who choose to stay and watch can no longer go in.',
+'Un interno brutalista in cemento a vista, arredato come una camera lasciata da poco. Altri visitatori lo attraversano. Entra, cammina, poi resta immobile. Chi sceglie di osservare da fuori non può più entrare.':'A brutalist interior in exposed concrete, furnished like a bedroom only recently left. Other visitors are passing through it. Go in, walk around, then stand still. Those who choose to watch from outside can no longer go in.',
 'Carico la stanza…':'Loading the room…','Preparo le luci…':'Setting up the lights…','Non riesco a caricare la stanza':'The room could not be loaded',
 'Entra':'Go in','Resta a guardare':'Stay and watch','Segui la visita':'Follow the visit','Parti dagli schizzi':'Start from the sketches',
 'Meglio con le cuffie e lo schermo luminoso. È un bozzetto: i visitatori sono simulati e i tempi sono più corti di quelli veri. La luce passa dal bianco a un rosso forte, senza mai lampeggiare.':'Best with headphones and a bright screen. This is a mock-up: the visitors are simulated and the timings are shorter than the real ones. The light goes from white to a strong red, and never flashes.',
