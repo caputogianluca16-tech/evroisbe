@@ -45,6 +45,7 @@ export function applica(){
   for(let n;n=w.nextNode();){const s=n.nodeValue.trim();if(!s)continue;const t=volta(s);if(t!==s)n.nodeValue=n.nodeValue.replace(s,()=>t)}
   for(const e of document.querySelectorAll('[aria-label]')){const s=e.getAttribute('aria-label'),t=volta(s);if(t!==s)e.setAttribute('aria-label',t)}
   for(const b of document.querySelectorAll('[data-lingua]'))b.setAttribute('aria-pressed',b.dataset.lingua===L);
+  for(const e of document.querySelectorAll('a[href*="crediti.html"]'))e.setAttribute('href',e.getAttribute('href').replace(/crediti\.html.*$/,'crediti.html?lang='+L));
   document.dispatchEvent(new Event('lingua'))}
 for(const b of document.querySelectorAll('[data-lingua]'))b.onclick=()=>{L=b.dataset.lingua;try{localStorage.setItem(CHIAVE,L)}catch(e){}applica()};
 applica();
