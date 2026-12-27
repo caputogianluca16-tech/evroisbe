@@ -39,7 +39,7 @@
       "en": {
         "breve": "An interactive installation in which the viewer's movement destroys the projected portrait. To bring it back you have to stop, lower your arms and look at it.",
         "testo": "Störungsbild entrusts the destruction of an image to the viewer's body. The portrait that dissolves has no original in the world, and to recompose it you have to stop, lower your arms and look at it.\n\n## The experience\n\nIn the dark, one of nine portraits generated with Gemini and animated with Runway is projected, modelled on Expressionist cinema. Sound is always present, but muffled; it opens up when the viewer enters, and the more the body moves the more it breaks. In front of an interactive work the first impulse is to wave one's arms to provoke a response: here it is precisely that gesture that erases the face. Viewers discover that they are the cause of losing what they were trying to see.\n\n## The system\n\nIn the dark, a Kinect V2 reads depth and infrared; a neural network derives 21 joints of the body from it. TouchDesigner translates posture, movement and proximity into a single value from 0 to 1, which runs through three phases (The Infection of the Shadow, The Fluid Deformity, The Collapse) and governs the corruption of the image: degradation, datamoshing, pixel sorting. Via OSC the same value reaches Max 9 and disturbs a 192-second composition. The video output is computed at 60 frames per second on a laptop.\n\nThe final rule is the result of measurement: one recorded session, in fourteen phases and with 107 channels per frame, showed that the face failed to return intact because of a limit of the room and not because of sensor lag. Six mappings were compared on the same recording. In the one adopted, corruption is the weighted sum of posture and movement; proximity contributes only when there is a posture or a gesture.\n\n## Context\n\nIt is the final project of the master's degree in New Technologies of Art, accompanied by the two volumes of the thesis “Genealogies of Instability”. Here the glitch performs the function that painted shadow had in Weimar cinema: it makes the apparatus visible at the moment it gives way.\n\nThe views of the room are a simulation: the screen shows the actual output of TouchDesigner, and the sound is the one recorded from the engine in Max.",
-        "tecnica": "Kinect V2, TouchDesigner, Max 9, projector and speakers. Runs at 60 frames per second on a laptop.",
+        "tecnica": "Kinect V2, TouchDesigner, Max 9, projector and speakers. Video output at 60 frames per second on a laptop.",
         "luogo": "Accademia Albertina di Belle Arti, Turin, 12 October 2026",
         "crediti": "Master's degree final project (110/110 cum laude), supervisor Prof. Andrea Balzola"
       },
@@ -54,7 +54,7 @@
         "/immagini/storungsbild/8.jpg",
         "/immagini/storungsbild/9.jpg"
       ],
-      "tecnica": "Kinect V2, TouchDesigner, Max 9, proiettore e diffusori. Gira a 60 fotogrammi al secondo su un portatile.",
+      "tecnica": "Kinect V2, TouchDesigner, Max 9, proiettore e diffusori. Uscita video a 60 fotogrammi al secondo su un portatile.",
       "luogo": "Accademia Albertina di Belle Arti, Torino, 12 ottobre 2026",
       "crediti": "Elaborato del diploma accademico di secondo livello (110/110 e lode), relatore prof. Andrea Balzola",
       "nascosto": false
