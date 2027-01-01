@@ -273,6 +273,44 @@
       ]
     },
     {
+      "titolo": "Franco Bassi",
+      "anno": "2023",
+      "categoria": "graphics",
+      "breve": "Un dépliant di venti pagine su un grafico della Olivetti: ogni doppia pagina è una sola composizione geometrica, che attraversa la piega.",
+      "copertina": "/immagini/franco-bassi/1.jpg",
+      "testo": "«Franco Bassi» è un dépliant monografico di venti pagine su uno dei grafici che hanno costruito l'immagine della Olivetti. Il formato è stretto e alto, 12 × 21 cm: chiuso sta in una mano, aperto diventa quasi un quadrato.\n\n## Il soggetto\n\nFranco Bassi (Milano, 1920–2006) entra nel 1949 all'Ufficio Pubblicità e Sviluppo della Olivetti. Nel 1969 ridisegna per le Edizioni Comunità la collana «Saggi di Cultura Contemporanea», con una griglia rigorosa e i testi in Helvetica. È anche pittore, vicino all'arte astratta e concreta. Il dépliant ne racconta la vita, i premi e il fondo che ne conserva progetti, bozzetti e prove di stampa.\n\n## La doppia pagina\n\nÈ pensato per la stampa e si legge a pagine affiancate. Ogni apertura è una composizione unica, che attraversa la piega: un uomo che corre fra bande nere, cerchi tagliati dal margine, un labirinto blu, due frecce che si incrociano dietro il cognome. Il testo è breve e segue la geometria: si allinea ai bordi, scende a gradini, corre lungo una circonferenza.\n\n## La copertina\n\nFronte e retro sono un foglio solo. Le fasce magenta, arancio e avorio partono dal retro, girano intorno al dorso e sul fronte incontrano due barre verticali, sopra il titolo.",
+      "en": {
+        "titolo": "Franco Bassi",
+        "breve": "A twenty-page booklet on an Olivetti graphic designer: each spread is a single geometric composition that runs across the fold.",
+        "testo": "“Franco Bassi” is a twenty-page booklet devoted to one of the graphic designers who shaped Olivetti's image. The format is tall and narrow, 12 × 21 cm: closed it fits in one hand, open it is almost a square.\n\n## The subject\n\nFranco Bassi (Milan, 1920–2006) joined Olivetti's Advertising and Development Office in 1949. In 1969 he redesigned the “Saggi di Cultura Contemporanea” series for Edizioni Comunità, with a strict grid and type set in Helvetica. He was also a painter, close to abstract and concrete art. The booklet covers his life, his awards and the archive that holds his projects, sketches and proofs.\n\n## The spread\n\nIt was designed for print and is read two pages at a time. Each opening is one composition that runs across the fold: a man running between black bands, circles cut by the margin, a blue labyrinth, two arrows crossing behind the surname. The text is short and follows the geometry: it lines up with the edges, steps down like a staircase, runs along a circumference.\n\n## The cover\n\nFront and back are a single sheet. The magenta, orange and ivory bands start on the back, wrap around the spine and on the front meet two vertical bars above the title.",
+        "tecnica": "InDesign; 20 pages, 12 × 21 cm",
+        "crediti": "Graphic Design course, Prof. Gaspare Buonsante, Accademia di Belle Arti di Bari. The views are digital simulations made from the print file."
+      },
+      "tecnica": "InDesign; 20 pagine, 12 × 21 cm",
+      "crediti": "Corso di Progettazione grafica, prof. Gaspare Buonsante, Accademia di Belle Arti di Bari. Le vedute sono simulazioni digitali dal file di stampa.",
+      "immagini": [
+        "/immagini/franco-bassi/1.jpg",
+        "/immagini/franco-bassi/2.jpg",
+        "/immagini/franco-bassi/3.jpg",
+        "/immagini/franco-bassi/4.jpg",
+        "/immagini/franco-bassi/5.jpg",
+        "/immagini/franco-bassi/6.jpg"
+      ],
+      "nascosto": false,
+      "libri": [
+        {
+          "titolo": "Franco Bassi",
+          "titolo_en": "Franco Bassi",
+          "nota": "20 pagine, 12 × 21 cm",
+          "nota_en": "20 pages, 12 × 21 cm",
+          "copertina": "/libri/franco-bassi/copertina.jpg",
+          "prima_pagina": 2,
+          "cartella": "/libri/franco-bassi/",
+          "quante": 19
+        }
+      ]
+    },
+    {
       "titolo": "We Matter",
       "anno": "2022",
       "categoria": "graphics",
