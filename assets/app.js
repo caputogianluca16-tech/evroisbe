@@ -54,7 +54,7 @@
       sezioni: "Sezioni", indice: "Indice del sito",
       portfolio: "portfolio", about: "about", curriculum: "curriculum", contatti: "contatti",
       filtra: "Filtra i lavori per categoria", tutti: "tutti",
-      ritratto: "Ritratto di {n}, a retino", parole: "luce, errore, corpo", apriPortfolio: "Mostra le categorie", apriCurriculum: "Mostra le sezioni del curriculum",
+      ritratto: "Ritratto di {n}, a retino", parole: "luce, errore, corpo", condizione_luce: "la luce costruisce l'immagine", condizione_errore: "l'errore la altera", condizione_corpo: "il corpo le sta davanti", apriPortfolio: "Mostra le categorie", apriCurriculum: "Mostra le sezioni del curriculum",
       scaricaCv: "scarica il cv (pdf)", scaricaCvBreve: "scarica il cv (pdf)",
       copia: "copia", copiato: "copiato", tornaSu: "torna su",
       immaginiLavoro: "Immagini del lavoro", chiudi: "chiudi", immPrec: "Immagine precedente", immSucc: "Immagine successiva",
@@ -80,7 +80,7 @@
       sezioni: "Sections", indice: "Site index",
       portfolio: "portfolio", about: "about", curriculum: "cv", contatti: "contact",
       filtra: "Filter works by category", tutti: "all",
-      ritratto: "Halftone portrait of {n}", parole: "light, error, body", apriPortfolio: "Show categories", apriCurriculum: "Show cv sections",
+      ritratto: "Halftone portrait of {n}", parole: "light, error, body", condizione_luce: "light builds the image", condizione_errore: "error alters it", condizione_corpo: "the body stands before it", apriPortfolio: "Show categories", apriCurriculum: "Show cv sections",
       scaricaCv: "download cv (pdf)", scaricaCvBreve: "download cv (pdf)",
       copia: "copy", copiato: "copied", tornaSu: "back to top",
       immaginiLavoro: "Work images", chiudi: "close", immPrec: "Previous image", immSucc: "Next image",
@@ -972,139 +972,319 @@
 
     /* ---------- about ---------- */
     /* ---------- la grafica dell'about ----------
-       Il ritratto a retino e, sopra, i lavori del portfolio: piccoli, a retino anche loro,
-       ciascuno con un cavo che arriva alla testa. Vengono dalle copertine, quindi seguono da soli
-       quello che c'è nel portfolio. Un clic apre il lavoro. */
-    var TAGLI = {   /* il punto da inquadrare quando la copertina intera sarebbe illeggibile: x, y, ingrandimento */
-      "evroisbe-identita-visiva": ["", 0.152, 0.385, 4.4],
-      "noia-paura-pelle": ["/immagini/noia-paura-pelle/noia.jpg", 0.545, 0.42, 1],
-      "laszlo-moholy-nagy-dare-forma-alla-luce": ["/immagini/fotomontaggi/1.jpg", 0.46, 0.5, 1.25],
-      "infrangere-il-cemento": ["", 0.57, 0.36, 1.45]
-    };
-    var reteCavi = null;
-    function retino(ctx, w, h) {
-      var im = ctx.getImageData(0, 0, w, h), px = im.data, v = new Float32Array((w + 4) * (h + 2)), L = w + 4, x, y, i, ist = [], tot = w * h;
-      for (i = 0; i < 256; i++) ist[i] = 0;
-      for (i = 0; i < tot; i++) ist[Math.round(0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2])]++;
-      var cum = 0, basso = 0, alto = 255;
-      for (i = 0; i < 256; i++) { cum += ist[i]; if (cum < tot * 0.04) basso = i; if (cum < tot * 0.95) alto = i; }
-      var ampio = Math.max(30, alto - basso);
-      for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
-        i = (y * w + x) * 4;
-        v[y * L + x + 1] = Math.pow(Math.max(0, Math.min(1, (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2] - basso) / ampio)), 1.35);
+       Il ritratto a retino e, sopra, le tre condizioni dell'immagine di cui parla il testo:
+       la luce che la costruisce, l'errore che la altera, il corpo che le sta davanti.
+       Ogni condizione è un riquadro vivo con i suoi cavi, e agisce davvero sul ritratto:
+       la luce lo fa esistere solo dove arriva, l'errore ne fa slittare le righe, il corpo lo dissolve
+       (muovendo il puntatore sul ritratto succede lo stesso; da fermi si ricompone).
+       Sono tre e restano tre: non dipendono da quanti lavori ci sono nel portfolio. */
+    var CONDIZIONI = ["luce", "errore", "corpo"], CAVI = 4;
+    var RW = 520, RH = 594;            /* il ritratto, in punti di retino */
+    var reteCavi = null, ritratti = {}, blu = null;
+    function grana() {                 /* una trama di soglie senza disegno visibile (rumore blu, 64 × 64) */
+      if (!blu) {
+        var s = atob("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"), i;
+        blu = new Float32Array(4096);
+        for (i = 0; i < 4096; i++) blu[i] = (s.charCodeAt(i) + 0.5) / 256;
       }
-      for (y = 0; y < h; y++) for (x = 1; x <= w; x++) {
-        var q = v[y * L + x], n = q >= 0.5 ? 1 : 0, e = (q - n) / 8;
-        v[y * L + x + 1] += e; v[y * L + x + 2] += e;
-        v[(y + 1) * L + x - 1] += e; v[(y + 1) * L + x] += e; v[(y + 1) * L + x + 1] += e;
-        if (y + 2 < h + 2) v[(y + 2) * L + x] += e;
-        i = (y * w + x - 1) * 4;
-        px[i] = 227; px[i + 1] = 36; px[i + 2] = 27; px[i + 3] = n ? 255 : 0;
+      return blu;
+    }
+    function caricaRitratto(quale, fatto) {
+      if (ritratti[quale]) { fatto(ritratti[quale]); return; }
+      var im = new Image();
+      im.onload = function () {
+        var c = document.createElement("canvas"); c.width = RW; c.height = RH;
+        var x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingEnabled = false;
+        x.drawImage(im, 0, 0, RW, RH);
+        try {
+          var d = x.getImageData(0, 0, RW, RH).data, b = new Uint8Array(RW * RH);
+          for (var i = 0; i < b.length; i++) b[i] = d[i * 4 + 3] > 127 ? 1 : 0;
+          ritratti[quale] = b; fatto(b);
+        } catch (e) { /* resta il ritratto fermo, disegnato dal foglio di stile */ }
+      };
+      im.src = "immagini/profilo/ritratto-" + quale + ".png";
+    }
+
+    /* un riquadro: una funzione che dà la quantità di rosso in ogni punto, e la trama che la fa diventare retino */
+    function riquadro(cv, campo) {
+      var r = { w: 0, h: 0, im: null, v: null };
+      r.misura = function () {
+        var s = Math.max(1, cv.clientWidth / 380), w = Math.round(cv.clientWidth / s), h = Math.round(cv.clientHeight / s);
+        if (!w || !h || (w === r.w && h === r.h)) return;
+        r.w = cv.width = w; r.h = cv.height = h;
+        r.im = cv.getContext("2d").createImageData(w, h); r.v = new Float32Array(w * h); r.dati = null;
+      };
+      r.disegna = function (ora, p, forza) {
+        r.misura();
+        if (!r.im) return;
+        campo(r, ora, p, forza);
+        var g = grana(), px = new Uint32Array(r.im.data.buffer), x, y, i = 0;
+        for (y = 0; y < r.h; y++) for (x = 0; x < r.w; x++, i++) px[i] = r.v[i] > g[(y & 63) * 64 + (x & 63)] ? 0xFF1B24E3 : 0;
+        cv.getContext("2d").putImageData(r.im, 0, 0);
+      };
+      return r;
+    }
+    /* luce: una lampada che gira fra dischi e aste, e le ombre che proiettano */
+    function campoLuce(r, ora, p) {
+      var w = r.w, h = r.h, A = w / h, lx = p ? p[0] * A : A * (0.5 + 0.38 * Math.cos(ora * 0.55)), ly = p ? p[1] : 0.5 + 0.34 * Math.sin(ora * 0.83);
+      var O = [], a = ora * 0.16, j, c = A / 2;
+      O.push(c + 0.62 * Math.cos(a), 0.5 + 0.2 * Math.sin(a), 0.155, c - 0.66 * Math.cos(a), 0.5 - 0.2 * Math.sin(a), 0.1);
+      for (j = -3; j <= 3; j++) O.push(c + j * 0.085 * Math.cos(a * 1.7 + 1), 0.5 + j * 0.105 * Math.sin(a * 1.7 + 1), 0.026);
+      for (var y = 0, i = 0; y < h; y++) for (var x = 0; x < w; x++, i++) {
+        var X = x / h, Y = y / h, dx = X - lx, dy = Y - ly, d2 = dx * dx + dy * dy, v = 1.15 / Math.pow(1 + d2 / 0.3, 1.1);
+        for (j = 0; j < O.length; j += 3) {
+          var ox = O[j] - lx, oy = O[j + 1] - ly, k = d2 > 0 ? (ox * dx + oy * dy) / d2 : 0, rr = O[j + 2];
+          k = k < 0 ? 0 : k > 1 ? 1 : k;
+          var qx = ox - k * dx, qy = oy - k * dy, q = qx * qx + qy * qy;
+          if (q < rr * rr) { v *= 0.05; break; }
+        }
+        r.v[i] = v;
       }
-      return im;
     }
-    function tessera(p, k) {
-      var cv = el("canvas", { "aria-hidden": "true" }), titolo = titoloDi(p);
-      var a = el("a", { class: "rete__tessera", href: "#" + p.slug, "aria-label": titolo }, [
-        cv, el("span", { class: "rete__num", "aria-hidden": "true", text: due(k + 1) }), el("span", { class: "rete__nome", "aria-hidden": "true", text: titolo })
-      ]);
-      var taglio = TAGLI[p.slug] || [], img = new Image();
-      a.disegna = function () {
-        var w = Math.round(cv.clientWidth), h = Math.round(cv.clientHeight);
-        if (!w || !h || !img.naturalWidth) return;
-        cv.width = w; cv.height = h;
-        var c = cv.getContext("2d", { willReadFrequently: true });
-        var s = Math.max(w / img.naturalWidth, h / img.naturalHeight) * (taglio[3] || 1), lw = w / s, lh = h / s;
-        var sx = Math.max(0, Math.min(img.naturalWidth - lw, img.naturalWidth * (taglio[1] || 0.5) - lw / 2));
-        var sy = Math.max(0, Math.min(img.naturalHeight - lh, img.naturalHeight * (taglio[2] || 0.5) - lh / 2));
-        c.imageSmoothingQuality = "high";
-        c.drawImage(img, sx, sy, lw, lh, 0, 0, w, h);
-        try { a.fermo = retino(c, w, h); c.putImageData(a.fermo, 0, 0); } catch (e) { /* resta l'immagine com'è */ }
+    /* errore: gli occhi del ritratto come su uno schermo che perde il segnale */
+    function campoErrore(occhi) {
+      return function (r, ora, p, forza) {
+        var w = r.w, h = r.h, x, y, i;
+        if (!r.dati) {
+          if (!occhi.naturalWidth) { r.v.fill(0); return; }
+          var c = document.createElement("canvas"); c.width = w; c.height = h;
+          var cx = c.getContext("2d", { willReadFrequently: true }), s = Math.max(w / occhi.naturalWidth, h / occhi.naturalHeight), lw = w / s, lh = h / s;
+          cx.imageSmoothingQuality = "high";
+          cx.drawImage(occhi, (occhi.naturalWidth - lw) / 2, (occhi.naturalHeight - lh) / 2, lw, lh, 0, 0, w, h);
+          var d = cx.getImageData(0, 0, w, h).data; r.dati = new Float32Array(w * h);
+          for (i = 0; i < w * h; i++) r.dati[i] = 0.95 * Math.pow(d[i * 4] / 255, 1.9);
+        }
+        var g = grana(), passo = Math.floor(ora * 11), ciclo = (ora % 4.2) / 4.2, scossa = Math.max(forza, ciclo > 0.8 ? 1 : 0.05), sl = Math.max(3, Math.round(h / 17));
+        for (y = 0; y < h; y++) {
+          var f = Math.floor(y / sl), n = g[((passo * 7 + f * 13) & 4095)], m = g[((passo * 31 + f * 57 + 900) & 4095)], sp = 0;
+          if (n < 0.42 * scossa) sp = (m - 0.5) * w * 0.5 * scossa;
+          if (p) { var q = 1 - Math.min(1, Math.abs(y / h - p[1]) * 3.2); sp += (p[0] - 0.5) * w * 0.9 * q * q; }
+          sp += Math.sin(y * 0.5 + ora * 7) * 1.2 * scossa;
+          sp = Math.round(sp);
+          for (x = 0; x < w; x++) { var sx = ((x - sp) % w + w) % w; r.v[y * w + x] = r.dati[y * w + sx]; }
+        }
       };
-      /* il disturbo: per un istante alcune righe slittano, come nei ritratti di Störungsbild */
-      a.disturba = function () {
-        if (!a.fermo) return;
-        var c = cv.getContext("2d"), h = cv.height, giri = 0;
-        (function passo() {
-          c.clearRect(0, 0, cv.width, h);
-          c.putImageData(a.fermo, 0, 0);
-          if (++giri > 5) return;
-          for (var j = 0; j < 4; j++) {
-            var y = Math.floor(Math.random() * h), sp = 2 + Math.floor(Math.random() * h * 0.12), dx = Math.round((Math.random() - 0.5) * cv.width * 0.5);
-            c.clearRect(0, y, cv.width, sp);
-            c.putImageData(a.fermo, dx, 0, 0, y, cv.width, sp);
-          }
-          setTimeout(passo, 70);
-        })();
-      };
-      img.onload = a.disegna;
-      img.src = taglio[0] ? relativo(taglio[0]) : p.copertina;
-      return a;
     }
+    /* corpo: chi guarda, come lo vede un sensore di profondità; segue il puntatore e lascia una scia */
+    function campoCorpo(r, ora, p) {
+      var w = r.w, h = r.h, A = w / h, i = 0;
+      if (!r.scia || r.scia.length !== w * h) { r.scia = new Float32Array(w * h); r.px = null; }
+      var vx = p ? p[0] * A : A * (0.5 + 0.34 * Math.sin(ora * 0.42)), vs = p ? 1 - p[1] : 0.5 + 0.5 * Math.sin(ora * 1.1);
+      r.px = r.px === null ? vx : r.px + (vx - r.px) * 0.16; r.su = r.su === undefined ? vs : r.su + (vs - r.su) * 0.14;
+      var passo = Math.sin(ora * 3.2) * 0.05 * (p ? Math.min(1, Math.abs(vx - r.px) * 8) : 1), B = [], lato;
+      function osso(ax, ay, bx, by, rr) { B.push(r.px + ax, ay, bx - ax, by - ay, (bx - ax) * (bx - ax) + (by - ay) * (by - ay) || 1e-6, rr); }
+      var dx = passo * 0.6;
+      osso(dx, 0.2, dx, 0.25, 0.088);                                  /* testa e collo */
+      osso(dx * 0.6, 0.3, 0, 0.45, 0.045);
+      osso(-0.12, 0.475, 0.12, 0.475, 0.062);                          /* spalle e busto */
+      osso(-0.06, 0.55, -0.045, 1.1, 0.105); osso(0.06, 0.55, 0.045, 1.1, 0.105);
+      for (lato = -1; lato <= 1; lato += 2) {
+        var an = 1.38 - 1.75 * r.su + passo * lato * 2, ex = lato * (0.155 + 0.25 * Math.cos(an)), ey = 0.48 + 0.25 * Math.sin(an), an2 = an - 0.25 - 1.0 * r.su;
+        var mx = ex + lato * 0.22 * Math.cos(an2), my = ey + 0.22 * Math.sin(an2);
+        osso(lato * 0.155, 0.48, ex, ey, 0.046); osso(ex, ey, mx, my, 0.034);
+        osso(mx, my, mx + lato * 0.06 * Math.cos(an2 - 0.15), my + 0.06 * Math.sin(an2 - 0.15), 0.037);
+      }
+      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++, i++) {
+        var X = x / h, Y = y / h, m = 9;
+        for (var j = 0; j < B.length; j += 6) {
+          var qx = X - B[j], qy = Y - B[j + 1], k = (qx * B[j + 2] + qy * B[j + 3]) / B[j + 4];
+          k = k < 0 ? 0 : k > 1 ? 1 : k;
+          qx -= k * B[j + 2]; qy -= k * B[j + 3];
+          var d = Math.sqrt(qx * qx + qy * qy) - B[j + 5];
+          if (d < m) m = d;
+        }
+        var v = m < 0 ? Math.min(0.97, 0.5 - m * 7) : 0, eco = m >= 0 ? 0.3 * Math.exp(-m * 2.4) * (0.5 + 0.5 * Math.cos(m * 40 - ora * 3.4)) : 0;
+        r.scia[i] = Math.max(v, r.scia[i] * 0.9);
+        r.v[i] = Math.max(r.scia[i], eco);
+      }
+    }
+
     function disegnaRete() {
       var box = $("#about-rete");
       if (!box) return false;
-      var attiva = (D.grafica === true || D.grafica === "true") && progetti.length > 0;
+      var attiva = D.grafica === true || D.grafica === "true";
       box.hidden = !attiva;
       box.textContent = "";
       reteCavi = null;
       if (!attiva) return false;
-      var NS = "http://www.w3.org/2000/svg", k = 0, tessere = [];
-      var fila = el("div", { class: "rete__lavori", style: "--tutte:" + progetti.length + ";--gruppi:" + CATEGORIE.length }, CATEGORIE.map(function (c) {
-        return el("div", { class: "rete__gruppo", style: "--n:" + c.lavori.length }, [
-          el("span", { class: "rete__cat", text: c.titolo || c.nome || c.chiave }),
-          el("div", { class: "rete__fila" }, c.lavori.map(function (p) { var x = tessera(p, k++); tessere.push(x); return x; }))
-        ]);
-      }));
+      var NS = "http://www.w3.org/2000/svg", occhi = new Image(), punta = [null, null, null], scelta = -1, sola = -1, riposo = 0;
+      var campi = [campoLuce, campoErrore(occhi), campoCorpo], quadri = [], gruppi = [], parole;
+
+      var figura = el("div", { class: "rete__figura", role: "img", "aria-label": t("ritratto", { n: NOME || FIRMA }) });
+      var tessere = CONDIZIONI.map(function (c, i) {
+        var cv = el("canvas", { "aria-hidden": "true" });
+        var b = el("button", { class: "rete__condizione", type: "button" }, [el("span", { class: "rete__cat", text: t("condizione_" + c) }), cv]);
+        quadri.push(riquadro(cv, campi[i]));
+        b.addEventListener("pointermove", function (e) {
+          var R = cv.getBoundingClientRect();
+          punta[i] = [Math.max(0, Math.min(1, (e.clientX - R.left) / R.width)), Math.max(0, Math.min(1, (e.clientY - R.top) / R.height))];
+        });
+        b.addEventListener("pointerleave", function () { punta[i] = null; });
+        ascolta(b, i);
+        b.tela = cv;
+        return b;
+      });
       var svg = document.createElementNS(NS, "svg");
       svg.setAttribute("class", "rete__cavi"); svg.setAttribute("aria-hidden", "true");
-      var figura = el("div", { class: "rete__figura", role: "img", "aria-label": t("ritratto", { n: NOME || FIRMA }) });
-      box.appendChild(fila); box.appendChild(svg); box.appendChild(figura);
-      box.appendChild(el("p", { class: "rete__parole" }, t("parole").split(" ").map(function (x) { return el("span", { text: x }); })));
-      var cavi = tessere.map(function (x) {
-        var g = document.createElementNS(NS, "g"), a = document.createElementNS(NS, "path"), b = document.createElementNS(NS, "path");
-        a.setAttribute("class", "rete__cavo"); b.setAttribute("class", "rete__segnale");
-        g.appendChild(a); g.appendChild(b); svg.appendChild(g);
-        function su(si) { return function () { g.classList.toggle("rete__acceso", si); }; }
-        x.addEventListener("mouseenter", su(true)); x.addEventListener("mouseleave", su(false));
-        x.addEventListener("focus", su(true)); x.addEventListener("blur", su(false));
-        return [a, b];
+      parole = t("parole").split(" ").map(function (x, i) { var s = el("span", { text: x }); ascolta(s, i); return s; });
+      box.appendChild(el("div", { class: "rete__condizioni" }, tessere)); box.appendChild(svg); box.appendChild(figura);
+      box.appendChild(el("p", { class: "rete__parole" }, parole));
+
+      /* passandoci sopra si accende finché si resta; con un tocco o da tastiera, per qualche secondo */
+      function ascolta(x, i) {
+        x.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { clearTimeout(riposo); scegli(i); } });
+        x.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") scegli(-1); });
+        x.addEventListener("click", function () { scegli(i); clearTimeout(riposo); riposo = setTimeout(function () { scegli(-1); }, 5000); });
+      }
+      function scegli(i) { scelta = i; if (i >= 0) sola = -1; accendi(); }
+      function accendi() {
+        var q = scelta >= 0 ? scelta : sola;
+        gruppi.forEach(function (g, i) { g.classList.toggle("rete__acceso", i === q); });
+        parole.forEach(function (s, i) { s.classList.toggle("rete__accesa", i === q); });
+        tessere.forEach(function (b, i) { b.classList.toggle("rete__condizione--accesa", i === q); });
+      }
+
+      var cavi = [];
+      tessere.forEach(function () {
+        var g = document.createElementNS(NS, "g"), k, a, b;
+        svg.appendChild(g); gruppi.push(g);
+        for (k = 0; k < CAVI; k++) {
+          a = document.createElementNS(NS, "path"); b = document.createElementNS(NS, "path");
+          a.setAttribute("class", "rete__cavo"); b.setAttribute("class", "rete__segnale");
+          g.appendChild(a); g.appendChild(b); cavi.push([a, b]);
+        }
       });
       reteCavi = function () {
-        var R = box.parentNode.getBoundingClientRect(), F = figura.getBoundingClientRect();
+        var R = box.parentNode.getBoundingClientRect(), F = figura.getBoundingClientRect(), tot = cavi.length;
         if (!R.width) return;
         svg.setAttribute("viewBox", "0 0 " + R.width + " " + R.height);
-        var rett = tessere.map(function (x) {
-          if (Math.round(x.firstChild.clientWidth) !== x.firstChild.width) x.disegna();
-          return x.firstChild.getBoundingClientRect();
-        });
-        /* da sinistra a destra: così i cavi non si incrociano */
-        var posto = rett.map(function (T, i) { return i; }).sort(function (a, b) { return rett[a].left - rett[b].left || rett[b].top - rett[a].top; });
-        rett.forEach(function (T, i) {
-          var x0 = T.left - R.left + T.width / 2, y0 = T.bottom - R.top;
-          var u = rett.length > 1 ? posto.indexOf(i) / (rett.length - 1) : 0.5;
+        cavi.forEach(function (c, i) {
+          var T = tessere[Math.floor(i / CAVI)].tela.getBoundingClientRect(), u = i / (tot - 1);
+          var x0 = T.left - R.left + T.width * ((i % CAVI) + 0.5) / CAVI, y0 = T.bottom - R.top;
           /* i punti d'arrivo seguono la curva dei capelli, da sinistra a destra */
           var x1 = F.left - R.left + F.width * (0.45 + 0.36 * u), y1 = F.top - R.top + F.height * (0.035 + 0.17 * u * u);
           var giu = y1 - y0, d = "M" + x0.toFixed(1) + " " + y0.toFixed(1) + "C" + x0.toFixed(1) + " " + (y0 + giu * 0.75).toFixed(1) + " " + (x1 + (x0 - x1) * 0.12).toFixed(1) + " " + (y1 - giu * 0.7).toFixed(1) + " " + x1.toFixed(1) + " " + y1.toFixed(1);
-          cavi[i][0].setAttribute("d", d); cavi[i][1].setAttribute("d", d);
-          var lungo = cavi[i][0].getTotalLength();
-          cavi[i][1].style.setProperty("--l", Math.ceil(lungo));
-          cavi[i][1].style.animationDelay = (-(i * 1.7) % 6) + "s";
+          c[0].setAttribute("d", d); c[1].setAttribute("d", d);
+          c[1].style.setProperty("--l", Math.ceil(c[0].getTotalLength()));
+          c[1].style.animationDelay = (-(i * 1.7) % 6) + "s";
         });
+        if (calma) fermi();
       };
+
+      /* ---------- il ritratto vivo ---------- */
+      var tela = document.createElement("canvas"), piccola = document.createElement("canvas"), pc = piccola.getContext("2d");
+      piccola.width = RW; piccola.height = RH;
+      var im = pc.createImageData(RW, RH), px = new Uint32Array(im.data.buffer), ROSSO = 0xFF1B24E3, inchiostro = 0, punti = null, tema = "";
+      var peso = [0, 0, 0], sporco = true, mano = { x: 0, y: 0, forza: 0, dentro: false }, riga = new Int16Array(RH);
+      figura.addEventListener("pointermove", function (e) {
+        var R = figura.getBoundingClientRect(), x = (e.clientX - R.left) / R.width * RW, y = (e.clientY - R.top) / R.height * RH;
+        if (mano.dentro) mano.forza = Math.min(1, mano.forza + Math.hypot(x - mano.x, y - mano.y) * 0.014);
+        mano.x = x; mano.y = y; mano.dentro = true; sola = -1;
+      });
+      figura.addEventListener("pointerleave", function () { mano.dentro = false; });
+      function cambiaTema() {
+        tema = temaAttuale();
+        inchiostro = tema === "scuro" ? 0xFFE9EBEB : 0xFF000000;
+        caricaRitratto(tema === "scuro" ? "luce" : "ombra", function (b) {
+          if (temaAttuale() !== tema) return;
+          punti = b; sporco = true;
+        });
+      }
+      function dissolvi(ora, cx, cy, raggio, forza, nascosti) {
+        /* i punti vicini al corpo se ne vanno, e tornano quando si ferma; restituisce quelli da non ridisegnare */
+        var g = grana(), x0 = Math.max(0, Math.floor(cx - raggio)), x1 = Math.min(RW - 1, Math.ceil(cx + raggio)), y0 = Math.max(0, Math.floor(cy - raggio)), y1 = Math.min(RH - 1, Math.ceil(cy + raggio));
+        for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
+          var i = y * RW + x;
+          if (!px[i] || nascosti[i]) continue;
+          var dx = x - cx, dy = y - cy, d = Math.sqrt(dx * dx + dy * dy);
+          if (d >= raggio) continue;
+          var k = 1 - d / raggio, f = forza * Math.min(1, k * 1.9) * 92, a = g[(y & 63) * 64 + (x & 63)], b = g[((y + 29) & 63) * 64 + ((x + 17) & 63)], c = g[((y + 11) & 63) * 64 + ((x + 41) & 63)];
+          if (f < 1) continue;
+          nascosti[i] = 1;
+          volo.push(x + (dx / (d || 1) * 0.55 + (a - 0.5) * 1.9) * f * c * 1.7 + Math.sin(ora * 3 + a * 9) * f * 0.06, y + (dy / (d || 1) * 0.55 + (b - 0.5) * 1.9) * f * c * 1.7 - f * 0.15, px[i], f * c > 7 ? 1 : 0);
+        }
+      }
+      var volo = [], nascosti = new Uint8Array(RW * RH);
+      function ritratto(ora) {
+        if (temaAttuale() !== tema) cambiaTema();
+        if (!punti) return;
+        var q = scelta >= 0 ? scelta : sola, i, x, y, g = grana();
+        for (i = 0; i < 3; i++) peso[i] += ((q === i ? 1 : 0) - peso[i]) * 0.13;
+        mano.forza *= 0.93;
+        var fermo = peso[0] < 0.01 && peso[1] < 0.01 && peso[2] < 0.01 && mano.forza < 0.012;
+        if (fermo && !sporco) return;
+        sporco = !fermo;
+        /* luce */
+        var wl = peso[0] < 0.01 ? 0 : peso[0], pl = punta[0], lx = pl ? pl[0] * RW : RW * (0.52 + 0.3 * Math.cos(ora * 1.1)), ly = pl ? pl[1] * RH : RH * (0.45 + 0.24 * Math.sin(ora * 1.6));
+        /* errore */
+        var we = peso[1] < 0.01 ? 0 : peso[1], passo = Math.floor(ora * 12), pe = punta[1];
+        for (y = 0; y < RH; y++) {
+          var s = 0;
+          if (we) {
+            var f = Math.floor(y / 9), n = g[(passo * 7 + f * 13) & 4095], m = g[(passo * 31 + f * 57 + 900) & 4095];
+            if (n < 0.34) s = (m - 0.5) * 210 * we;
+            if (pe) { var z = 1 - Math.min(1, Math.abs(y / RH - pe[1]) * 4); s += (pe[0] - 0.5) * 380 * z * z * we; }
+          }
+          riga[y] = s;
+        }
+        for (y = 0, i = 0; y < RH; y++) {
+          var sp = riga[y], tinta = Math.abs(sp) > 14 ? ROSSO : inchiostro;
+          for (x = 0; x < RW; x++, i++) {
+            var sx = x - sp, on = sx >= 0 && sx < RW ? punti[y * RW + sx] : 0;
+            if (on && wl) { var ax = x - lx, ay = y - ly, L = 1.5 / (1 + (ax * ax + ay * ay) / 9000) - 0.12; if (1 - (1 - L) * wl < g[(y & 63) * 64 + (x & 63)]) on = 0; }
+            px[i] = on ? tinta : 0;
+          }
+        }
+        /* corpo */
+        if (peso[2] > 0.01 || mano.forza > 0.012) {
+          volo.length = 0; nascosti.fill(0);
+          if (peso[2] > 0.01) {
+            var pp = punta[2], bx = pp ? pp[0] * RW : RW * (0.5 + 0.34 * Math.sin(ora * 1.25)), by = pp ? RH * (0.2 + 0.6 * pp[1]) : RH * (0.46 + 0.12 * Math.cos(ora * 1.7));
+            dissolvi(ora, bx, by, 150, peso[2], nascosti);
+          }
+          if (mano.forza > 0.012) dissolvi(ora, mano.x, mano.y, 120, mano.forza, nascosti);
+          for (i = 0; i < nascosti.length; i++) if (nascosti[i]) px[i] = 0;
+          for (i = 0; i < volo.length; i += 4) {
+            x = Math.round(volo[i]); y = Math.round(volo[i + 1]);
+            if (x >= 0 && x < RW && y >= 0 && y < RH) px[y * RW + x] = volo[i + 3] ? ROSSO : volo[i + 2];
+          }
+        }
+        pc.putImageData(im, 0, 0);
+        var sc = Math.max(1, Math.min(3, Math.ceil(figura.clientWidth * (window.devicePixelRatio || 1) / RW)));
+        if (tela.width !== RW * sc) { tela.width = RW * sc; tela.height = RH * sc; }
+        var tc = tela.getContext("2d"); tc.imageSmoothingEnabled = false;
+        tc.clearRect(0, 0, tela.width, tela.height); tc.drawImage(piccola, 0, 0, tela.width, tela.height);
+        if (!tela.parentNode) { figura.appendChild(tela); figura.classList.add("rete__figura--viva"); }
+      }
+
+      function fermi() { quadri.forEach(function (r, i) { r.disegna([2.2, 1, 1.9][i], null, 0); }); }
+      occhi.onload = function () { if (calma) fermi(); };
+      occhi.src = "immagini/profilo/occhi.jpg";
+
+      var ultimo = 0, ora = 0, prossima = 1.6, giro = 0, inVista = false;
+      function anima(ms) {
+        if (!inVista || !box.contains(svg)) { inVista = false; return; }
+        requestAnimationFrame(anima);
+        if (ms - ultimo < 31) return;
+        ora += Math.min(0.1, (ms - ultimo) / 1000); ultimo = ms;
+        /* se nessuno tocca niente, ogni tanto una condizione agisce da sola */
+        if (scelta < 0 && !mano.dentro && ora > prossima) {
+          if (sola < 0) { sola = giro++ % 3; prossima = ora + 2.6; } else { sola = -1; prossima = ora + 3.4; }
+          accendi();
+        } else if (scelta >= 0 || mano.dentro) { prossima = ora + 3; if (sola >= 0) { sola = -1; accendi(); } }
+        quadri.forEach(function (r, i) { r.disegna(ora, punta[i], scelta === i || sola === i ? 1 : 0); });
+        ritratto(ora);
+      }
+      if (!calma && "IntersectionObserver" in window) {
+        new IntersectionObserver(function (v) {
+          var si = v[v.length - 1].isIntersecting;
+          if (si && !inVista) { inVista = true; ultimo = performance.now(); requestAnimationFrame(anima); } else if (!si) inVista = false;
+        }).observe(box.parentNode);
+      } else calma = true;
+
       requestAnimationFrame(reteCavi);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (reteCavi) reteCavi(); });
       if ("ResizeObserver" in window) new ResizeObserver(function () { if (reteCavi && box.contains(svg)) reteCavi(); }).observe(box.parentNode);
-      if (!calma && "IntersectionObserver" in window) {
-        var giro = 0;
-        new IntersectionObserver(function (v) {
-          clearInterval(giro);
-          if (v[0].isIntersecting) giro = setInterval(function () {
-            if (!box.contains(svg)) { clearInterval(giro); return; }
-            if (!document.hidden) tessere[Math.floor(Math.random() * tessere.length)].disturba();
-          }, 1500);
-        }).observe(fila);
-      }
       return true;
     }
 

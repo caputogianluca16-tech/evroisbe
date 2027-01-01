@@ -402,7 +402,7 @@ singletons:
         widget: boolean
         required: false
         default: true
-        hint: Acceso, nell'about c'è il tuo ritratto a retino con i lavori del portfolio collegati. Spento, si vede la foto normale.
+        hint: Acceso, nell'about c'è il tuo ritratto a retino collegato a luce, errore e corpo. Spento, si vede la foto normale.
       - name: about
         label: 📝 About
         widget: text
