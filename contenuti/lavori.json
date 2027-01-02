@@ -146,7 +146,7 @@
       "anno": "2026",
       "categoria": "graphics",
       "breve": "Il mio marchio: la firma del sito, ferma, e dietro la sua ombra che balla, disegnata solo a contorno. Con il manuale d'uso e l'immagine coordinata.",
-      "copertina": "/immagini/evroisbe/copertina-carta.webp",
+      "copertina": "/immagini/evroisbe/copertina-firme.webp",
       "testo": "EVROISBE è il nome con cui firmo i miei lavori. Per dargli un marchio sono partito dal mio vecchio logo, con le lettere che ballavano, e dalla firma di questo sito: nera, larga e ferma.\n\n## Il marchio\n\nSi chiama Ombra. Davanti c'è la firma piena; dietro, la sua ombra si muove per conto suo: ogni lettera ruota, cambia scala e si sposta di poco, come faceva il vecchio logo. L'ombra è disegnata solo a contorno, come una traccia o un'eco, e da vicino ci si accorge che non corrisponde alle lettere. È nera sui fondi chiari o colorati e bianca su quelli scuri: il colore lo portano le opere.\n\n## Dalle bozze alla scelta\n\nLe direzioni erano cinque: Rimbalzo, Ombra, Genealogia, Salto e Blocco. Ne sono rimaste due, Ombra e Salto, e alla fine solo Ombra. L'ombra, che nelle bozze era piena e color corallo, è diventata un contorno, e il marchio un bianco e nero.\n\n## Il manuale\n\nVentuno pagine di regole: la gabbia di costruzione, che ha per modulo l'altezza delle maiuscole; le quattro versioni (Ombra, la Firma per gli usi piccoli, l'icona EVRO / ISBE per i formati quadrati, la favicon con la sola O); l'area di rispetto, le dimensioni minime, i colori, la tipografia e gli usi scorretti. I caratteri sono quelli del sito, Archivo e Space Mono; i colori sono il nero, la carta e il bianco, più un grigio per i testi secondari.\n\n## L'immagine coordinata\n\nBiglietto da visita, carta intestata e busta si stampano con un solo inchiostro, il nero. Per gli schermi ci sono la firma email, la foto profilo e la copertina dei social, la filigrana e il cartello finale dei video; sugli oggetti, la borsa, il taccuino, la maglietta e gli adesivi. Qui si sfoglia tutto il manuale.",
       "libri": [
         {
@@ -170,7 +170,7 @@
       "tecnica": "Marchio vettoriale, manuale d'uso in A4 orizzontale (21 pagine), stampa a un colore",
       "crediti": "Progetto personale",
       "nascosto": false,
-      "anteprima_video": "/video/anteprime/evroisbe-carta.mp4"
+      "anteprima_video": "/video/anteprime/evroisbe.mp4"
     },
     {
       "titolo": "Genealogie dell'instabilità",
@@ -228,7 +228,7 @@
       "anno": "2025",
       "categoria": "graphics",
       "breve": "Una graphic novel in dieci doppie tavole, nata da un haiku e presente in «R-esistenze»: un automa difende il cemento dalla natura, finché la natura entra nei suoi circuiti.",
-      "copertina": "/immagini/infrangere-il-cemento/copertina-carta.webp",
+      "copertina": "/immagini/infrangere-il-cemento/copertina-seme.webp",
       "testo": "«Infrangere il cemento» è una graphic novel muta in dieci doppie tavole, sviluppo per immagini di un haiku: «Gaia scienza / cemento avanza / resilienza». Il suo tema è il conflitto fra l'artificio tecnologico e la forza vitale della natura.\n\n## La storia\n\nIn una metropoli brutalista da cui l'uomo è scomparso, il robot X-7 sigilla le crepe ed estirpa ogni forma di vita che turbi l'ordine. La vegetazione avanza comunque, prima nelle fessure del cemento, poi nella sua corazza e nei suoi circuiti. Il guasto ne altera lo sguardo. X-7 tenta di strapparsi il braccio invaso, si arresta, osserva; infine raccoglie un seme e lo pianta. Il suo corpo si fa terreno, e l'ultima tavola è un albero che ne porta il nome.\n\n## Dalla parola all'immagine\n\nIl progetto nasce nel 2025 come esercizio di traduzione fra linguaggi: dall'haiku alla sceneggiatura per un cortometraggio con il suo storyboard, poi al testo teatrale in cinque scene e alle tavole. A ogni passaggio la parola si ritira, finché resta soltanto l'haiku, inciso sulla corteccia dell'albero finale. Anche il colore è racconto: le prime tavole sono in bianco e nero, con il solo rosso dell'occhio e il verde della linfa, e si aprono al colore man mano che la natura avanza.\n\n## La pubblicazione\n\nLa sintesi dell'opera occupa la pagina 93 di «R-esistenze. Culture etiche ed artistiche differenti», Antologia 2025/2026 (Albertina Press / Gli Ori), su invito del curatore, prof. Andrea Balzola. Il volume raccoglie, fra gli altri, contributi di Marina Abramović, Tony Cragg, Franko B, Shilpa Gupta e Fritjof Capra.\n\nQui si sfogliano la pagina del volume e, subito dopo, la graphic novel completa.",
       "en": {
         "titolo": "Breaking the Concrete",
@@ -279,11 +279,7 @@
         "/immagini/infrangere-il-cemento/6.jpg",
         "/immagini/infrangere-il-cemento/8.jpg"
       ],
-      "anteprima_punti": [
-        "/immagini/infrangere-il-cemento/punti-2@0.77,0.45",
-        "/immagini/infrangere-il-cemento/punti-3@0.885,0.34",
-        "/immagini/infrangere-il-cemento/punti-1@0.415,0.83"
-      ]
+      "anteprima_video": "/video/anteprime/infrangere-il-cemento.mp4"
     },
     {
       "titolo": "Franco Bassi",
@@ -329,8 +325,8 @@
       "anno": "2022",
       "categoria": "graphics",
       "breve": "Identità visiva per una content creator attivista: una W in 3D la cui ombra scrive M, con manuale d'uso e immagine coordinata.",
-      "copertina": "/immagini/we-matter/copertina-carta.webp",
-      "anteprima_video": "/video/anteprime/we-matter-carta.mp4",
+      "copertina": "/immagini/we-matter/copertina-marchio.webp",
+      "anteprima_video": "/video/anteprime/we-matter.mp4",
       "video": [
         {
           "file": "/video/we-matter.mp4",
@@ -488,7 +484,7 @@
       "anno": "2023",
       "categoria": "stills",
       "breve": "L'elaborato della tesi triennale: fotomontaggi digitali che applicano al corpo i procedimenti della Nuova Visione.",
-      "copertina": "/immagini/fotomontaggi/copertina-due.jpg",
+      "copertina": "/immagini/fotomontaggi/copertina-coppia.jpg",
       "testo": "I fotomontaggi sono l'elaborato pratico della tesi triennale «L. Moholy-Nagy: dare forma alla luce», discussa all'Accademia di Belle Arti di Bari nel 2023.\n\n## La tesi\n\nLa ricerca ricostruisce il passaggio con cui, al Bauhaus, la fotografia smette di documentare il visibile e diventa uno strumento per produrlo. Al centro è László Moholy-Nagy, che dal 1923 porta nella scuola di Weimar e poi di Dessau l'idea di un'arte fondata sull'unità fra tecnica ed espressione. Per lui la macchina fotografica non imita l'occhio, ne estende le facoltà: rivela scorci, scale e rapporti di luce che la visione naturale non coglie. Vedere è quindi una competenza che si educa, e l'artista ne è responsabile di fronte alla società.\n\n## Dare forma alla luce\n\nLa tesi segue questa idea attraverso le tecniche che la mettono in opera. Il fotogramma elimina l'obiettivo e registra direttamente sulla carta sensibile l'incontro fra luce e oggetto. Il fotomontaggio, la doppia esposizione e la solarizzazione compongono immagini che nessuno sguardo potrebbe incontrare nel reale. I punti di vista della Nuova Visione (Neues Sehen) sottraggono il soggetto all'abitudine. Nel Modulatore di luce e spazio, infine, la luce non illumina più una forma: è la forma. La ricerca discute anche le obiezioni mosse a questa visione, giudicata troppo distaccata e meccanica, e ne ritrova l'eredità nella fotografia contemporanea e nelle arti digitali.\n\n## I fotomontaggi\n\nL'elaborato traduce quella grammatica nel corpo umano. Ogni immagine parte da fotografie in bianco e nero e ne ricostruisce il soggetto con i procedimenti studiati nella tesi: il negativo, la simmetria speculare, la sovrapposizione, l'ombra separata dal corpo che la produce. La figura perde la propria unità e diventa materiale da comporre. Due torsi si aprono come ali di falena; un uomo dalla testa di capra attraversa una sequenza di corpi distesi; una mano si sdoppia nel proprio negativo. La figura in piedi, con il profilo della sua ombra sul muro, riprende direttamente una fotografia di Moholy-Nagy.\n\nLe immagini sono composte interamente a mano, in digitale, senza intelligenza artificiale.\n\n## Il seguito\n\nLa fiducia in un apparato capace di ordinare la visione è il punto da cui muove la ricerca successiva. «Genealogie dell'instabilità» osserva lo stesso problema dal lato opposto e si chiede che cosa accada quando quella forma cede.",
       "en": {
         "titolo": "László Moholy-Nagy: Giving Form to Light",

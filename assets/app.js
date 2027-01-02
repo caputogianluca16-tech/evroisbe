@@ -363,10 +363,6 @@
         copertina: relativo(p.copertina) || immagini[0] || (libri[0] && (libri[0].copertina || libri[0].pagine[0])) || "",
         fuoco: fuocoCss(p.fuoco),
         anteprimaVideo: relativo(p.anteprima_video),
-        punti: lista(p.anteprima_punti).map(function (x) {          /* «file@x,y»: da dove comincia la crepa */
-          var m = x.split("@"), o = (m[1] || "0.5,0.5").split(",");
-          return { file: relativo(m[0]), x: parseFloat(o[0]) || 0, y: parseFloat(o[1]) || 0 };
-        }),
         anteprime: lista(p.anteprime).map(relativo),
         video: videoLista(p.video),
         immagini: immagini,
@@ -736,8 +732,8 @@
 
     /* ---------- anteprime che si muovono ----------
        Al passaggio del mouse (o, sul telefono, quando l'anteprima è in vista) la copertina si sgrana in punti,
-       a partire da dove sta il puntatore, e sotto compare l'anteprima: un video, le altre immagini del lavoro,
-       oppure una storia fatta solo di punti. Uscendo la copertina si ricompone allo stesso modo. */
+       a partire da dove sta il puntatore, e sotto compare l'anteprima: un video o le altre immagini del lavoro.
+       Uscendo la copertina si ricompone allo stesso modo. */
     var conMouse = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     var risparmio = !!(navigator.connection && navigator.connection.saveData);
     var ROSSO_PX = 0xFF1B24E3;
@@ -753,7 +749,7 @@
       return f.slice(0, 9);
     }
 
-    /* che cosa si vede adesso nel riquadro: copertina, clip, scorre o punti */
+    /* che cosa si vede adesso nel riquadro: copertina, clip o scorre */
     function strato(a) { return a.getAttribute("data-strato") || "copertina"; }
     function mostraStrato(a, nome) { a.setAttribute("data-strato", nome); }
 
@@ -768,11 +764,10 @@
         x.drawImage(im, (W - w * s) / 2, (H - h * s) / 2, w * s, h * s);
       }
       var quale = strato(a), stile = getComputedStyle(box);
-      x.fillStyle = quale === "clip" ? "#000" : quale === "punti" || quale === "scorre" ? "#EBEBE9" : stile.getPropertyValue("--velo");
+      x.fillStyle = quale === "clip" ? "#000" : quale === "scorre" ? "#EBEBE9" : stile.getPropertyValue("--velo");
       x.fillRect(0, 0, W, H);
       try {
         if (quale === "clip" && a._clip) metti(a._clip, a._clip.videoWidth, a._clip.videoHeight, a._clip.classList.contains("opera__clip--intera"));
-        else if (quale === "punti" && a._punti) { x.imageSmoothingEnabled = false; x.drawImage(a._punti.tela, 0, 0, W, H); }
         else if (quale === "scorre" && a._scorre) {
           var R = box.getBoundingClientRect();
           $$("img", a._scorre.lastra).forEach(function (im) {
@@ -925,7 +920,6 @@
       if (!p || a.hidden || a._attiva) return;
       a._attiva = true;
       var box = $(".opera__img", a);
-      if (p.punti.length) { storiaAPunti(a, box, p); return; }
       if (p.anteprimaVideo) {
         var v = a._clip;
         if (!v) {
@@ -997,125 +991,6 @@
       });
     }
 
-    /* ---------- una storia fatta solo di punti ----------
-       Le tavole sono disegni a retino, punti neri e rossi sulla carta del sito. Da un punto parte
-       una crepa: i punti si staccano, cadono, si posano in polvere; poi la polvere cresce dal basso
-       e diventa la tavola dopo. I punti rossi restano rossi: l'occhio dell'automa finisce per essere un fiore. */
-    var tavole = {};
-    function caricaTavola(file, fatto) {
-      var k = file + ".png";
-      if (tavole[k]) { fatto(tavole[k]); return; }
-      var im = new Image();
-      im.onload = function () {
-        var w = im.naturalWidth, h = im.naturalHeight, c = document.createElement("canvas"), x = c.getContext("2d", { willReadFrequently: true });
-        c.width = w; c.height = h;
-        x.drawImage(im, 0, 0);
-        var d = x.getImageData(0, 0, w, h).data, T = { w: w, h: h, neri: [], rossi: [] }, i, j;
-        /* colonna per colonna, dall'alto in basso: così due tavole si accoppiano punto a punto senza incroci */
-        for (i = 0; i < w; i++) for (j = 0; j < h; j++) {
-          var q = (j * w + i) * 4;
-          if (d[q + 3] > 127) (d[q] > 110 && d[q + 1] < 100 ? T.rossi : T.neri).push(j * w + i);
-        }
-        tavole[k] = T;
-        fatto(T);
-      };
-      im.src = k;
-    }
-    function passaggioPunti(A, B, ox, oy) {
-      var w = A.w, h = A.h, g = grana(), n = 0, liste = [[A.neri, B.neri, 0], [A.rossi, B.rossi, 1]];
-      liste.forEach(function (l) { n += Math.max(l[0].length, l[1].length); });
-      var P = { n: n, ax: new Float32Array(n), ay: new Float32Array(n), bx: new Float32Array(n), by: new Float32Array(n), via: new Float32Array(n), cade: new Float32Array(n), vx: new Float32Array(n), px: new Float32Array(n), py: new Float32Array(n), su: new Float32Array(n), caso: new Float32Array(n), rosso: new Uint8Array(n), dura: 0 };
-      var k = 0, lontano = Math.hypot(Math.max(ox, 1 - ox) * w, Math.max(oy, 1 - oy) * h);
-      liste.forEach(function (l) {
-        var a = l[0], b = l[1], m = Math.max(a.length, b.length), i;
-        if (!a.length || !b.length) { P.n -= m; return; }
-        for (i = 0; i < m; i++, k++) {
-          var qa = a[Math.floor(i * a.length / m)], qb = b[Math.floor(i * b.length / m)];
-          var ax = qa % w, ay = (qa - ax) / w, bx = qb % w, by = (qb - bx) / w;
-          var n1 = g[(i * 7 + ax) & 4095], n2 = g[(i * 13 + ay * 5 + 901) & 4095], n3 = g[(i * 29 + 377) & 4095];
-          P.ax[k] = ax; P.ay[k] = ay; P.bx[k] = bx; P.by[k] = by; P.rosso[k] = l[2]; P.caso[k] = n3;
-          P.via[k] = Math.hypot(ax - ox * w, ay - oy * h) / lontano * 0.95 + n1 * 0.22;
-          P.py[k] = h - 1 - n2 * n2 * h * (0.07 + 0.03 * Math.sin(ax * 0.021) + 0.025 * Math.sin(ax * 0.057 + 1));
-          P.cade[k] = Math.sqrt(Math.max(0, 2 * (P.py[k] - ay)) / 1500) + 0.02;
-          P.vx[k] = (n1 - 0.5) * 70 + (ax - ox * w) * 0.16;
-          P.px[k] = ax + P.vx[k] * P.cade[k];
-          /* cresce dal basso, a ciuffi: ogni colonnina col suo passo; prima però deve essere caduto */
-          P.su[k] = Math.max(0.95 + (1 - by / h) * 0.7 + g[((bx >> 3) * 17 + 50) & 4095] * 0.4 + n2 * 0.15, P.via[k] + P.cade[k] + 0.05);
-          if (P.su[k] > P.dura) P.dura = P.su[k];
-        }
-      });
-      P.dura += 0.8;
-      return P;
-    }
-    function storiaAPunti(a, box, p) {
-      var s = a._punti;
-      if (!s) {
-        s = a._punti = { tela: el("canvas", { class: "opera__punti", "aria-hidden": "true" }), piccola: document.createElement("canvas"), giro: 0, mano: null };
-        box.appendChild(s.tela);
-        a.addEventListener("pointermove", function (e) {
-          var R = box.getBoundingClientRect();
-          s.mano = e.pointerType === "mouse" && e.clientY < R.bottom ? [(e.clientX - R.left) / R.width, (e.clientY - R.top) / R.height] : null;
-        });
-        a.addEventListener("pointerleave", function () { s.mano = null; });
-      }
-      var mio = ++s.giro, T = [], mancano = p.punti.length;
-      p.punti.forEach(function (x, i) { caricaTavola(x.file, function (q) { T[i] = q; if (--mancano === 0) parti(); }); });
-      function parti() {
-        if (!a._attiva || mio !== s.giro) return;
-        var w = T[0].w, h = T[0].h, pc = s.piccola.getContext("2d"), tc = s.tela.getContext("2d"), N = T.length;
-        s.piccola.width = w; s.piccola.height = h;
-        var im = pc.createImageData(w, h), px = new Uint32Array(im.data.buffer), nero = 0xFF000000;
-        var passi = [], i = 0, da = 0, spinta = 0, mx = 0, my = 0, PAUSA = [0.8, 1.7, 1];
-        function disegna(tt) {
-          var P = passi[i] || (passi[i] = passaggioPunti(T[i], T[(i + 1) % N], p.punti[i].x, p.punti[i].y));
-          px.fill(0);
-          spinta += ((s.mano && conMouse ? 1 : 0) - spinta) * 0.12;
-          if (s.mano) { mx = s.mano[0] * w; my = s.mano[1] * h; }
-          var R = 46, forte = spinta * Math.max(0, Math.min(1, Math.min(mx, w - mx, my, h - my) / 30)), k, n = P.n;
-          for (k = 0; k < n; k++) {
-            var x, y, c = P.rosso[k], tau = tt - P.via[k];
-            if (tau <= 0) { x = P.ax[k]; y = P.ay[k]; }
-            else if (tt < P.su[k]) {
-              if (tau < P.cade[k]) {
-                x = P.ax[k] + P.vx[k] * tau; y = P.ay[k] + 750 * tau * tau;
-                if (tau < 0.16 && P.caso[k] < 0.4) c = 1;
-              } else { x = P.px[k]; y = P.py[k]; }
-            } else {
-              var e = Math.min(1, (tt - P.su[k]) / 0.8), q = 1 - (1 - e) * (1 - e) * (1 - e), z = q * q;
-              x = P.px[k] + (P.bx[k] - P.px[k]) * z + Math.sin(e * 5 + P.caso[k] * 6) * 7 * (1 - q); y = P.py[k] + (P.by[k] - P.py[k]) * q;
-            }
-            if (forte > 0.02) {
-              var dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy;
-              if (d2 < R * R && d2 > 0) {
-                var d = Math.sqrt(d2), f = (1 - d / R) * forte * (10 + 34 * P.caso[k]);
-                x += dx / d * f; y += dy / d * f;
-                if (f > 15) c = 1;
-              }
-            }
-            x = (x + 0.5) | 0; y = (y + 0.5) | 0;
-            if (x >= 0 && x < w && y >= 0 && y < h) px[y * w + x] = c ? ROSSO_PX : nero;
-          }
-          pc.putImageData(im, 0, 0);
-          var sc = Math.max(1, Math.min(3, Math.round(box.clientWidth * (window.devicePixelRatio || 1) / w)));
-          if (s.tela.width !== w * sc) { s.tela.width = w * sc; s.tela.height = h * sc; }
-          tc.imageSmoothingEnabled = false;
-          tc.clearRect(0, 0, s.tela.width, s.tela.height);
-          tc.drawImage(s.piccola, 0, 0, s.tela.width, s.tela.height);
-        }
-        disegna(0);
-        sgrana(a, function () { mostraStrato(a, "punti"); }, a._px, a._py);
-        (function passo(ms) {
-          if (mio !== s.giro || !a.isConnected) return;
-          if (!a._attiva && !(a._grana && a._grana.viva)) return;
-          requestAnimationFrame(passo);
-          if (!a._attiva) return;
-          if (!da) da = ms;
-          var tt = (ms - da) / 1000 - PAUSA[Math.min(i, PAUSA.length - 1)];
-          if (tt > passi[i].dura) { i = (i + 1) % N; da = ms; tt = 0; }
-          disegna(Math.max(0, tt));
-        })(performance.now());
-      }
-    }
     /* Senza nessuno sopra le anteprime non restano ferme:
        - sul computer si anima da sola un'anteprima alla volta, a turno fra quelle in vista;
          appena il mouse va su un lavoro, si muove solo quello;
@@ -1124,7 +999,7 @@
       if (calma) return;
       var carte = $$(".opera").filter(function (a) {
         var p = a._p;
-        return p && (p.punti.length || p.anteprimaVideo || fotogrammi(p).length > 1);
+        return p && (p.anteprimaVideo || fotogrammi(p).length > 1);
       });
       if (!carte.length) return;
       var sotto = null;                       /* il lavoro sotto il mouse */
@@ -1159,7 +1034,7 @@
           if (giro.attuale && giro.attuale !== sotto) ferma(giro.attuale);
           giro.attuale = null;
           giro.timer = setTimeout(passoGiro, 900);
-        }, a._p.punti.length ? 9500 : a._p.anteprimaVideo ? 5200 : 6300);
+        }, a._p.anteprimaVideo ? 5200 : 6300);
       }
       function alCentro() {
         var meta = window.innerHeight / 2, scelta = null, d = Infinity;
@@ -1653,10 +1528,19 @@
       var box = $("#about-testo");
       box.textContent = "";
       var righe = lista(trad(D, "about"));
-      righe.forEach(function (x) { box.appendChild(el("p", { text: x.replace(/R-esistenze/g, "R\u2060-\u2060esistenze") })); });
+      righe.forEach(function (r, i) {
+        var x = el("p", { class: i ? "" : "about__attacco" });
+        /* i titoli dei lavori fra virgolette portano al lavoro */
+        r.split(/([«“][^»”]+[»”])/).forEach(function (q) {
+          var nome = /^[«“]/.test(q) ? q.slice(1, -1).toLowerCase() : "";
+          var p = nome && progetti.filter(function (y) { return titoloDi(y).toLowerCase() === nome || testo(y.raw.titolo).toLowerCase() === nome; })[0];
+          x.appendChild(p ? el("a", { href: "#" + p.slug, text: q.slice(1, -1) }) : document.createTextNode(q.replace(/R-esistenze/g, "R\u2060-\u2060esistenze")));
+        });
+        box.appendChild(x);
+      });
       $("#about").hidden = !rete && !c && !foto && !righe.length;
       var m = $("#menu-about");
-      if (m) { m.textContent = ""; if (righe.length) m.appendChild(el("p", { text: righe[0] })); if (righe[1]) m.appendChild(el("p", { text: (righe[1].match(/^[\s\S]*?[.:](?=\s|$)/) || [righe[1]])[0].replace(/:$/, ".") })); }
+      if (m) { m.textContent = ""; if (righe.length) m.appendChild(el("p", { text: righe[0] })); if (righe[1]) m.appendChild(el("p", { text: (righe[1].match(/^[\s\S]*?\.(?=\s|$)/) || [righe[1]])[0] })); }
     }
 
     /* ---------- curriculum ---------- */

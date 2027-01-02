@@ -90,13 +90,6 @@ singletons:
               default:
                 config:
                   max_file_size: 3145728
-          - name: anteprima_punti
-            label: ⚫ Anteprima a punti
-            widget: list
-            required: false
-            collapsed: true
-            field: { name: tavola, label: Tavola, widget: string }
-            hint: "Una storia fatta di punti, al posto del video. Le tavole vanno preparate apposta: se non sai cosa sono, lascia questo campo com'è."
           - name: anteprime
             label: 🎞️ Immagini che scorrono nell'anteprima
             widget: image
