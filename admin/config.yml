@@ -6,6 +6,8 @@ backend:
   # account GitHub e nome del repository del sito: «nome-utente/nome-repository»
   repo: caputogianluca16-tech/evroisbe
   branch: main
+  # si entra solo con il token: il pulsante «Accedi con GitHub» porterebbe a una pagina che non funziona
+  auth_methods: [token]
 
 app_title: EVROISBE · pannello
 site_url: https://evroisbe.com

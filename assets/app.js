@@ -524,34 +524,41 @@
       });
     }
 
-    /* accanto al logo: le parti della sezione in cui si è, e nient'altro */
+    /* accanto al logo: la sezione in cui si è e le sue parti, e nient'altro */
     function disegnaQui() {
       var box = $("#qui");
       if (!box) return;
-      var pagina = paginaAperta();
+      var pagina = paginaAperta(), sezione = pagina === "lavoro" ? "portfolio" : pagina, parti = [];
       box.textContent = "";
-      if (pagina === "portfolio" || pagina === "lavoro") {
-        CATEGORIE.forEach(function (c) { box.appendChild(filtroCategoria(c)); });
-        if (pagina === "lavoro") {
-          var p = lavoroDa(hashAttuale()), n = progetti.length, i = progetti.indexOf(p);
-          if (i >= 0 && n > 1) {
-            var prec = progetti[(i - 1 + n) % n], succ = progetti[(i + 1) % n];
-            box.appendChild(el("span", { class: "qui__passo" }, [
-              el("a", { href: "#" + prec.slug, "aria-label": t("precedente") + ": " + titoloDi(prec), text: "←" }),
-              el("span", { text: due(i + 1) + "/" + due(n) }),
-              el("a", { href: "#" + succ.slug, "aria-label": t("successivo") + ": " + titoloDi(succ), text: "→" })
-            ]));
-          }
+      if (SEZIONI.indexOf(sezione) < 0) return;
+      box.appendChild(el("a", { class: "qui__sezione", href: "#" + sezione, text: t(sezione), onclick: function (e) { if (pagina === sezione) { e.preventDefault(); vai(0); } } }));
+      if (sezione === "portfolio") parti = CATEGORIE.map(filtroCategoria);
+      if (sezione === "curriculum") parti = $$(".cv__sezione").map(function (d, i) {
+        var nome = $("summary > span", d);
+        return el("a", { class: "filtro", href: "#curriculum", text: (nome ? nome.textContent : "").toLowerCase(), onclick: function (e) { e.preventDefault(); apriCv(i); } });
+      });
+      if (parti.length) box.appendChild(el("span", { class: "qui__parti" }, parti));
+      if (pagina === "lavoro") {
+        var p = lavoroDa(hashAttuale()), n = progetti.length, i = progetti.indexOf(p);
+        if (i >= 0 && n > 1) {
+          var prec = progetti[(i - 1 + n) % n], succ = progetti[(i + 1) % n];
+          box.appendChild(el("span", { class: "qui__passo" }, [
+            el("a", { href: "#" + prec.slug, "aria-label": t("precedente") + ": " + titoloDi(prec), text: "←" }),
+            el("span", { text: due(i + 1) + "/" + due(n) }),
+            el("a", { href: "#" + succ.slug, "aria-label": t("successivo") + ": " + titoloDi(succ), text: "→" })
+          ]));
         }
-        segnaCategoria(categoriaAttiva);
-      } else if (pagina === "curriculum") {
-        $$(".cv__sezione").forEach(function (d, i) {
-          var nome = $("summary > span", d);
-          box.appendChild(el("a", { class: "filtro", href: "#curriculum", text: (nome ? nome.textContent : "").toLowerCase(), onclick: function (e) { e.preventDefault(); apriCv(i); } }));
-        });
-      } else if (SEZIONI.indexOf(pagina) >= 0) {
-        box.appendChild(el("span", { class: "filtro", "aria-current": "true", text: t(pagina) }));
       }
+      if (sezione === "portfolio") segnaCategoria(categoriaAttiva);
+      misuraTestata();
+    }
+    /* quanto è larga la parte in alto: la frase della categoria le sta accanto, a destra, se c'è posto */
+    function misuraTestata() {
+      if (!largo()) return;
+      var w = $(".testata").offsetWidth;
+      if (!w) return;
+      radice.style.setProperty("--testata", w + "px");
+      radice.classList.toggle("testata-lunga", window.innerWidth - w < 300);
     }
 
     /* scorrendo in giù quello che sta in alto se ne va, e torna appena si risale;
@@ -781,7 +788,7 @@
         x.drawImage(im, (W - w * s) / 2, (H - h * s) / 2, w * s, h * s);
       }
       var quale = strato(a), stile = getComputedStyle(box);
-      x.fillStyle = quale === "clip" ? "#000" : quale === "punti" || quale === "scorre" ? "#0B0B0A" : stile.getPropertyValue("--velo");
+      x.fillStyle = quale === "clip" ? "#000" : quale === "punti" || quale === "scorre" ? "#EBEBE9" : stile.getPropertyValue("--velo");
       x.fillRect(0, 0, W, H);
       try {
         if (quale === "clip" && a._clip) metti(a._clip, a._clip.videoWidth, a._clip.videoHeight, a._clip.classList.contains("opera__clip--intera"));
@@ -1011,7 +1018,7 @@
     }
 
     /* ---------- una storia fatta solo di punti ----------
-       Le tavole sono disegni a retino, punti chiari e rossi sul nero. Da un punto parte
+       Le tavole sono disegni a retino, punti neri e rossi sulla carta del sito. Da un punto parte
        una crepa: i punti si staccano, cadono, si posano in polvere; poi la polvere cresce dal basso
        e diventa la tavola dopo. I punti rossi restano rossi: l'occhio dell'automa finisce per essere un fiore. */
     var tavole = {};
@@ -1077,7 +1084,7 @@
         if (!a._attiva || mio !== s.giro) return;
         var w = T[0].w, h = T[0].h, pc = s.piccola.getContext("2d"), tc = s.tela.getContext("2d"), N = T.length;
         s.piccola.width = w; s.piccola.height = h;
-        var im = pc.createImageData(w, h), px = new Uint32Array(im.data.buffer), chiaro = 0xFFE9EBEB;
+        var im = pc.createImageData(w, h), px = new Uint32Array(im.data.buffer), nero = 0xFF000000;
         var passi = [], i = 0, da = 0, spinta = 0, mx = 0, my = 0, PAUSA = [0.8, 1.7, 1];
         function disegna(tt) {
           var P = passi[i] || (passi[i] = passaggioPunti(T[i], T[(i + 1) % N], p.punti[i].x, p.punti[i].y));
@@ -1106,7 +1113,7 @@
               }
             }
             x = (x + 0.5) | 0; y = (y + 0.5) | 0;
-            if (x >= 0 && x < w && y >= 0 && y < h) px[y * w + x] = c ? ROSSO_PX : chiaro;
+            if (x >= 0 && x < w && y >= 0 && y < h) px[y * w + x] = c ? ROSSO_PX : nero;
           }
           pc.putImageData(im, 0, 0);
           var sc = Math.max(1, Math.min(3, Math.round(box.clientWidth * (window.devicePixelRatio || 1) / w)));
@@ -1270,9 +1277,9 @@
         if (pos.some(function (q) { return !(q.w > 0) || !(q.h > 0); })) return;
         var area = 0, stretto = Infinity, largo1 = 0, piccola = Infinity, grande = 0;
         pos.forEach(function (q) { var k = q.w * q.h; area += k; piccola = Math.min(piccola, k); grande = Math.max(grande, k); stretto = Math.min(stretto, q.w); largo1 = Math.max(largo1, q.w); });
-        var voto = area * Math.pow(Math.min(1, w / W), 0.6);
+        var voto = area * Math.pow(Math.min(1, w / W), 1.1);
         if (stretto < 190) voto *= Math.pow(stretto / 190, 3);
-        if (n > 1 && largo1 > W * 0.68) voto *= 0.8;
+        if (n > 1 && largo1 > W * 0.68) voto *= 0.35;
         if (grande > piccola * 5) voto *= Math.pow(piccola * 5 / grande, 0.35);      /* niente giganti accanto ai francobolli */
         voto *= Math.pow(pos[0].w * pos[0].h / grande, 0.3);      /* il primo lavoro è il più importante: meglio se è fra i grandi */
         if (alto > H + 1) voto *= Math.pow(H / alto, 3);
@@ -1306,10 +1313,10 @@
       $$(".categoria__lavori").forEach(function (box) {
         var carte = $$(".opera", box);
         if (!largo()) {
-          if (box._composta) { box._composta = false; box.style.height = ""; carte.forEach(function (a) { a.style.left = a.style.top = a.style.width = ""; a.classList.remove("opera--breve"); }); }
+          if (box._composta) { box._composta = false; box.style.height = ""; carte.forEach(function (a) { a.style.left = a.style.top = a.style.width = ""; a.style.removeProperty("--foto"); a.classList.remove("opera--breve", "opera--lato"); }); }
           return;
         }
-        var W = box.clientWidth, H = Math.max(420, Math.min(window.innerHeight - 76 - 40, W * 0.72));
+        var W = box.clientWidth, H = Math.max(420, Math.min(window.innerHeight - 76 - 74, W * 0.62));
         if (!W || !carte.length) return;
         box._composta = true;
         var g = Math.round(Math.max(18, Math.min(34, W * 0.022))), E;
@@ -1330,11 +1337,33 @@
             alte = vere.map(function (v, i) { return giro > 2 ? Math.max(v, alte[i]) : v; });
           }
         };
-        carte.forEach(function (a) { a.classList.remove("opera--breve"); });
+        carte.forEach(function (a) { a.classList.remove("opera--breve", "opera--lato"); });
+        /* pochi lavori, tutti in piedi: sotto le foto resterebbe mezzo schermo vuoto, così il testo va di fianco a ciascuna */
+        var n = carte.length, forme = carte.map(function (a) { return parseFloat(a.style.getPropertyValue("--r")) || 4 / 3; });
+        if (n <= 3 && forme.every(function (q) { return q < 0.9; })) {
+          var somma = forme.reduce(function (q, k) { return q + k; }, 0), vuoto = g * (n - 1) + 16 * n;
+          var hf = Math.min(H + 40, (W - vuoto - 185 * n) / somma);
+          if (hf > H * 0.84) {
+            var lato = Math.min(300, (W - vuoto - hf * somma) / n), xx = 0;
+            carte.forEach(function (a, i) {
+              var w = hf * forme[i];
+              a.classList.add("opera--lato");
+              a.style.setProperty("--foto", w.toFixed(1) + "px");
+              a.style.left = xx.toFixed(1) + "px"; a.style.top = "0px"; a.style.width = (w + 16 + lato).toFixed(1) + "px";
+              xx += w + 16 + lato + g;
+            });
+            box.style.height = Math.ceil(hf) + "px";
+            return;
+          }
+        }
         alte = carte.map(function () { return 70; });
         componiCon();
         for (var volte = 0; volte < 4; volte++) {
-          var strette = carte.filter(function (a) { return a._larga < 300 && !a.classList.contains("opera--breve"); });
+          var intere = carte.filter(function (a) { return !a.classList.contains("opera--breve"); });
+          var strette = intere.filter(function (a) { return a._larga < 300; });
+          /* se una delle piccole perde la frase, o se così non si sta in una schermata, la perdono tutte le piccole insieme */
+          if (n > 2 && (E.alto > H + 1 || strette.some(function (a) { return a !== carte[0]; })))
+            strette = intere.filter(function (a) { return a !== carte[0] || a._larga < 300; });
           if (!strette.length) break;
           strette.forEach(function (a) { a.classList.add("opera--breve"); });
           alte = carte.map(function (a) { return $(".opera__testo", a).offsetHeight + 9; });
@@ -1411,17 +1440,17 @@
           el("header", { class: "categoria__testa" }, [
             el("h3", { class: "categoria__nome", id: c.id + "-t", text: nomeCategoria(c) }),
             el("span", { class: "categoria__conta", text: due(k + 1) + "/" + due(CATEGORIE.length) }),
-            descr ? el("p", { class: "categoria__testo", text: descr }) : null,
-            el("a", {
-              class: "categoria__avanti", href: prossima ? "#" + prossima.id : "#contatti",
-              onclick: function (e) {
-                e.preventDefault();
-                if (prossima) vaiACategoria(prossima.id);
-                else $("#contatti").scrollIntoView({ behavior: calma ? "auto" : "smooth", block: "end" });
-              }
-            }, [frecciaPunti(), el("span", { text: prossima ? nomeCategoria(prossima) : t("contatti") })])
+            descr ? el("p", { class: "categoria__testo", text: descr }) : null
           ]),
-          box
+          box,
+          el("a", {
+            class: "categoria__avanti", href: prossima ? "#" + prossima.id : "#contatti",
+            onclick: function (e) {
+              e.preventDefault();
+              if (prossima) vaiACategoria(prossima.id);
+              else $("#contatti").scrollIntoView({ behavior: calma ? "auto" : "smooth", block: "end" });
+            }
+          }, [frecciaPunti(), el("span", { text: prossima ? nomeCategoria(prossima) : t("contatti") })])
         ]));
       });
       sommaFile();
@@ -2701,12 +2730,13 @@
         if (SEZIONI.indexOf(h) >= 0) segnaIndice(h);
       }
 
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { adattaTitolo(); adattaEmail(); controllaColonna(); disponi(); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { adattaTitolo(); adattaEmail(); controllaColonna(); misuraTestata(); disponi(); });
       window.addEventListener("resize", function () {
         adattaTitolo();
         adattaEmail();
         controllaColonna();
         if (!largo()) chiudiMenu();
+        misuraTestata();
         disponi();
       });
 
