@@ -463,7 +463,7 @@ button { font: inherit; color: inherit; }
   width: 100%;
   height: 100%;
   visibility: hidden;
-  background: var(--carta) url("grana.png");
+  background: #0B0B0A;
   image-rendering: pixelated;
 }
 .opera[data-strato="clip"] .opera__clip,
@@ -478,14 +478,14 @@ button { font: inherit; color: inherit; }
   height: 100%;
   pointer-events: none;
 }
-/* le immagini che scorrono si vedono intere, affiancate o una sopra l'altra, su un fondo neutro */
+/* le immagini che scorrono si vedono intere, affiancate o una sopra l'altra, sul nero dei riquadri a punti */
 .opera__lastra {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--velo);
+  background: #0B0B0A;
 }
 .opera__lastra img {
   display: block;

@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- cosa può caricare questa pagina: solo file del sito, i video di Drive, YouTube e Vimeo, e il modulo della mailing list.
+     Se cambi lo script qui sotto va ricalcolata la sua impronta (sha256). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-iBvXyRT3VYpvW8SRO/he9yHlJZa27fUmtZnWmwPaJe8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' https:; connect-src 'self'; font-src 'self' data:; frame-src https://drive.google.com https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'self' https://buttondown.com; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>EVROISBE | Gianluca Caputo</title>
 <meta name="description" content="Gianluca Caputo (EVROISBE), digital &amp; media artist. Installazioni interattive, creative coding, video, grafica e fotografia.">
 <meta property="og:type" content="website">
@@ -27,7 +31,7 @@
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icona-180.png">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/style.css?v=20270102b">
+<link rel="stylesheet" href="assets/style.css?v=20270102c">
 </head>
 <body>
 
@@ -185,6 +189,6 @@
 
 <noscript><p class="errore pagina">Per vedere il sito attiva JavaScript nel browser. · To view this site, please enable JavaScript.</p></noscript>
 
-<script src="assets/app.js?v=20270102b"></script>
+<script src="assets/app.js?v=20270102c"></script>
 </body>
 </html>

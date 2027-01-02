@@ -71,11 +71,12 @@
       "anteprima_video": "/video/anteprime/laltare-cibernetico.mp4",
       "video": [
         {
-          "link": "https://drive.google.com/file/d/1beBAQnb-gTulioz12KXI_afwiuhQf2ve/view",
+          "file": "/video/laltare-cibernetico.mp4",
           "titolo": "L'installazione in funzione",
           "titolo_en": "The installation running",
           "nota": "Tre pannelli, TouchDesigner in tempo reale",
-          "nota_en": "Three panels, TouchDesigner in real time"
+          "nota_en": "Three panels, TouchDesigner in real time",
+          "anteprima": "/immagini/laltare-cibernetico/video.jpg"
         }
       ],
       "testo": "«L'altare cibernetico» è un'installazione audiovisiva concepita come un rito. Tre pannelli, disposti come un trittico d'altare, si aprono come finestre su un purgatorio digitale. Al centro pulsa un mandala; ai lati scheletri in wireframe, figure delle identità caricate in rete, sono costretti a una danza macabra perpetua. La separazione fra gli schermi li isola e ne accentua la prigionia.\n\n## L'idea\n\nIl tema è l'illusione dell'immortalità digitale: la speranza di conservare i propri dati in eterno si scontra con il decadimento inevitabile della «carne digitale». La danza macabra, che alla fine del Medioevo ricordava a tutti la stessa sorte, riguarda qui i profili e gli archivi. Teschi e scheletri riducono l'identità alla sua struttura essenziale; loop di feedback, rumore video e colori acidi danno forma alla perdita di memoria, finché le figure svaniscono nel rumore di fondo dei server.\n\n## Il sistema\n\nNon è un video montato, è un sistema generativo che risponde al suono in tempo reale. TouchDesigner scompone «Unstable Mind» di Red Scan in bande di frequenza e ne ricava valori numerici: i colpi di cassa distorcono gli scheletri laterali, le frequenze medie e alte deformano il mandala. L'iconografia della techno underground, con un omaggio all'etichetta Union Trance Mission, incontra così l'estetica dell'errore.\n\nIl sottotitolo dell'opera è «Il Rituale di Rete: La Danza Macabra Digitale».",
@@ -105,16 +106,17 @@
       "anno": "2026",
       "categoria": "creative coding",
       "breve": "Un video montato da un programma in Python: un corpo resta trattenuto nei ritardi della propria immagine digitale.",
-      "copertina": "/immagini/latency/2.jpg",
+      "copertina": "/immagini/latency/copertina-occhio.jpg",
       "anteprima_video": "/video/anteprime/latency.mp4",
       "video": [
         {
-          "link": "https://drive.google.com/file/d/1068a4RB1EHK6mubd9k7EMHvUFXyC9jtu/view",
+          "file": "/video/latency.mp4",
           "formato": "1920:816",
           "titolo": "latency",
           "titolo_en": "latency",
           "nota": "Video integrale",
-          "nota_en": "Full video"
+          "nota_en": "Full video",
+          "anteprima": "/immagini/latency/video.jpg"
         }
       ],
       "testo": "«latency» esplora il disallineamento temporale fra il corpo e la sua rappresentazione digitale. Nelle videochiamate e nello streaming l'immagine di sé arriva in ritardo, interrotta da buffer, scatti ed errori di compressione: il video assume questa condizione quotidiana come materia coreografica. Un corpo tenta un movimento fluido e la tecnologia lo trattiene, lo ripete, lo sfalda in pixel. È una metafora dell'ansia tecnologica, del non riuscire a coincidere con la propria immagine.\n\n## Il montaggio\n\nLe clip di partenza sono generate con l'intelligenza artificiale, a inquadratura fissa, come l'occhio freddo di una webcam o di un dispositivo di sorveglianza; il montaggio è affidato a un programma scritto in Python. Il programma analizza «Afx237 v7» di Aphex Twin, ne riconosce i colpi e le frequenze e li usa come partitura: ogni taglio dura quanto l'intervallo fra un colpo e il successivo, i bassi scuotono e disgregano l'immagine, gli acuti vi accendono sopra un reticolo al neon. Il resto è affidato al caso: le clip sono estratte a sorte, gli effetti si combinano e si generano al momento. Rallentamenti e accelerazioni simulano la perdita e il recupero del segnale.\n\n## Il corpo e l'errore\n\nUn sistema di visione artificiale riconosce volto, mani e postura, e dove trova una presenza umana moltiplica la distorsione: l'errore non colpisce l'immagine in modo uniforme, cerca il corpo. A tratti della figura restano soltanto cifre binarie; la densità degli effetti cresce con il brano, fino alla distruzione dell'immagine. I riferimenti sono il minimalismo digitale di Alva Noto e dell'etichetta Raster-Noton e, per la danza, Merce Cunningham, che ha usato il software per generare movimenti altrimenti impossibili.\n\nIl riconoscimento della figura usa MediaPipe. Ogni fotogramma riceve una finitura da schermo catodico, con ombre ciano e luci rosse; la probabilità degli effetti sale dal 90 al 99% nel corso del brano.",
@@ -143,7 +145,7 @@
       "anno": "2026",
       "categoria": "graphics",
       "breve": "Il mio marchio: la firma del sito, ferma, e dietro la sua ombra che balla, disegnata solo a contorno. Con il manuale d'uso e l'immagine coordinata.",
-      "copertina": "/immagini/evroisbe/copertina.jpg",
+      "copertina": "/immagini/evroisbe/copertina-nera.webp",
       "testo": "EVROISBE è il nome con cui firmo i miei lavori. Per dargli un marchio sono partito dal mio vecchio logo, con le lettere che ballavano, e dalla firma di questo sito: nera, larga e ferma.\n\n## Il marchio\n\nSi chiama Ombra. Davanti c'è la firma piena; dietro, la sua ombra si muove per conto suo: ogni lettera ruota, cambia scala e si sposta di poco, come faceva il vecchio logo. L'ombra è disegnata solo a contorno, come una traccia o un'eco, e da vicino ci si accorge che non corrisponde alle lettere. È nera sui fondi chiari o colorati e bianca su quelli scuri: il colore lo portano le opere.\n\n## Dalle bozze alla scelta\n\nLe direzioni erano cinque: Rimbalzo, Ombra, Genealogia, Salto e Blocco. Ne sono rimaste due, Ombra e Salto, e alla fine solo Ombra. L'ombra, che nelle bozze era piena e color corallo, è diventata un contorno, e il marchio un bianco e nero.\n\n## Il manuale\n\nVentuno pagine di regole: la gabbia di costruzione, che ha per modulo l'altezza delle maiuscole; le quattro versioni (Ombra, la Firma per gli usi piccoli, l'icona EVRO / ISBE per i formati quadrati, la favicon con la sola O); l'area di rispetto, le dimensioni minime, i colori, la tipografia e gli usi scorretti. I caratteri sono quelli del sito, Archivo e Space Mono; i colori sono il nero, la carta e il bianco, più un grigio per i testi secondari.\n\n## L'immagine coordinata\n\nBiglietto da visita, carta intestata e busta si stampano con un solo inchiostro, il nero. Per gli schermi ci sono la firma email, la foto profilo e la copertina dei social, la filigrana e il cartello finale dei video; sugli oggetti, la borsa, il taccuino, la maglietta e gli adesivi. Qui si sfoglia tutto il manuale.",
       "libri": [
         {
@@ -166,14 +168,15 @@
       },
       "tecnica": "Marchio vettoriale, manuale d'uso in A4 orizzontale (21 pagine), stampa a un colore",
       "crediti": "Progetto personale",
-      "nascosto": false
+      "nascosto": false,
+      "anteprima_video": "/video/anteprime/evroisbe-nera.mp4"
     },
     {
       "titolo": "Genealogie dell'instabilità",
       "anno": "2026",
       "categoria": "graphics",
       "breve": "I due volumi della tesi magistrale, scritti e impaginati dall'autore: 424 pagine in cui la grafica cambia con le epoche che raccontano.",
-      "copertina": "/immagini/genealogie-dellinstabilita/due-volumi.jpg",
+      "copertina": "/immagini/genealogie-dellinstabilita/copertina-nera.webp",
       "anteprime": [
         "/immagini/genealogie-dellinstabilita/doppia-genealogie-premessa.jpg",
         "/immagini/genealogie-dellinstabilita/doppia-genealogie-parte-prima.jpg",
@@ -216,14 +219,15 @@
       ],
       "tecnica": "InDesign, due volumi in A5 (328 e 96 pagine)",
       "crediti": "Tesi di laurea magistrale in Nuove Tecnologie dell'Arte, relatore prof. Andrea Balzola",
-      "nascosto": false
+      "nascosto": false,
+      "anteprima_video": "/video/anteprime/genealogie-dellinstabilita-nera.mp4"
     },
     {
       "titolo": "Infrangere il cemento",
       "anno": "2025",
       "categoria": "graphics",
       "breve": "Una graphic novel in dieci doppie tavole, nata da un haiku e presente in «R-esistenze»: un automa difende il cemento dalla natura, finché la natura entra nei suoi circuiti.",
-      "copertina": "/immagini/infrangere-il-cemento/2.jpg",
+      "copertina": "/immagini/infrangere-il-cemento/copertina-nera.webp",
       "testo": "«Infrangere il cemento» è una graphic novel muta in dieci doppie tavole, sviluppo per immagini di un haiku: «Gaia scienza / cemento avanza / resilienza». Il suo tema è il conflitto fra l'artificio tecnologico e la forza vitale della natura.\n\n## La storia\n\nIn una metropoli brutalista da cui l'uomo è scomparso, il robot X-7 sigilla le crepe ed estirpa ogni forma di vita che turbi l'ordine. La vegetazione avanza comunque, prima nelle fessure del cemento, poi nella sua corazza e nei suoi circuiti. Il guasto ne altera lo sguardo. X-7 tenta di strapparsi il braccio invaso, si arresta, osserva; infine raccoglie un seme e lo pianta. Il suo corpo si fa terreno, e l'ultima tavola è un albero che ne porta il nome.\n\n## Dalla parola all'immagine\n\nIl progetto nasce nel 2025 come esercizio di traduzione fra linguaggi: dall'haiku alla sceneggiatura per un cortometraggio con il suo storyboard, poi al testo teatrale in cinque scene e alle tavole. A ogni passaggio la parola si ritira, finché resta soltanto l'haiku, inciso sulla corteccia dell'albero finale. Anche il colore è racconto: le prime tavole sono in bianco e nero, con il solo rosso dell'occhio e il verde della linfa, e si aprono al colore man mano che la natura avanza.\n\n## La pubblicazione\n\nLa sintesi dell'opera occupa la pagina 93 di «R-esistenze. Culture etiche ed artistiche differenti», Antologia 2025/2026 (Albertina Press / Gli Ori), su invito del curatore, prof. Andrea Balzola. Il volume raccoglie, fra gli altri, contributi di Marina Abramović, Tony Cragg, Franko B, Shilpa Gupta e Fritjof Capra.\n\nQui si sfogliano la pagina del volume e, subito dopo, la graphic novel completa.",
       "en": {
         "titolo": "Breaking the Concrete",
@@ -275,9 +279,9 @@
         "/immagini/infrangere-il-cemento/8.jpg"
       ],
       "anteprima_punti": [
-        "/immagini/infrangere-il-cemento/punti-1@0.415,0.83",
         "/immagini/infrangere-il-cemento/punti-2@0.77,0.45",
-        "/immagini/infrangere-il-cemento/punti-3@0.885,0.34"
+        "/immagini/infrangere-il-cemento/punti-3@0.885,0.34",
+        "/immagini/infrangere-il-cemento/punti-1@0.415,0.83"
       ]
     },
     {
@@ -285,7 +289,7 @@
       "anno": "2023",
       "categoria": "graphics",
       "breve": "Un dépliant di venti pagine su un grafico della Olivetti: ogni doppia pagina è una sola composizione geometrica, che attraversa la piega.",
-      "copertina": "/immagini/franco-bassi/1.jpg",
+      "copertina": "/immagini/franco-bassi/copertina-nera.webp",
       "testo": "«Franco Bassi» è un dépliant monografico di venti pagine su uno dei grafici che hanno costruito l'immagine della Olivetti. Il formato è stretto e alto, 12 × 21 cm: chiuso sta in una mano, aperto diventa quasi un quadrato.\n\n## Il soggetto\n\nFranco Bassi (Milano, 1920–2006) entra nel 1949 all'Ufficio Pubblicità e Sviluppo della Olivetti. Nel 1969 ridisegna per le Edizioni Comunità la collana «Saggi di Cultura Contemporanea», con una griglia rigorosa e i testi in Helvetica. È anche pittore, vicino all'arte astratta e concreta. Il dépliant ne racconta la vita, i premi e il fondo che ne conserva progetti, bozzetti e prove di stampa.\n\n## La doppia pagina\n\nÈ pensato per la stampa e si legge a pagine affiancate. Ogni apertura è una composizione unica, che attraversa la piega: un uomo che corre fra bande nere, cerchi tagliati dal margine, un labirinto blu, due frecce che si incrociano dietro il cognome. Il testo è breve e segue la geometria: si allinea ai bordi, scende a gradini, corre lungo una circonferenza.\n\n## La copertina\n\nFronte e retro sono un foglio solo. Le fasce magenta, arancio e avorio partono dal retro, girano intorno al dorso e sul fronte incontrano due barre verticali, sopra il titolo.",
       "en": {
         "titolo": "Franco Bassi",
@@ -316,15 +320,16 @@
           "cartella": "/libri/franco-bassi/",
           "quante": 19
         }
-      ]
+      ],
+      "anteprima_video": "/video/anteprime/franco-bassi-nera.mp4"
     },
     {
       "titolo": "We Matter",
       "anno": "2022",
       "categoria": "graphics",
       "breve": "Identità visiva per una content creator attivista: una W in 3D la cui ombra scrive M, con manuale d'uso e immagine coordinata.",
-      "copertina": "/immagini/we-matter/copertina.jpg",
-      "anteprima_video": "/video/anteprime/we-matter.mp4",
+      "copertina": "/immagini/we-matter/copertina-nera.webp",
+      "anteprima_video": "/video/anteprime/we-matter-nera.mp4",
       "video": [
         {
           "file": "/video/we-matter.mp4",
@@ -560,7 +565,7 @@
       "anteprima_video": "/video/anteprime/olympia.mp4",
       "video": [
         {
-          "link": "https://drive.google.com/file/d/1dFwfHInBb67G90jzktuIytK3TJpjB9dz/view",
+          "file": "/video/olympia.mp4",
           "formato": "936:720"
         }
       ],

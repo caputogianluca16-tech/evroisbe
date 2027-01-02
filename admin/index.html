@@ -3,12 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
   <title>Pannello · EVROISBE</title>
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon.svg?v=2" type="image/svg+xml">
+  <script>
+    /* il pannello non si apre dentro la pagina di un altro sito, che potrebbe far cliccare alla cieca */
+    if (window.top !== window.self) { document.documentElement.textContent = ""; throw new Error("pannello in una cornice"); }
+  </script>
 </head>
 <body>
-  <!-- Pannello di controllo del sito (Sveltia CMS). La configurazione è in config.yml. -->
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <!-- Pannello di controllo del sito: Sveltia CMS 5.12.0 (licenza MIT, cms/LICENSE.txt). La configurazione è in config.yml.
+       Il programma sta qui, nel sito, in una versione fissa: non arriva da un altro server, che potrebbe cambiarlo a nostra insaputa. -->
+  <script src="cms/dist/sveltia-cms.js"></script>
 </body>
 </html>

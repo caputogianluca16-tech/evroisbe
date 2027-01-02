@@ -781,7 +781,7 @@
         x.drawImage(im, (W - w * s) / 2, (H - h * s) / 2, w * s, h * s);
       }
       var quale = strato(a), stile = getComputedStyle(box);
-      x.fillStyle = quale === "clip" ? "#000" : quale === "punti" ? getComputedStyle(radice).getPropertyValue("--carta") : stile.getPropertyValue("--velo");
+      x.fillStyle = quale === "clip" ? "#000" : quale === "punti" || quale === "scorre" ? "#0B0B0A" : stile.getPropertyValue("--velo");
       x.fillRect(0, 0, W, H);
       try {
         if (quale === "clip" && a._clip) metti(a._clip, a._clip.videoWidth, a._clip.videoHeight, a._clip.classList.contains("opera__clip--intera"));
@@ -1011,12 +1011,12 @@
     }
 
     /* ---------- una storia fatta solo di punti ----------
-       Le tavole sono disegni a retino (un file per la modalità chiara, uno per quella scura). Da un punto parte
+       Le tavole sono disegni a retino, punti chiari e rossi sul nero. Da un punto parte
        una crepa: i punti si staccano, cadono, si posano in polvere; poi la polvere cresce dal basso
        e diventa la tavola dopo. I punti rossi restano rossi: l'occhio dell'automa finisce per essere un fiore. */
     var tavole = {};
-    function caricaTavola(file, tema, fatto) {
-      var k = file + "-" + (tema === "scuro" ? "luce" : "ombra") + ".png";
+    function caricaTavola(file, fatto) {
+      var k = file + ".png";
       if (tavole[k]) { fatto(tavole[k]); return; }
       var im = new Image();
       im.onload = function () {
@@ -1061,7 +1061,7 @@
       return P;
     }
     function storiaAPunti(a, box, p) {
-      var s = a._punti, tema = temaAttuale();
+      var s = a._punti;
       if (!s) {
         s = a._punti = { tela: el("canvas", { class: "opera__punti", "aria-hidden": "true" }), piccola: document.createElement("canvas"), giro: 0, mano: null };
         box.appendChild(s.tela);
@@ -1072,13 +1072,13 @@
         a.addEventListener("pointerleave", function () { s.mano = null; });
       }
       var mio = ++s.giro, T = [], mancano = p.punti.length;
-      p.punti.forEach(function (x, i) { caricaTavola(x.file, tema, function (q) { T[i] = q; if (--mancano === 0) parti(); }); });
+      p.punti.forEach(function (x, i) { caricaTavola(x.file, function (q) { T[i] = q; if (--mancano === 0) parti(); }); });
       function parti() {
         if (!a._attiva || mio !== s.giro) return;
         var w = T[0].w, h = T[0].h, pc = s.piccola.getContext("2d"), tc = s.tela.getContext("2d"), N = T.length;
         s.piccola.width = w; s.piccola.height = h;
-        var im = pc.createImageData(w, h), px = new Uint32Array(im.data.buffer), nero = tema === "scuro" ? 0xFFE9EBEB : 0xFF000000;
-        var passi = [], i = 0, da = 0, spinta = 0, mx = 0, my = 0, PAUSA = [0.75, 1.1, 1.9];
+        var im = pc.createImageData(w, h), px = new Uint32Array(im.data.buffer), chiaro = 0xFFE9EBEB;
+        var passi = [], i = 0, da = 0, spinta = 0, mx = 0, my = 0, PAUSA = [0.8, 1.7, 1];
         function disegna(tt) {
           var P = passi[i] || (passi[i] = passaggioPunti(T[i], T[(i + 1) % N], p.punti[i].x, p.punti[i].y));
           px.fill(0);
@@ -1106,7 +1106,7 @@
               }
             }
             x = (x + 0.5) | 0; y = (y + 0.5) | 0;
-            if (x >= 0 && x < w && y >= 0 && y < h) px[y * w + x] = c ? ROSSO_PX : nero;
+            if (x >= 0 && x < w && y >= 0 && y < h) px[y * w + x] = c ? ROSSO_PX : chiaro;
           }
           pc.putImageData(im, 0, 0);
           var sc = Math.max(1, Math.min(3, Math.round(box.clientWidth * (window.devicePixelRatio || 1) / w)));
@@ -1274,6 +1274,7 @@
         if (stretto < 190) voto *= Math.pow(stretto / 190, 3);
         if (n > 1 && largo1 > W * 0.68) voto *= 0.8;
         if (grande > piccola * 5) voto *= Math.pow(piccola * 5 / grande, 0.35);      /* niente giganti accanto ai francobolli */
+        voto *= Math.pow(pos[0].w * pos[0].h / grande, 0.3);      /* il primo lavoro è il più importante: meglio se è fra i grandi */
         if (alto > H + 1) voto *= Math.pow(H / alto, 3);
         if (!migliore || voto > migliore.voto) migliore = { voto: voto, pos: pos, alto: alto, w: w };
       }
@@ -1312,19 +1313,32 @@
         if (!W || !carte.length) return;
         box._composta = true;
         var g = Math.round(Math.max(18, Math.min(34, W * 0.022))), E;
-        /* le didascalie cambiano altezza con la larghezza: si misura e si ricompone, finché ci stanno tutte */
-        var alte = carte.map(function () { return 70; });
-        for (var giro = 0; giro < 9; giro++) {
-          var pezzi = carte.map(function (a, i) { return { a: a, r: parseFloat(a.style.getPropertyValue("--r")) || 4 / 3, c: alte[i] }; });
-          E = componi(pezzi, W, H, g, Math.round(g * 1.05));
-          E.pos.forEach(function (q) {
-            var s = q.p.a.style;
-            s.left = q.x.toFixed(1) + "px"; s.top = q.y.toFixed(1) + "px"; s.width = q.w.toFixed(1) + "px";
-            if (giro < 3) q.p.a.classList.toggle("opera--breve", q.w < 300);
-          });
-          var vere = carte.map(function (a) { return $(".opera__testo", a).offsetHeight + 9; });
-          if (giro > 2 && vere.every(function (v, i) { return v <= alte[i]; })) break;
-          alte = vere.map(function (v, i) { return giro > 3 ? Math.max(v, alte[i]) : v; });
+        /* le didascalie cambiano altezza con la larghezza: si misura e si ricompone, finché ci stanno tutte.
+           Prima con tutti i testi; poi i lavori venuti stretti perdono la frase, e si ricompone */
+        var gr = Math.round(g * 1.05), alte;
+        var componiCon = function () {
+          for (var giro = 0; giro < 6; giro++) {
+            var pezzi = carte.map(function (a, i) { return { a: a, r: parseFloat(a.style.getPropertyValue("--r")) || 4 / 3, c: alte[i] }; });
+            E = componi(pezzi, W, H, g, gr);
+            E.pos.forEach(function (q) {
+              var s = q.p.a.style;
+              s.left = q.x.toFixed(1) + "px"; s.top = q.y.toFixed(1) + "px"; s.width = q.w.toFixed(1) + "px";
+              q.p.a._larga = q.w;
+            });
+            var vere = carte.map(function (a) { return $(".opera__testo", a).offsetHeight + 9; });
+            if (giro && vere.every(function (v, i) { return v <= alte[i] && v > alte[i] - 2; })) break;
+            alte = vere.map(function (v, i) { return giro > 2 ? Math.max(v, alte[i]) : v; });
+          }
+        };
+        carte.forEach(function (a) { a.classList.remove("opera--breve"); });
+        alte = carte.map(function () { return 70; });
+        componiCon();
+        for (var volte = 0; volte < 4; volte++) {
+          var strette = carte.filter(function (a) { return a._larga < 300 && !a.classList.contains("opera--breve"); });
+          if (!strette.length) break;
+          strette.forEach(function (a) { a.classList.add("opera--breve"); });
+          alte = carte.map(function (a) { return $(".opera__testo", a).offsetHeight + 9; });
+          componiCon();
         }
         box.style.height = Math.ceil(E.pos.reduce(function (m, q) { return Math.max(m, q.y + q.p.a.offsetHeight); }, 0)) + "px";
       });
