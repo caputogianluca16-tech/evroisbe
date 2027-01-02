@@ -552,24 +552,7 @@
       function fuori(e) { if (menuAperto && !e.target.closest("#menu, .testata")) chiudiMenu(); }
       document.addEventListener("click", fuori);
       document.addEventListener("focusin", fuori);
-      disegnaOrlo();
     }
-    /* il bordo dell'indice e quello del logo non sono linee: la carta finisce a punti, come il ritratto */
-    function disegnaOrlo() {
-      [["--orlo", 44], ["--orlo-corto", 28]].forEach(function (o) {
-        var g = grana(), c = document.createElement("canvas"), x = c.getContext("2d"), W = 128, H = o[1];
-        c.width = W; c.height = H;
-        var im = x.createImageData(W, H), i, k;
-        for (i = 0; i < W * H; i++) {
-          var px = (i % W) >> 1, py = Math.floor(i / W) >> 1;
-          k = (py + 0.5) / (H / 2);
-          im.data[i * 4 + 3] = g[(py & 63) * 64 + (px & 63)] > k * k * (3 - 2 * k) ? 255 : 0;
-        }
-        x.putImageData(im, 0, 0);
-        radice.style.setProperty(o[0], "url(" + c.toDataURL() + ")");
-      });
-    }
-
     /* accanto al logo: la sezione in cui si è e le sue parti, e nient'altro */
     function disegnaQui() {
       var box = $("#qui");
@@ -597,14 +580,15 @@
       }
       if (sezione === "portfolio") segnaCategoria(categoriaAttiva);
       misuraTestata();
+      scriviFrase();
     }
-    /* quanto è larga la parte in alto: la frase della categoria le sta accanto, a destra, se c'è posto */
+    /* la frase della categoria sta nella testata, a destra, se fra le voci e il margine c'è posto */
     function misuraTestata() {
       if (!largo()) return;
-      var w = $(".testata").offsetWidth;
+      var qui = $("#qui"), ultimo = qui && qui.offsetWidth ? qui : $(".testata__marchio");
+      var w = ultimo.getBoundingClientRect().right;
       if (!w) return;
-      radice.style.setProperty("--testata", w + "px");
-      radice.classList.toggle("testata-lunga", window.innerWidth - w < 300);
+      radice.classList.toggle("testata-lunga", window.innerWidth - w < 364);
     }
 
     /* scorrendo in giù quello che sta in alto se ne va, e torna appena si risale;
@@ -708,10 +692,24 @@
     });
     function nomeCategoria(c) { return testo(trad(c.raw, "nome")) || c.nome; }
 
+    /* la frase della categoria, ferma nella testata: cambia quando si passa alla categoria dopo */
+    var timerFrase = 0;
+    function scriviFrase() {
+      var box = $("#frase");
+      if (!box) return;
+      var c = paginaAperta() === "portfolio" ? CATEGORIE.filter(function (x) { return x.id === categoriaAttiva; })[0] || CATEGORIE[0] : null;
+      var nuovo = c ? testo(trad(c.raw, "descrizione")) : "";
+      clearTimeout(timerFrase);
+      if (box.textContent === nuovo || !box.textContent || !nuovo || calma) { box.textContent = nuovo; box.classList.remove("cambia"); return; }
+      box.classList.add("cambia");
+      timerFrase = setTimeout(function () { box.textContent = nuovo; box.classList.remove("cambia"); }, 160);
+    }
+
     /* l'indice delle categorie: sul telefono sopra il portfolio, sul computer accanto al logo */
     var categoriaAttiva = "";
     function segnaCategoria(id) {
       categoriaAttiva = id;
+      scriviFrase();
       $$(".filtro[data-categoria]").forEach(function (a) {
         if (a.getAttribute("data-categoria") === id) a.setAttribute("aria-current", "true");
         else a.removeAttribute("aria-current");
@@ -1048,40 +1046,8 @@
         return p && (p.anteprimaVideo || fotogrammi(p).length > 1);
       });
       if (!carte.length) return;
-      var sotto = null;                       /* il lavoro sotto il mouse */
-      var giro = { timer: 0, attuale: null, ultimo: -1 };
       var inVista = [];
 
-      function fermaGiro() {
-        clearTimeout(giro.timer);
-        giro.timer = 0;
-        if (giro.attuale && giro.attuale !== sotto) ferma(giro.attuale);
-        giro.attuale = null;
-      }
-      function riprendiGiro(attesa) {
-        clearTimeout(giro.timer);
-        giro.timer = setTimeout(passoGiro, attesa);
-      }
-      function passoGiro() {
-        fermaGiro();
-        if (sotto || document.hidden) return;
-        var lista = carte.filter(function (a) { return !a.hidden && inVista.indexOf(a) >= 0; });
-        if (!lista.length) return;            /* riparte quando un lavoro torna in vista */
-        var dopo = lista.filter(function (a) { return carte.indexOf(a) > giro.ultimo; });
-        var a = dopo.length ? dopo[0] : lista[0];
-        giro.ultimo = carte.indexOf(a);
-        giro.attuale = a;
-        a._px = Math.random(); a._py = Math.random();
-        muovi(a);
-        giro.timer = setTimeout(function fine() {
-          /* un'anteprima video più lunga finisce il suo giro */
-          var v = giro.attuale && giro.attuale._clip, resta = v && v.duration ? v.duration - v.currentTime : 0;
-          if (resta > 0.4 && resta < 5 && v.duration > 5.3 && v.currentTime > 1) { giro.timer = setTimeout(fine, resta * 1000 - 150); return; }
-          if (giro.attuale && giro.attuale !== sotto) ferma(giro.attuale);
-          giro.attuale = null;
-          giro.timer = setTimeout(passoGiro, 900);
-        }, a._p.anteprimaVideo ? 5200 : 6300);
-      }
       function alCentro() {
         var meta = window.innerHeight / 2, scelta = null, d = Infinity;
         inVista.forEach(function (a) {
@@ -1100,19 +1066,15 @@
           a._px = Math.max(0, Math.min(1, (e.clientX - R.left) / (R.width || 1)));
           a._py = Math.max(0, Math.min(1, (e.clientY - R.top) / (R.height || 1)));
         }
-        a.addEventListener("mouseenter", function (e) { dove(e); sotto = a; fermaGiro(); muovi(a); });
-        a.addEventListener("mouseleave", function (e) {
-          dove(e);
-          if (sotto === a) sotto = null;
-          ferma(a);
-          if (conMouse) riprendiGiro(1600);
-        });
+        a.addEventListener("mouseenter", function (e) { dove(e); muovi(a); });
+        a.addEventListener("mouseleave", function (e) { dove(e); ferma(a); });
         a.addEventListener("focus", function () { muovi(a); });
         a.addEventListener("blur", function () { ferma(a); });
       });
 
-      if (risparmio || !("IntersectionObserver" in window)) return;
-      var soglia = conMouse ? 0.6 : 0.7;
+      /* con il mouse si muove solo il lavoro su cui si passa; sul telefono quello al centro dello schermo */
+      if (conMouse || risparmio || !("IntersectionObserver" in window)) return;
+      var soglia = 0.7;
       var oss = new IntersectionObserver(function (voci) {
         voci.forEach(function (v) {
           var i = inVista.indexOf(v.target);
@@ -1120,26 +1082,19 @@
           if (dentro && i < 0) inVista.push(v.target);
           if (!dentro && i >= 0) {
             inVista.splice(i, 1);
-            if (v.target !== sotto) ferma(v.target);
+            ferma(v.target);
           }
         });
-        if (!conMouse) alCentro();
-        else if (!giro.timer && !giro.attuale && !sotto) riprendiGiro(1200);
-      }, { threshold: [0, 0.6, 0.7, 1] });
+        alCentro();
+      }, { threshold: [0, 0.7, 1] });
       carte.forEach(function (a) { oss.observe(a); });
 
-      if (conMouse) {
-        document.addEventListener("visibilitychange", function () {
-          if (document.hidden) fermaGiro(); else riprendiGiro(1200);
-        });
-      } else {
-        var attesa = false;
-        window.addEventListener("scroll", function () {
-          if (attesa) return;
-          attesa = true;
-          requestAnimationFrame(function () { attesa = false; alCentro(); });
-        }, { passive: true });
-      }
+      var attesa = false;
+      window.addEventListener("scroll", function () {
+        if (attesa) return;
+        attesa = true;
+        requestAnimationFrame(function () { attesa = false; alCentro(); });
+      }, { passive: true });
     }
 
     /* una freccia fatta di punti, che scende a ondate */
