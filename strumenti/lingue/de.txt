@@ -1,0 +1,508 @@
+[ui]
+salta = zu den Arbeiten
+bozza = Beispielinhalt
+sezioni = Bereiche
+indice = Inhalt der Website
+portfolio = portfolio
+about = über mich
+curriculum = lebenslauf
+contatti = kontakt
+filtra = Arbeiten nach Kategorie filtern
+tutti = alle
+ritratto = Rasterporträt von {n}
+parole = licht, fehler, körper
+condizione_luce = das licht baut das bild
+condizione_errore = der fehler verändert es
+condizione_corpo = der körper steht davor
+apriIndice = Inhalt öffnen
+chiudiIndice = Inhalt schließen
+scaricaCv = lebenslauf laden (pdf)
+scaricaCvBreve = lebenslauf laden (pdf)
+copia = kopieren
+copiato = kopiert
+tornaSu = nach oben
+immaginiLavoro = Bilder der Arbeit
+chiudi = schließen
+immPrec = Vorheriges Bild
+immSucc = Nächstes Bild
+aspetto = darstellung
+scuro = dunkel
+chiaro = hell
+aScuro = Zum dunklen Modus wechseln
+aChiaro = Zum hellen Modus wechseln
+lingua = sprache
+senzaTitolo = Ohne Titel
+nonTrovata = Bild nicht gefunden
+vuoto = Noch keine Arbeiten.
+anno = jahr
+categoria = kategorie
+tecnica = technik
+luogo = ort
+crediti = credits
+tornaPortfolio = zurück zum portfolio
+lavoroNdiM = Arbeit {n} von {m}
+altri = Weitere Arbeiten
+precedente = zurück
+successivo = weiter
+riproduci = Video abspielen
+video = Video
+videoNonTrovato = Video nicht gefunden: {src}.
+nonRiproduce = Dieser Browser kann das Video nicht abspielen.
+apriFile = Datei öffnen
+apriSu = auf {fonte} öffnen
+linkVideo = Dieser Videolink wird nicht erkannt: „{src}“.
+immagine = bild
+apriImmagine = Bild {n} von {m} öffnen
+scarica = herunterladen (pdf)
+copertina = umschlag
+pagina = seite
+pagPrec = Vorherige Seite
+pagSucc = Nächste Seite
+vaiPagina = Gehe zu Seite
+libro = Buch zum Durchblättern
+apriLibro = buch öffnen
+di = von
+vediProgetto = zum Projekt →
+oggi = heute
+inEvidenza = im fokus
+listaTitolo = auf dem laufenden
+listaNota = Eine Mail, wenn ich eine neue Arbeit veröffentliche oder sich die Website ändert. Sonst nichts.
+listaEtichetta = deine E-Mail-Adresse
+listaInvia = abonnieren
+listaPiede = Du erhältst eine Mail zur Bestätigung und kannst dich jederzeit abmelden. Deine Adresse wird von Buttondown gespeichert und nur dafür verwendet.
+listaFatto = Fast fertig: Öffne die Mail, die du gerade bekommen hast, und bestätige.
+listaVoce = mailingliste: auf dem laufenden bleiben
+listaMail = abonnieren
+listaPiedeMail = Dein Mailprogramm öffnet sich mit der fertigen Anfrage: einfach abschicken. Zum Abmelden antworte auf eine beliebige meiner Mails.
+listaOggetto = Anmeldung zur Mailingliste
+listaCorpo = Hallo Gianluca,\n\nich möchte eine Mail bekommen, wenn du eine neue Arbeit veröffentlichst.\n
+descrizione = Gianluca Caputo (EVROISBE), Digital & Media Artist. Interaktive Installationen, Creative Coding, Video, Grafik und Fotografie.
+
+[profilo]
+citazione = Ich baue visuelle Räume, die die Wirklichkeit verzerren.
+~about
+Ich baue Bilder und suche die Stelle, an der sie nachgeben.
+
+Dort sieht man, woraus sie gemacht sind: aus Licht, aus Signal, aus dem Körper dessen, der hinschaut. In „Störungsbild“ zerfällt ein Porträt bei jeder Bewegung der Person, die davorsteht, und setzt sich erst wieder zusammen, wenn sie stillhält. In „latency“ schneidet ein Programm das Video auf die Schläge des Stücks, und ein Körper bleibt in den Verzögerungen seines eigenen Bildes hängen. In „Legàmi“ verschmelzen zwei Gesichter, und aus Zuneigung wird eine Fessel.
+
+Jede Arbeit beginnt mit dem Studium. Meine Bachelorarbeit an der Accademia di Belle Arti in Bari handelte von László Moholy-Nagy und vom Licht als Material; die Masterarbeit an der Accademia Albertina in Turin verfolgt das gestörte Bild von den Schatten des Weimarer Kinos bis zum Glitch. Mitgenommen habe ich die Strenge des Bauhauses, das Groteske und die Röhrenfernseher.
+
+Ich bin auch Grafiker. Angefangen habe ich in einer Agentur; heute gestalte ich Plakate, Bücher und Erscheinungsbilder und mache die Grafik für Ausstellungen, Tagungen und Filmreihen der Accademia Albertina. Ich gehöre zur Redaktion von „R-esistenze“, wo meine Graphic Novel „Den Beton brechen“ erschienen ist.
+
+Ich heiße Gianluca Caputo, bin in Barletta geboren und signiere mit EVROISBE. Ich entwerfe Echtzeit-Installationen mit TouchDesigner, Max und Sensoren, Video und Grafik: in Turin, wo ich lebe, in Mailand und remote.
+~~
+
+[categorie]
+creative coding = Audiovisuelle Installationen und Systeme in Echtzeit: Sensoren, Körper und Klang, die das Bild verformen.
+graphics = Bücher, Graphic Novel, Plakate und Erscheinungsbilder, für Verlage und Kulturinstitutionen.
+motion = Video und Video-Mapping, zwischen Glitch Art und analoger Ästhetik.
+stills = Fotografie und Fotomontage, von Schwarzweiß bis zur digitalen Collage.
+
+[lavoro Störungsbild]
+breve = Eine interaktive Installation, in der die Bewegung des Publikums das projizierte Porträt zerstört. Um es wiederzufinden, muss man stehen bleiben, die Arme senken und es ansehen.
+tecnica = Kinect V2, TouchDesigner, Max 9, Projektor und Lautsprecher. Videoausgabe mit 60 Bildern pro Sekunde auf einem Laptop.
+luogo = Accademia Albertina di Belle Arti, Turin, 12. Oktober 2026
+crediti = Masterabschlussarbeit (110/110 cum laude), Betreuer Prof. Andrea Balzola
+video.0.titolo = Der Raum
+video.0.nota = Echter Raum, mit KI bereinigt; Bild und Ton original
+video.1.titolo = Die Hand vor dem Gesicht
+video.1.nota = Originalausgabe des Werks, Hand mit KI animiert
+video.2.titolo = Die Videoausgabe
+video.2.nota = Das von TouchDesigner erzeugte Bild
+~testo
+Störungsbild überträgt dem Körper des Betrachters die Zerstörung eines Bildes. Das Porträt, das sich auflöst, hat kein Original in der Welt, und um es wieder zusammenzusetzen, muss man stehen bleiben, die Arme senken und es ansehen.
+
+## Die Erfahrung
+
+Im Dunkeln wird eines von neun Porträts projiziert, die mit Gemini erzeugt und mit Runway animiert wurden, nach dem Vorbild des expressionistischen Kinos. Der Ton ist immer da, aber gedämpft; er öffnet sich, wenn jemand eintritt, und je mehr sich der Körper bewegt, desto mehr zerbricht er. Vor einem interaktiven Werk ist der erste Impuls, mit den Armen zu winken, um eine Reaktion auszulösen: Hier löscht genau diese Geste das Gesicht. Der Betrachter entdeckt, dass er selbst den Verlust dessen verursacht, was er sehen wollte.
+
+## Das System
+
+In der Dunkelheit liest eine Kinect V2 Tiefe und Infrarot; ein neuronales Netz leitet daraus 21 Gelenkpunkte des Körpers ab. TouchDesigner übersetzt Haltung, Bewegung und Nähe in einen einzigen Wert von 0 bis 1, der drei Phasen durchläuft (Die Infektion des Schattens, Die fließende Missgestalt, Der Zusammenbruch) und die Zersetzung des Bildes steuert: Degradation, Datamoshing, Pixel Sorting. Über OSC erreicht derselbe Wert Max 9 und stört eine Komposition von 192 Sekunden. Die Videoausgabe wird mit 60 Bildern pro Sekunde auf einem Laptop berechnet.
+
+Die endgültige Regel ist das Ergebnis einer Messung: Eine aufgezeichnete Sitzung in vierzehn Phasen und mit 107 Kanälen pro Bild zeigte, dass das Gesicht wegen einer Grenze des Raums und nicht wegen einer Verzögerung des Sensors nicht unversehrt zurückkehrte. An derselben Aufzeichnung wurden sechs Mappings verglichen. Im gewählten ist die Zersetzung die gewichtete Summe aus Haltung und Bewegung; die Nähe zählt nur, wenn es eine Haltung oder eine Geste gibt.
+
+## Der Kontext
+
+Es ist die Abschlussarbeit des akademischen Diploms zweiter Stufe in Neuen Technologien der Kunst, begleitet von den zwei Bänden der Masterarbeit „Genealogien der Instabilität“. Der Glitch übernimmt darin die Funktion, die der gemalte Schatten im Weimarer Kino hatte: Er macht das Dispositiv in dem Moment sichtbar, in dem es nachgibt.
+
+Der Raum ist der echte, mit künstlicher Intelligenz bereinigt: Auf der Leinwand erscheint die tatsächliche Ausgabe von TouchDesigner, und der Ton ist der von der Max-Engine aufgezeichnete. Die Bilder der Hand, der Bände und der Kinect sind generiert.
+~~
+
+[lavoro L'altare cibernetico]
+titolo = Der kybernetische Altar
+breve = Eine generative Installation auf drei Tafeln: Drahtgitter-Skelette führen einen vom Klang gesteuerten Totentanz auf, in Echtzeit.
+tecnica = TouchDesigner, Audioanalyse in Echtzeit, Mapping auf drei Tafeln
+luogo = Prüfung in Techniken der integrierten neuen Medien 2, Accademia Albertina
+crediti = Musik: „Unstable Mind“, Red Scan
+video.0.titolo = Die Installation in Betrieb
+video.0.nota = Drei Tafeln, TouchDesigner in Echtzeit
+~testo
+„Der kybernetische Altar“ ist eine audiovisuelle Installation, die als Ritus gedacht ist. Drei Tafeln, angeordnet wie ein Altartriptychon, öffnen sich wie Fenster auf ein digitales Fegefeuer. In der Mitte pulsiert ein Mandala; an den Seiten sind Drahtgitter-Skelette, Figuren der ins Netz geladenen Identitäten, zu einem ewigen Totentanz gezwungen. Die Trennung zwischen den Bildflächen isoliert sie und verschärft ihre Gefangenschaft.
+
+## Die Idee
+
+Das Thema ist die Illusion digitaler Unsterblichkeit: Die Hoffnung, die eigenen Daten ewig zu bewahren, stößt auf den unvermeidlichen Verfall des „digitalen Fleisches“. Der Totentanz, der am Ende des Mittelalters alle an dasselbe Schicksal erinnerte, betrifft hier Profile und Archive. Schädel und Skelette reduzieren die Identität auf ihre wesentliche Struktur; Feedbackschleifen, Videorauschen und grelle Farben geben dem Gedächtnisverlust Gestalt, bis die Figuren im Grundrauschen der Server verschwinden.
+
+## Das System
+
+Zu sehen ist ein generatives System, das in Echtzeit auf den Klang reagiert, ohne vorherigen Schnitt. TouchDesigner zerlegt „Unstable Mind“ von Red Scan in Frequenzbänder und gewinnt daraus Zahlenwerte: Die Schläge der Bassdrum verzerren die Skelette an den Seiten, die mittleren und hohen Frequenzen verformen das Mandala. Die Ikonografie des Underground-Techno, mit einer Hommage an das Label Union Trance Mission, trifft so auf die Ästhetik des Fehlers.
+
+Der Untertitel des Werks lautet „Il Rituale di Rete: La Danza Macabra Digitale“ (Das Ritual des Netzes: Der digitale Totentanz).
+~~
+
+[lavoro latency]
+breve = Ein von einem Python-Programm geschnittenes Video: Ein Körper wird in den Verzögerungen seines eigenen digitalen Bildes festgehalten.
+tecnica = KI-generierte Clips; Python (Audioanalyse, MediaPipe), algorithmischer Schnitt
+luogo = Abschlussprojekt des Kurses Digitale Choreografie, Accademia Albertina
+crediti = Musik: „Afx237 v7“, Aphex Twin
+video.0.titolo = latency
+video.0.nota = Vollständiges Video
+~testo
+„latency“ erkundet die zeitliche Verschiebung zwischen dem Körper und seiner digitalen Darstellung. In Videoanrufen und im Streaming kommt das eigene Bild verspätet an, unterbrochen von Pufferung, Rucklern und Kompressionsfehlern: Das Video nimmt diesen alltäglichen Zustand als choreografisches Material. Ein Körper versucht eine fließende Bewegung, und die Technik hält ihn zurück, wiederholt ihn, zerlegt ihn in Pixel. Es ist eine Metapher für die technologische Angst, für das Scheitern daran, mit dem eigenen Bild übereinzustimmen.
+
+## Der Schnitt
+
+Die Ausgangsclips sind mit künstlicher Intelligenz erzeugt, in fester Einstellung, wie das kalte Auge einer Webcam oder eines Überwachungsgeräts; den Schnitt übernimmt ein in Python geschriebenes Programm. Das Programm analysiert „Afx237 v7“ von Aphex Twin, erkennt Schläge und Frequenzen und verwendet sie als Partitur: Jeder Schnitt dauert so lange wie der Abstand zwischen einem Schlag und dem nächsten, die Bässe erschüttern und zersetzen das Bild, die Höhen entzünden darüber ein Neongitter. Der Rest bleibt dem Zufall überlassen: Die Clips werden ausgelost, die Effekte kombinieren sich und entstehen im Augenblick. Verlangsamungen und Beschleunigungen simulieren Verlust und Rückkehr des Signals.
+
+## Der Körper und der Fehler
+
+Ein System für maschinelles Sehen erkennt Gesicht, Hände und Haltung, und wo es einen Menschen findet, vervielfacht es die Verzerrung: Statt das Bild gleichmäßig zu treffen, sucht der Fehler den Körper. Stellenweise bleiben von der Figur nur Binärziffern; die Dichte der Effekte wächst mit dem Stück, bis zur Zerstörung des Bildes. Bezugspunkte sind der digitale Minimalismus von Alva Noto und des Labels Raster-Noton und, für den Tanz, Merce Cunningham, der Software nutzte, um sonst unmögliche Bewegungen zu erzeugen.
+
+Die Erkennung der Figur nutzt MediaPipe. Jedes Bild erhält die Anmutung eines Röhrenbildschirms, mit cyanfarbenen Schatten und roten Lichtern; die Wahrscheinlichkeit der Effekte steigt im Lauf des Stücks von 90 auf 99 %.
+~~
+
+[lavoro EVROISBE: identità visiva]
+titolo = EVROISBE: Erscheinungsbild
+breve = Mein Zeichen: der Schriftzug der Website, unbewegt, und dahinter sein tanzender Schatten, nur als Umriss gezeichnet. Mit Handbuch und Geschäftsausstattung.
+tecnica = Vektorzeichen, Handbuch im A4-Querformat (21 Seiten), einfarbiger Druck
+crediti = Persönliches Projekt
+libri.0.titolo = EVROISBE. Markenhandbuch und Erscheinungsbild
+libri.0.nota = 21 Seiten, A4 quer
+~testo
+EVROISBE ist der Name, mit dem ich meine Arbeiten signiere. Um ihm ein Zeichen zu geben, bin ich von meinem alten Logo mit den tanzenden Buchstaben ausgegangen und vom Schriftzug dieser Website: schwarz, breit und unbewegt.
+
+## Das Zeichen
+
+Es heißt Ombra (Schatten). Vorn steht der volle Schriftzug; dahinter bewegt sich sein Schatten für sich: Jeder Buchstabe dreht sich, ändert den Maßstab und verschiebt sich leicht, wie es das alte Logo tat. Der Schatten ist nur als Umriss gezeichnet, wie eine Spur oder ein Echo, und aus der Nähe bemerkt man, dass er nicht zu den Buchstaben passt. Auf hellem oder farbigem Grund ist er schwarz, auf dunklem weiß: Die Farbe bringen die Werke mit.
+
+## Von den Entwürfen zur Auswahl
+
+Es gab fünf Richtungen: Rimbalzo, Ombra, Genealogia, Salto und Blocco. Zwei blieben übrig, Ombra und Salto, am Ende nur Ombra. Der Schatten, in den Entwürfen gefüllt und korallenrot, wurde zum Umriss und das Zeichen schwarzweiß.
+
+## Das Handbuch
+
+Einundzwanzig Seiten Regeln: das Konstruktionsraster, dessen Modul die Versalhöhe ist; die vier Versionen (Ombra, die Firma, also der Schriftzug allein für kleine Anwendungen, das Icon EVRO / ISBE für quadratische Formate, das Favicon nur mit dem O); Schutzraum, Mindestgrößen, Farben, Typografie und falsche Anwendungen. Die Schriften sind die der Website, Archivo und Space Mono; die Farben sind Schwarz, Papier und Weiß, dazu ein Grau für Nebentexte.
+
+## Das Erscheinungsbild
+
+Visitenkarte, Briefpapier und Umschlag werden mit einer einzigen Farbe gedruckt, Schwarz. Für Bildschirme gibt es die E-Mail-Signatur, Profilbild und Banner für soziale Netzwerke, das Wasserzeichen und die Schlusstafel der Videos; auf Gegenständen die Tasche, das Notizbuch, das T-Shirt und die Aufkleber. Das ganze Handbuch lässt sich hier durchblättern.
+~~
+
+[lavoro Genealogie dell'instabilità]
+titolo = Genealogien der Instabilität
+breve = Die zwei Bände der Masterarbeit, vom Autor geschrieben und gesetzt: 424 Seiten, deren Gestaltung sich mit den Epochen ändert, von denen sie erzählen.
+tecnica = InDesign, zwei Bände in A5 (328 und 96 Seiten)
+crediti = Masterarbeit in Neuen Technologien der Kunst, Betreuer Prof. Andrea Balzola
+libri.0.nota = theoretischer Band, 328 Seiten
+libri.1.nota = Begleitband zur Installation, 96 Seiten
+~testo
+Die Masterarbeit „Genealogie dell'instabilità. Dal sismografo di Weimar all'estetica dell'errore postmediale“ (Genealogien der Instabilität. Vom Weimarer Seismografen zur postmedialen Ästhetik des Fehlers) besteht aus einem theoretischen Band und einem Band zur Installation „Störungsbild“.
+
+## Die Forschung
+
+Untersuchte die Bachelorarbeit das Vertrauen des Bauhauses in einen Apparat, der das Sehen ordnen kann, so wird dasselbe Problem hier von der anderen Seite betrachtet: Was geschieht, wenn diese Form nachgibt? Die Forschung geht genealogisch statt analogisch vor und rekonstruiert die historischen Schritte, über die eine Form weitergegeben wird: das Weimarer Kino, mit Kracauer und Eisner als Seismograf der Gesellschaft gelesen; die Emigration jener Schatten in den amerikanischen Film noir; der missgestaltete Körper und das Unheimliche; die Ästhetik des Glitch und der Post-Horror; schließlich die interaktive Kunst, in der der Körper des Betrachters in das Dispositiv zurückkehrt. Sie stützt sich auf einen einzigen Satz: Der Glitch übernimmt heute die Funktion, die der gemalte Schatten 1920 hatte.
+
+## Die Gestaltung
+
+Die Genealogie ist auch in der Form des Buches lesbar. Jeder Teil übernimmt die Bildsprache der Epoche, die er untersucht: Bauhaus und Schweizer Grafik in der Vorbemerkung, Weimar und Dada im ersten Teil, Film noir im zweiten, der auch auf den Textseiten schwarz ist, Glitch im vierten und fünften. Die Stile bleiben auf Auftaktseiten, Titel, Rahmen und Farben beschränkt; der Fließtext ist von der ersten bis zur letzten Seite gleich.
+
+## Der Begleitband
+
+„Störungsbild. Il fotogramma perturbante“ (Das unheimliche Einzelbild), 96 Seiten, rekonstruiert Entstehung, Architektur und Anatomie der Installation. Beide Bände lassen sich hier durchblättern.
+~~
+
+[lavoro Infrangere il cemento]
+titolo = Den Beton brechen
+breve = Eine Graphic Novel in zehn Doppeltafeln, aus einem Haiku entstanden und in „R-esistenze“ vertreten: Ein Automat verteidigt den Beton gegen die Natur, bis die Natur in seine Schaltkreise eindringt.
+tecnica = Stoff, Drehbuch, Storyboard und Tafeln
+luogo = „R-esistenze“, Anthologie 2025/2026, S. 93
+crediti = Entstanden im Kurs Multimediale Dramaturgie von Prof. Andrea Balzola, Accademia Albertina
+scarica.testo = graphic novel herunterladen (pdf, 10 MB)
+libri.0.titolo = Die Veröffentlichung. „R-esistenze“, Anthologie 2025/2026
+libri.0.nota = Albertina Press / Gli Ori, Seite 93
+libri.1.titolo = Die vollständige Graphic Novel
+libri.1.nota = zehn Doppeltafeln
+~testo
+„Den Beton brechen“ ist eine stumme Graphic Novel in zehn Doppeltafeln, die bildliche Entfaltung eines Haikus: „Gaia scienza / cemento avanza / resilienza“ (Fröhliche Wissenschaft / der Beton rückt vor / Resilienz). Ihr Thema ist der Konflikt zwischen technischer Künstlichkeit und der Lebenskraft der Natur.
+
+## Die Geschichte
+
+In einer brutalistischen Metropole, aus der der Mensch verschwunden ist, versiegelt der Roboter X-7 die Risse und reißt jede Lebensform aus, die die Ordnung stört. Die Vegetation rückt trotzdem vor, zuerst in den Spalten des Betons, dann in seinem Panzer und seinen Schaltkreisen. Der Defekt verändert seinen Blick. X-7 versucht, sich den befallenen Arm abzureißen, hält inne, beobachtet; schließlich hebt er einen Samen auf und pflanzt ihn. Sein Körper wird zu Erde, und die letzte Tafel ist ein Baum, der seinen Namen trägt.
+
+## Vom Wort zum Bild
+
+Das Projekt entsteht 2025 als Übung im Übersetzen zwischen Sprachen: vom Haiku zum Drehbuch eines Kurzfilms mit Storyboard, dann zum Theatertext in fünf Szenen und zu den Tafeln. Bei jedem Schritt zieht sich das Wort zurück, bis nur das Haiku bleibt, in die Rinde des letzten Baums geritzt. Auch die Farbe erzählt: Die ersten Tafeln sind schwarzweiß, nur mit dem Rot des Auges und dem Grün des Saftes, und öffnen sich zur Farbe, je weiter die Natur vordringt.
+
+## Die Veröffentlichung
+
+Die Kurzfassung des Werks steht auf Seite 93 von „R-esistenze. Culture etiche ed artistiche differenti“, Anthologie 2025/2026 (Albertina Press / Gli Ori), auf Einladung des Herausgebers Prof. Andrea Balzola. Der Band versammelt unter anderem Beiträge von Marina Abramović, Tony Cragg, Franko B, Shilpa Gupta und Fritjof Capra.
+
+Hier lassen sich die Seite des Bandes und gleich danach die vollständige Graphic Novel durchblättern.
+~~
+
+[lavoro Franco Bassi]
+titolo = Franco Bassi
+breve = Eine zwanzigseitige Broschüre über einen Grafiker von Olivetti: Jede Doppelseite ist eine einzige geometrische Komposition, die über den Falz läuft.
+tecnica = InDesign; 20 Seiten, 12 × 21 cm
+crediti = Kurs Grafikdesign, Prof. Gaspare Buonsante, Accademia di Belle Arti in Bari. Die Ansichten sind digitale Simulationen aus der Druckdatei.
+libri.0.titolo = Franco Bassi
+libri.0.nota = 20 Seiten, 12 × 21 cm
+~testo
+„Franco Bassi“ ist eine monografische Broschüre von zwanzig Seiten über einen der Grafiker, die das Bild von Olivetti geprägt haben. Das Format ist schmal und hoch, 12 × 21 cm: Geschlossen passt sie in eine Hand, geöffnet wird sie fast zum Quadrat.
+
+## Der Gegenstand
+
+Franco Bassi (Mailand, 1920–2006) kommt 1949 in die Abteilung Werbung und Entwicklung von Olivetti. 1969 gestaltet er für die Edizioni Comunità die Reihe „Saggi di Cultura Contemporanea“ neu, mit strengem Raster und Texten in Helvetica. Er ist auch Maler, der abstrakten und konkreten Kunst nahe. Die Broschüre erzählt von seinem Leben, seinen Preisen und dem Nachlass, in dem Entwürfe, Skizzen und Probedrucke aufbewahrt werden.
+
+## Die Doppelseite
+
+Sie ist für den Druck gedacht und wird in Doppelseiten gelesen. Jede Aufschlagseite ist eine einzige Komposition, die über den Falz läuft: ein Mann, der zwischen schwarzen Balken rennt, vom Rand angeschnittene Kreise, ein blaues Labyrinth, zwei Pfeile, die sich hinter dem Nachnamen kreuzen. Der Text ist kurz und folgt der Geometrie: Er richtet sich an den Kanten aus, steigt in Stufen hinab, läuft an einem Kreis entlang.
+
+## Der Umschlag
+
+Vorder- und Rückseite sind ein einziges Blatt. Die Streifen in Magenta, Orange und Elfenbein beginnen auf der Rückseite, laufen um den Rücken und treffen vorn auf zwei senkrechte Balken über dem Titel.
+~~
+
+[lavoro We Matter]
+breve = Erscheinungsbild für eine aktivistische Content Creatorin: ein W in 3D, dessen Schatten ein M schreibt, mit Handbuch und Anwendungen.
+tecnica = Illustrator
+crediti = Erscheinungsbild im Auftrag
+video.0.titolo = Der Vorspann der Livestreams
+video.0.nota = Der Schatten wird länger, bis er M schreibt
+libri.0.titolo = We Matter. Markenhandbuch und Erscheinungsbild
+libri.0.nota = 23 Seiten, A4 quer
+~testo
+Das Zeichen von „We Matter“ (wir zählen), für eine Content Creatorin, die in Livestreams über Zeitgeschehen und soziale Inklusion spricht: über die Rechte der LGBTQ+-Community, der Frauen und diskriminierter Gruppen, gegen Tabus und Gemeinplätze.
+
+## Das Zeichen
+
+Aus fünf Ideen zu den beiden Initialen hat die Kundin diese gewählt: ein stehendes W in Axonometrie, dessen langer, auf den Boden fallender Schatten das M bildet. Im Entwurf waren die Buchstaben umgekehrt; gemeinsam haben wir beschlossen, sie zu tauschen, damit man zuerst We und dann Matter liest. Auf ihren Wunsch ist das Zeichen schwarzweiß.
+
+## Das Handbuch
+
+Ich habe das Zeichen aus den Originalvektoren neu aufgebaut und seine Regeln geschrieben: das axonometrische Raster (das Modul ist die Tiefe des Körpers, das W ist fünf Module hoch), die Konstruktion des Schattens, die Farbwerte Fläche für Fläche, Kontrastproben auf Grautönen und Farben, Schutzraum und Mindestgrößen. Neben dem vollen Zeichen gibt es eine Linienversion für Papier.
+
+## Das Erscheinungsbild
+
+Das Konstruktionsraster wird zum Boden, auf dem das W steht: in den Szenen der Livestreams, in den Posts, im Banner des Kanals. In Bewegung wird der Schatten länger, bis er das M schreibt. Auf Papier dient das Blatt als Boden: Briefpapier, Umschlag und Visitenkarte. Das ganze Handbuch lässt sich hier durchblättern.
+~~
+
+[lavoro Noia, Paura, Pelle]
+titolo = Langeweile, Angst, Haut
+breve = Drei Studien über die Dauer: ein Innenraum, ein Park und ein Körper, jeweils auf ein einziges Bild reduziert, das sich nicht erklärt.
+video.0.titolo = Langeweile
+video.0.nota = Скука · First experiment · 36 Sekunden
+video.0.testo = Ein Röhrenfernseher sendet nur weißes Rauschen. In einem schwarzweißen Innenraum ändert die Einstellung Abstand und Winkel, doch das Signal kommt nicht: Langeweile ist das Warten auf ein Bild, das sich nicht formt.
+video.1.titolo = Angst
+video.1.nota = Жуткий · One Hour Landscape · 36 Sekunden
+video.1.testo = Eine Silhouette im Gegenlicht, von vorn und im Profil, wechselt mit einem Park, in dem eine dunkle Figur reglos zwischen den Bäumen steht. Der Ort ist vertraut, es ist Tageslicht; die Bedrohung liegt allein in ihrer Anwesenheit.
+video.2.titolo = Haut
+video.2.nota = Кожа · Skin Film · 40 Sekunden
+video.2.testo = Das Objektiv wandert so nah über die Haut, dass der Maßstab verloren geht. Falten, Schatten und Poren werden zu Erhebungen und Senken, und der Körper ist nur stellenweise zu erkennen, wie eine Landschaft.
+~testo
+„Langeweile, Angst, Haut“ ist ein Triptychon kurzer Videos. Jede Folge isoliert einen Wahrnehmungszustand, benennt ihn in zwei Sprachen, Italienisch und Russisch, und reduziert ihn auf eine einzige visuelle Situation, ohne Erzählung und ohne Erklärung.
+
+## Die Methode
+
+Die Dauer, zwischen 36 und 40 Sekunden, ist das eigentliche Material der Arbeit: Es ist die Zeit, die nötig ist, damit ein Bild aufhört, erkannt zu werden, und anfängt, betrachtet zu werden. Der Bildschirm, der nichts sendet, die Figur, die nicht näher kommt, die Oberfläche, die nicht verrät, wozu sie gehört, halten den Betrachter an der Schwelle von etwas fest, das nicht geschieht.
+
+## Die Wörter
+
+Der doppelte Titel schafft eine Verschiebung. Zwischen Italienisch und Russisch verrückt sich die Bedeutung ein wenig: Скука ist die Langeweile, Кожа die Haut, während „paura“ (Angst) Жуткий entspricht, unheimlich, das Adjektiv, aus dem das Russische den Titel von Freuds Aufsatz über das Unheimliche bildet.
+~~
+
+[lavoro Slut Commandments]
+breve = Ein Video-Mapping auf sechs Tafeln im Halbkreis: Körper, Lippen und Glitch im Takt des Stücks, wie ein Manifest der Freiheit.
+tecnica = Video-Mapping auf sechs senkrechten Tafeln
+luogo = Kurs Techniken der integrierten neuen Medien 1, Accademia Albertina
+crediti = Musik: „Slut Commandments“, MCR-T und Miss Bashful. Bilder: im Netz gefundene Videos und Greenscreen-Clips, montiert und bearbeitet. Aufnahmen der Projektion: Gianluca Caputo
+video.0.titolo = Das Video-Mapping auf den sechs Tafeln
+video.0.nota = Videodokumentation
+~testo
+„Slut Commandments“ ist ein Video-Mapping auf sechs senkrechten Tafeln, die im Halbkreis um das Publikum stehen, gebaut auf dem gleichnamigen Stück. Nahaufnahmen weiblicher und männlicher Körper, ideal wie die auf Postern, bieten sich dem Blick an und entziehen sich ihm; große rote Lippen unterbrechen sie und sprechen den Songtext im Takt der Musik. Die Stimme vervielfacht sich von einer Fläche zur nächsten und umgibt die Zuschauenden.
+
+## Die Idee
+
+Der Titel, der des Stücks, kehrt die Form des Gebots um: An die Stelle eines Verbots tritt eine Behauptung. Die Arbeit benutzt die Sprache der Verführung, um die Grenzen anzuprangern, die die Gesellschaft der sexuellen Freiheit und der Selbstbestimmung setzt. Sie beansprucht den Körper als Raum für Ausdruck, Lust und Identität, unabhängig von der Orientierung dessen, der ihn bewohnt, und entzieht ihn dem Urteil und der Scham.
+
+## Die Sprache
+
+Das Bild ist mit den Mitteln der Glitch Art behandelt: Verzerrungen, Artefakte des VHS-Bands, gesättigte Farben und extreme Kontraste, mit Rob Sheridan und der Bildkultur der 2000er Jahre unter den Bezugspunkten. Die Zersplitterung entspricht dem Thema. Die Erzählung verteilt sich auf sechs Bildflächen und hat keinen bevorzugten Blickpunkt; ebenso setzt sich die Identität eines Körpers aus Teilen zusammen und lässt sich nicht auf ein einziges Bild reduzieren.
+
+Die vier Raumansichten gehen von der echten Aufnahme aus, mit künstlicher Intelligenz bereinigt und erweitert: Die Projektionen stammen aus dem Werk, das Publikum ist generiert. Die beiden anderen Bilder sind Standbilder der Dokumentation.
+~~
+
+[lavoro Legàmi]
+breve = Eine Fotoserie über emotionale Abhängigkeit, 2026 zu sechs farbigen digitalen Collagen umgearbeitet.
+tecnica = Schwarzweißfotografie, digitale Collage
+luogo = Prüfung in Fotografie 3, Accademia di Belle Arti in Bari
+crediti = Dozent Prof. Umberto Agnello
+didascalie = Collage 1\nCollage 2\nCollage 3\nCollage 4\nCollage 5\nCollage 6\nDie sechs Collagen als ein durchgehendes Bild
+~testo
+Das italienische Wort „legame“ (Bindung) kommt vom lateinischen „ligare“, binden und verbinden: Es enthält zugleich die Zuneigung und die Fessel. „Legàmi“ untersucht diese Ambivalenz in einer Beziehung zwischen zwei Männern, die die Bilder nur erahnen lassen. Der eine übt auf den anderen eine bedrückende Präsenz aus, die aus Abhängigkeit entsteht; der andere wehrt sich mit Distanz, hinter einem Gesicht, aus dem das Gefühl gewichen ist. Zuneigung wird zu einer Hierarchie, Nähe zu einer Form der Isolation.
+
+## Die Serie von 2023
+
+Die ursprüngliche Serie von 2023 besteht aus zwölf Schwarzweißfotografien mit starkem Kontrast und grobem Korn, geordnet in vier Triptychen. Die ersten beiden stellen die Protagonisten vor, das dritte lässt sie einander begegnen; im letzten verdüstert sich der Ton, der Ausschnitt wird enger und die Beziehung verfällt. Dunkler Lidschatten, blasse Haut und gerötete Wangen greifen die Schminke der zwanziger Jahre und des expressionistischen Kinos auf, ebenso die Plattencover des Post-Punk, von Joy Division bis The Cure: eine erkennbare, aber verfremdete Vergangenheit.
+
+## Die Collagen von 2026
+
+2026 wurden dieselben Fotografien zu sechs farbigen Collagen umgearbeitet. Was die Serie nacheinander erzählte, geschieht jetzt in einem einzigen Bild: Die Gesichter werden zerschnitten, gespiegelt und ineinander gepfropft, bis sich ein Blick oder ein Mund keinem der beiden mehr zuordnen lässt. Nebeneinander bilden die Collagen ein einziges durchgehendes Bild: Die Bindung ist vollendet, wenn die beiden Identitäten nicht mehr zu unterscheiden sind.
+
+Fotografie und Fotomontage sind ohne künstliche Intelligenz entstanden.
+~~
+
+[lavoro László Moholy-Nagy: dare forma alla luce]
+titolo = László Moholy-Nagy: dem Licht Form geben
+breve = Der praktische Teil der Bachelorarbeit: digitale Fotomontagen, die die Verfahren des Neuen Sehens auf den Körper anwenden.
+tecnica = Schwarzweißfotografie, digitale Fotomontage
+crediti = Bachelorarbeit in Neuen Technologien der Kunst, Accademia di Belle Arti in Bari, Betreuer Prof. Maurizio Guerri
+didascalie = Schatten: die Figur und ihr Profil an der Wand, nach einer Fotografie von Moholy-Nagy\nSpiegelsymmetrie und Überlagerung\nWiederholung und Pfropfung\nPositiv und Negativ\nSpiegelsymmetrie
+~testo
+Die Fotomontagen sind der praktische Teil der Bachelorarbeit „L. Moholy-Nagy: dare forma alla luce“ (dem Licht Form geben), verteidigt 2023 an der Accademia di Belle Arti in Bari.
+
+## Die Arbeit
+
+Die Forschung rekonstruiert den Übergang, mit dem die Fotografie am Bauhaus aufhört, das Sichtbare zu dokumentieren, und zu einem Werkzeug wird, es hervorzubringen. Im Mittelpunkt steht László Moholy-Nagy, der ab 1923 an die Schule in Weimar und dann in Dessau die Idee einer Kunst bringt, die auf der Einheit von Technik und Ausdruck beruht. Für ihn ahmt die Kamera das Auge nicht nach, sie erweitert seine Fähigkeiten: Sie zeigt Blickwinkel, Maßstäbe und Lichtverhältnisse, die das natürliche Sehen nicht erfasst. Sehen ist also eine Fähigkeit, die man ausbildet, und der Künstler trägt dafür Verantwortung gegenüber der Gesellschaft.
+
+## Dem Licht Form geben
+
+Die Arbeit verfolgt diese Idee durch die Techniken, die sie umsetzen. Das Fotogramm verzichtet auf das Objektiv und hält die Begegnung von Licht und Gegenstand direkt auf dem lichtempfindlichen Papier fest. Fotomontage, Doppelbelichtung und Solarisation fügen Bilder zusammen, denen kein Blick in der Wirklichkeit begegnen könnte. Die Perspektiven des Neuen Sehens entziehen das Motiv der Gewohnheit. Im Licht-Raum-Modulator schließlich beleuchtet das Licht keine Form mehr: Es ist die Form. Die Forschung diskutiert auch die Einwände gegen diese Sicht, die als zu distanziert und mechanisch galt, und findet ihr Erbe in der zeitgenössischen Fotografie und in den digitalen Künsten wieder.
+
+## Die Fotomontagen
+
+Der praktische Teil überträgt diese Grammatik auf den menschlichen Körper. Jedes Bild geht von Schwarzweißfotografien aus und baut das Motiv mit den in der Arbeit untersuchten Verfahren neu auf: Negativ, Spiegelsymmetrie, Überlagerung, der vom Körper getrennte Schatten. Die Figur verliert ihre Einheit und wird zu Material für die Komposition. Zwei Torsi öffnen sich wie die Flügel eines Nachtfalters; ein Mann mit Ziegenkopf durchquert eine Reihe liegender Körper; eine Hand verdoppelt sich in ihrem eigenen Negativ. Die stehende Figur mit dem Profil ihres Schattens an der Wand greift direkt eine Fotografie von Moholy-Nagy auf.
+
+Die Bilder sind vollständig von Hand komponiert, digital und ohne künstliche Intelligenz.
+
+## Was folgte
+
+Das Vertrauen in einen Apparat, der das Sehen ordnen kann, ist der Ausgangspunkt der nächsten Forschung. „Genealogie dell'instabilità“ betrachtet dasselbe Problem von der anderen Seite und fragt, was geschieht, wenn diese Form nachgibt.
+~~
+
+[curriculum]
+s0 = Berufserfahrung
+v0.0 = Mitarbeiter am Lehrstuhl für Multimediale Dramaturgie (Prof. Andrea Balzola)\nAccademia Albertina di Belle Arti, Turin\nRedaktion der Zeitschrift „R-esistenze“ (Albertina Press / Gli Ori), in der koordinierenden Gruppe, mit geteilten Aufgaben: Redaktion, Layout und Korrektur der Texte. Digitalisierung und italienische Untertitelung von rund 30 Filmen für den Kurs. Cultore della materia (ehrenamtliche Mitarbeit in der Lehre) in Multimedialer Dramaturgie (Ernennung im Abschluss).
+v0.1 = Grafikdesigner\nAccademia Albertina di Belle Arti, Schule für Neue Technologien der Kunst, Turin\nGestaltung der Kommunikationsmittel für Tagungen, Reihen und Ausstellungen: Plakate, Flyer, Faltblätter, Programme, Kataloge und Fassungen für soziale Medien. Darunter: die internationale Tagung WP3-INAR, der VR-Dokumentarfilm „I Remember. Digitali immortali“ im Museo Nazionale del Cinema, das Gespräch mit Nick Brandt mit den Gallerie d'Italia, Katalog und Plakat der Ausstellung „Who Are We Speaking To?“ auf Hydra mit der Hochschule der Bildenden Künste Athen.
+v0.2 = Grafikdesigner und Illustrator, freiberuflich\nPrivate Auftraggeber und Unternehmen, remote\nGrafik und Illustration vom Briefing bis zur Druckvorlage für Print und Web; darunter Planetary Go (2021) und das Erscheinungsbild „We Matter“ (2022).
+v0.3 = Grafikdesigner, Erasmus+-Praktikum\nCommuniqué Ltd, Valletta (Malta)\nVisuelle Konzepte für B2B- und B2C-Kommunikation, Erscheinungsbilder der Kunden für digitale und gedruckte Kanäle, Druckvorlagen und Social-Media-Formate. Arbeitssprache Englisch.
+v0.4 = Grafikdesigner\nAll in One Consulting\nBroschüren, Plakate und Flyer, Überarbeitung von Marken, Inhalte für soziale Medien.
+v0.5 = Visual Merchandiser, Schulpraktikum\nPrisma (BT, Italien)\nGestaltung von Schaufenstern und Ausstellungsflächen.
+s1 = Praktika
+v1.0 = Praktikum in Katalogisierung und digitaler Archivierung\nPinakothek der Accademia Albertina (CoopCulture), Turin\nArchiv der Werke für die Website der ARWE, Art Research World Expo: Sammlung und Katalogisierung der Bilder von rund 300 Künstlern, nach Künstler geordnet, mit Prof. Riccardo Gagliarducci.
+s2 = Ausbildung
+v2.0 = Master in Neuen Technologien der Kunst, 110/110 cum laude\nAccademia Albertina di Belle Arti, Turin\nStudienrichtung Multimedia Exhibit & Digital Performance. Masterarbeit „Genealogie dell'instabilità. Dal sismografo di Weimar all'estetica dell'errore postmediale“, Betreuer Prof. Andrea Balzola; Abschlussprojekt: die Installation „Störungsbild“ (12. Oktober 2026).
+v2.1 = Bachelor in Neuen Technologien der Kunst, 110/110\nAccademia di Belle Arti in Bari\nBachelorarbeit „L. Moholy-Nagy: dare forma alla luce“ (dem Licht Form geben).
+v2.2 = Abitur am Kunstgymnasium, Fachrichtung Grafik\nIISS „Leontine e Giuseppe De Nittis“, Barletta
+s3 = Veröffentlichungen
+v3.0 = „Infrangere il cemento“ (Den Beton brechen), Graphic Novel\nIn „R-esistenze“, Anthologie 2025/2026, Albertina Press / Gli Ori, S. 93\nStoff, Drehbuch, Storyboard und Tafeln. Der Band versammelt unter anderem Beiträge von Marina Abramović und Tony Cragg.
+s4 = Sprachen
+v4.0 = Italienisch\nMuttersprache
+v4.1 = Englisch\nNiveau C1 im abschließenden Sprachtest des Erasmus+-Programms und in der Simulation des Duolingo English Test. Zertifikat Trinity GESE Grade 6 (B1.2, 2017), Kurs auf Niveau B2, ein Jahr Arbeit auf Englisch in Malta.
+s5 = Kenntnisse
+v5.0 = Echtzeit\nTouchDesigner, Max/MSP (Max 9), Kinect V2, MediaPipe, OSC
+v5.1 = Aufbau von Installationen\nVideo-Mapping auf mehreren Flächen, Audio- und Videotechnik für Installationen
+v5.2 = Grafik und Buchgestaltung\nAdobe Photoshop, InDesign, Illustrator; Procreate
+v5.3 = Video\nAdobe Premiere Pro, After Effects; Datamoshing, Pixel Sorting
+v5.4 = Generative KI\nTägliche Nutzung, mit Abläufen, die mehrere Modelle verbinden (darunter Claude, ChatGPT, Gemini, Runway)
+
+[pdf]
+0 = Lebenslauf
+2 = Multimedia- und Grafikdesigner
+3 = Turin (Wohnort) · +39 339 261 0478 · biz.caputo@gmail.com
+5 = Italienische Staatsangehörigkeit · Führerschein Klasse B
+6 = Profil
+7 = Ich entwerfe interaktive audiovisuelle Installationen in Echtzeit (TouchDesigner, Max/MSP, Kinect, Video-Mapping) und betreue die visuelle Kommunikation von Kulturveranstaltungen und Kulturinstitutionen, vom Plakat bis zum Katalog. Master mit Auszeichnung in Neuen Technologien der Kunst an der Accademia Albertina in Turin. Ab sofort verfügbar in Turin, in Mailand oder remote.
+8 = Berufs-
+9 = erfahrung
+10 = 2026 – heute
+11 = Mitarbeiter am Lehrstuhl für Multimediale Dramaturgie (Prof. Andrea Balzola)
+12 = Accademia Albertina di Belle Arti – Turin
+13 = Redaktion der Zeitschrift „R-esistenze“ (Albertina Press / Gli Ori), in der koordinierenden Gruppe, mit geteilten Aufgaben: Redaktion, Layout und Korrektur der Texte.
+14 = Digitalisierung und italienische Untertitelung von rund 30 Filmen für den Kurs.
+15 = Cultore della materia (ehrenamtliche Mitarbeit in der Lehre) in Multimedialer Dramaturgie (Ernennung im Abschluss).
+17 = Praktikum in Katalogisierung und digitaler Archivierung
+18 = Pinakothek der Accademia Albertina (CoopCulture) – Turin
+19 = Archiv der Werke für die Website der ARWE – Art Research World Expo (Turin): Sammlung und Katalogisierung der Bilder von rund 300 Künstlern in einer Excel-Datenbank, mit Prof. Riccardo Gagliarducci.
+20 = 2025 – heute
+21 = Grafikdesigner
+22 = Accademia Albertina di Belle Arti, Schule für Neue Technologien der Kunst – Turin
+23 = Gestaltung der Kommunikationsmittel für Tagungen, Reihen und Ausstellungen: Plakate, Flyer, Faltblätter, Programme, Kataloge und Fassungen für soziale Medien.
+24 = Darunter: Plakat und Programm der internationalen Tagung WP3-INAR; Plakat des VR-Dokumentarfilms „I Remember. Digitali immortali“ im Museo Nazionale del Cinema; Plakat des Gesprächs mit Nick Brandt, in Zusammenarbeit mit den Gallerie d'Italia; Katalog und Plakat der Ausstellung „Who Are We Speaking To?“ auf Hydra, mit der Hochschule der Bildenden Künste Athen.
+25 = Abstimmung mit Lehrenden und Partnerinstitutionen zu Inhalten, Logos und Druckvorlagen.
+27 = Grafikdesigner und Illustrator, freiberuflich
+28 = Private Auftraggeber und Unternehmen – remote
+29 = Grafik und Illustration vom Briefing bis zur Druckvorlage für Print und Web; darunter Planetary Go (2021) und das Erscheinungsbild „We Matter“ (2022).
+31 = Grafikdesigner, Erasmus+-Praktikum
+32 = Communiqué Ltd – Valletta (Malta)
+33 = Visuelle Konzepte für B2B- und B2C-Kommunikation, Erscheinungsbilder der Kunden für digitale und gedruckte Kanäle, Druckvorlagen und Social-Media-Formate. Arbeitssprache Englisch.
+35 = Grafikdesigner
+37 = Broschüren, Plakate und Flyer, Überarbeitung von Marken, Inhalte für soziale Medien.
+39 = Visual Merchandiser, Schulpraktikum
+40 = Prisma (BT, Italien)
+41 = Gestaltung von Schaufenstern und Ausstellungsflächen.
+42 = Gianluca Caputo – Lebenslauf
+43 = Seite 1 von 2
+44 = Schul- und
+45 = Berufsbildung
+47 = Master in Neuen Technologien der Kunst
+48 = Accademia Albertina di Belle Arti – Turin ·
+49 = EQR-Niveau 7
+50 = Studienrichtung Multimedia Exhibit &amp; Digital Performance. Abschlussnote 110/110 cum laude (12.10.2026).
+51 = Masterarbeit „Genealogie dell'instabilità. Dal sismografo di Weimar all'estetica dell'errore postmediale“ (Genealogien der Instabilität. Vom Weimarer Seismografen zur postmedialen Ästhetik des Fehlers), Betreuer Prof. Andrea Balzola; Abschlussprojekt: die Installation „Störungsbild“.
+53 = Bachelor in Neuen Technologien der Kunst
+54 = Accademia di Belle Arti in Bari ·
+55 = EQR-Niveau 6
+56 = Abschlussnote 110/110. Bachelorarbeit „L. Moholy-Nagy: dare forma alla luce“ (dem Licht Form geben).
+58 = Abitur am Kunstgymnasium, Fachrichtung Grafik
+59 = IISS „Leontine e Giuseppe De Nittis“ – Barletta ·
+60 = EQR-Niveau 4
+61 = Sprach-
+62 = kenntnisse
+63 = Muttersprache
+64 = Italienisch
+65 = Weitere Sprachen
+66 = Verstehen
+67 = Sprechen
+68 = Schreiben
+69 = Hören
+70 = Lesen
+71 = An Gesprächen teilnehmen
+72 = Zusammenhängend sprechen
+73 = Englisch
+79 = Zertifikat B1.2: Trinity GESE Grade 6 (2017). Kurs auf Niveau B2. Niveau C1, nicht zertifiziert, laut Abschlusstest des Erasmus+-Programms und Simulation des Duolingo English Test.
+80 = Niveaus des Gemeinsamen Europäischen Referenzrahmens: A1-A2 elementar, B1-B2 selbstständig, C1-C2 kompetent.
+81 = Digitale
+82 = Kenntnisse
+83 = Echtzeit
+85 = Installationsaufbau
+86 = Video-Mapping auf mehreren Flächen, Audio- und Videotechnik für Installationen
+87 = Grafik und Buch
+90 = Adobe Premiere Pro, After Effects; Datamoshing, Pixel Sorting
+91 = Generative KI
+92 = fortgeschritten, tägliche Nutzung: Wahl des Modells je nach Aufgabe und Abläufe, die mehrere verbinden (darunter Claude, ChatGPT, Gemini, Runway)
+93 = Betriebssysteme
+95 = Projekte
+97 = Störungsbild. Il fotogramma perturbante (Das unheimliche Einzelbild)
+98 = Interaktive audiovisuelle Installation, gezeigt an der Accademia Albertina am 12.10.2026: Ein generiertes Gesicht zerfällt und folgt dabei dem Körper des Betrachters (Kinect V2, TouchDesigner, Max 9).
+100 = L'altare cibernetico (Der kybernetische Altar)
+101 = Generative audiovisuelle Installation auf drei Tafeln (TouchDesigner): Bassdrum, Bässe und hohe Frequenzen des Stücks verformen Drahtgitter-Skelette und ein Mandala in der Mitte.
+104 = Video, Abschlussprojekt des Kurses Digitale Choreografie: KI-generierte Clips, algorithmischer Schnitt in Python nach dem Stück (Aphex Twin) und Körpererkennung mit MediaPipe.
+107 = Video-Mapping auf sechs senkrechten Tafeln im Halbkreis: Nahaufnahmen von Körpern und Lippen, synchron zum Stück, zwischen Glitch Art und VHS-Ästhetik.
+108 = Publikationen
+110 = „Infrangere il cemento“ (Den Beton brechen), Graphic Novel
+111 = Stoff, Drehbuch, Storyboard und Tafeln. In „R-esistenze“, Anthologie 2025/2026, Albertina Press / Gli Ori, S. 93, unter anderem mit Beiträgen von Marina Abramović und Tony Cragg.
+112 = Ich willige in die Verarbeitung der personenbezogenen Daten in meinem Lebenslauf gemäß dem italienischen Gesetzesdekret 196/2003 und der Verordnung (EU) 2016/679 (DSGVO) ein.
+113 = Gianluca Caputo – Lebenslauf
+114 = Seite 2 von 2

@@ -45,9 +45,12 @@
   var radice = document.documentElement;
   var calma = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-  /* ---------- italiano e inglese ----------
-     La prima volta vale la lingua del browser (italiano se è italiano, altrimenti inglese);
-     poi resta quella scelta col bottone. Con ?lang=en nell'indirizzo si apre in inglese. */
+  /* ---------- le lingue ----------
+     La prima volta vale la lingua del browser, se è una di queste, altrimenti l'inglese; poi resta quella
+     scelta. Con ?lang=fr nell'indirizzo il sito si apre in quella lingua. Italiano e inglese stanno nei
+     contenuti del pannello; le altre in contenuti/lingue/, e si caricano solo quando servono. */
+  var LINGUE = [["it", "italiano"], ["en", "english"], ["fr", "français"], ["es", "español"], ["de", "deutsch"]];
+  function linguaValida(l) { return LINGUE.some(function (x) { return x[0] === l; }); }
   var TESTI = {
     it: {
       salta: "vai ai lavori", bozza: "Contenuti di esempio",
@@ -57,9 +60,9 @@
       ritratto: "Ritratto di {n}, a retino", parole: "luce, errore, corpo", condizione_luce: "la luce costruisce l'immagine", condizione_errore: "l'errore la altera", condizione_corpo: "il corpo le sta davanti", apriIndice: "Apri l'indice", chiudiIndice: "Chiudi l'indice",
       scaricaCv: "scarica il cv (pdf)", scaricaCvBreve: "scarica il cv (pdf)",
       copia: "copia", copiato: "copiato", tornaSu: "torna su",
-      immaginiLavoro: "Immagini del lavoro", chiudi: "chiudi", immPrec: "Immagine precedente", immSucc: "Immagine successiva",
+      oggi: "oggi", immaginiLavoro: "Immagini del lavoro", chiudi: "chiudi", immPrec: "Immagine precedente", immSucc: "Immagine successiva",
       scuro: "scuro", chiaro: "chiaro", aScuro: "Passa alla modalità scura", aChiaro: "Passa alla modalità chiara",
-      linguaAria: "Read in English",
+      lingua: "lingua", aspetto: "aspetto",
       senzaTitolo: "Senza titolo", nonTrovata: "immagine non trovata",
       vuoto: "Ancora nessun lavoro. Aggiungine uno dal pannello, nella sezione Lavori.",
       anno: "anno", categoria: "categoria", tecnica: "tecnica", luogo: "luogo", crediti: "crediti",
@@ -87,9 +90,9 @@
       ritratto: "Halftone portrait of {n}", parole: "light, error, body", condizione_luce: "light builds the image", condizione_errore: "error alters it", condizione_corpo: "the body stands before it", apriIndice: "Open the index", chiudiIndice: "Close the index",
       scaricaCv: "download cv (pdf)", scaricaCvBreve: "download cv (pdf)",
       copia: "copy", copiato: "copied", tornaSu: "back to top",
-      immaginiLavoro: "Work images", chiudi: "close", immPrec: "Previous image", immSucc: "Next image",
+      oggi: "present", immaginiLavoro: "Work images", chiudi: "close", immPrec: "Previous image", immSucc: "Next image",
       scuro: "dark", chiaro: "light", aScuro: "Switch to dark mode", aChiaro: "Switch to light mode",
-      linguaAria: "Leggi in italiano",
+      lingua: "language", aspetto: "appearance",
       senzaTitolo: "Untitled", nonTrovata: "image not found",
       vuoto: "No works yet.",
       anno: "year", categoria: "category", tecnica: "medium", luogo: "location", crediti: "credits",
@@ -112,35 +115,40 @@
   };
   var LINGUA_CHIAVE = "evroisbe-lingua";
   function linguaIniziale() {
-    var q = (location.search.match(/[?&](?:lang|lingua)=(it|en)\b/i) || [])[1];
-    if (q) {
-      q = q.toLowerCase();
+    var q = ((location.search.match(/[?&](?:lang|lingua)=(\w\w)\b/i) || [])[1] || "").toLowerCase();
+    if (linguaValida(q)) {
       try { localStorage.setItem(LINGUA_CHIAVE, q); } catch (e) { /* va bene lo stesso */ }
       return q;
     }
-    try { var s = localStorage.getItem(LINGUA_CHIAVE); if (s === "it" || s === "en") return s; } catch (e) { /* niente */ }
-    var l = (navigator.languages && navigator.languages[0]) || navigator.language || "it";
-    return /^it\b/i.test(l) ? "it" : "en";
+    try { var s = localStorage.getItem(LINGUA_CHIAVE); if (linguaValida(s)) return s; } catch (e) { /* niente */ }
+    var sue = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "it"]);
+    for (var i = 0; i < sue.length; i++) {
+      var l = String(sue[i]).slice(0, 2).toLowerCase();
+      if (linguaValida(l)) return l;
+    }
+    return "en";
   }
   var LINGUA = linguaIniziale();
 
   function t(chiave, valori) {
-    var s = TESTI[LINGUA][chiave];
+    var s = (TESTI[LINGUA] || {})[chiave];
+    if (s === undefined && LINGUA !== "it") s = TESTI.en[chiave];
     if (s === undefined) s = TESTI.it[chiave];
     if (s === undefined) s = chiave;
     if (valori) s = s.replace(/\{(\w+)\}/g, function (m, k) { return valori[k] !== undefined ? String(valori[k]) : m; });
     return s;
   }
-  /* il testo inglese di un campo, se c'è; altrimenti quello italiano */
+  /* il testo di un campo nella lingua scelta; se manca, quello inglese; se manca anche quello, l'italiano */
   function pieno(v) {
     if (Array.isArray(v)) return v.some(function (x) { return !!testo(x); });
     return !!testo(v);
   }
   function trad(o, campo) {
     if (!o || typeof o !== "object") return undefined;
-    if (LINGUA === "en") {
-      var v = o.en && typeof o.en === "object" ? o.en[campo] : undefined;
-      if (!pieno(v)) v = o[campo + "_en"];
+    var v, via = LINGUA === "it" ? [] : LINGUA === "en" ? ["en"] : [LINGUA, "en"];
+    for (var i = 0; i < via.length; i++) {
+      v = o[via[i]] && typeof o[via[i]] === "object" ? o[via[i]][campo] : undefined;
+      if (!pieno(v)) v = o[campo + "_" + via[i]];
       if (pieno(v)) return v;
     }
     return o[campo];
@@ -154,23 +162,56 @@
     var m = $('meta[name="description"]');
     if (m) m.setAttribute("content", t("descrizione"));
   }
-  function mostraLingua() {
-    $$("[data-lingua-bottone]").forEach(function (b) {
-      $$("[data-l]", b).forEach(function (s) {
-        s.classList.toggle("lingua__voce--attiva", s.getAttribute("data-l") === LINGUA);
-      });
-      b.setAttribute("aria-label", t("linguaAria"));
+  function segnaVoci(sel, scelta) {
+    $$(sel).forEach(function (b) {
+      var si = b.getAttribute("data-v") === scelta;
+      b.classList.toggle("scelta__voce--attiva", si);
+      b.setAttribute("aria-pressed", si ? "true" : "false");
     });
   }
+  function mostraLingua() { segnaVoci("[data-lingue] [data-v]", LINGUA); }
+
+  /* i testi di una lingua, messi accanto a quelli italiani e inglesi */
+  var DATI = null, LETTE = {};
+  function leggiLingua(l) {
+    if (TESTI[l]) return Promise.resolve();
+    return fetch("contenuti/lingue/" + l + ".json", { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("manca la lingua " + l);
+      return r.json();
+    }).then(function (f) { LETTE[l] = f; TESTI[l] = f.ui || {}; montaLingua(l); });
+  }
+  function montaLingua(l) {
+    var f = LETTE[l], D = DATI;
+    if (!f || !D) return;
+    D[l] = f.profilo || {};
+    (Array.isArray(D.categorie) ? D.categorie : []).forEach(function (c) { if (c && f.categorie[c.nome]) c[l] = { descrizione: f.categorie[c.nome] }; });
+    (Array.isArray(D.progetti) ? D.progetti : []).forEach(function (p) {
+      var x = p && f.lavori[p.titolo];
+      if (!x) return;
+      p[l] = x;
+      ["video", "libri"].forEach(function (k) {
+        if (Array.isArray(p[k])) p[k].forEach(function (v, i) { if (v && typeof v === "object" && x[k] && x[k][i]) v[l] = x[k][i]; });
+      });
+      if (x.scarica && p.scarica && typeof p.scarica === "object") p.scarica[l] = x.scarica;
+    });
+    (Array.isArray(D.curriculum) ? D.curriculum : []).forEach(function (s) {
+      if (!s) return;
+      if (f.sezioni[s.sezione]) s[l] = { sezione: f.sezioni[s.sezione] };
+      (Array.isArray(s.voci) ? s.voci : []).forEach(function (v) { if (v && f.voci[testo(v.testo)]) v[l] = { testo: f.voci[testo(v.testo)] }; });
+    });
+  }
+
   var alCambioLingua = function () {};
   function cambiaLingua(nuova) {
-    if (nuova === LINGUA || !TESTI[nuova]) return;
-    LINGUA = nuova;
-    try { localStorage.setItem(LINGUA_CHIAVE, nuova); } catch (e) { /* va bene lo stesso */ }
-    testiStatici();
-    mostraLingua();
-    mostraTema();
-    alCambioLingua();
+    if (nuova === LINGUA || !linguaValida(nuova)) return;
+    leggiLingua(nuova).then(function () {
+      LINGUA = nuova;
+      try { localStorage.setItem(LINGUA_CHIAVE, nuova); } catch (e) { /* va bene lo stesso */ }
+      testiStatici();
+      mostraLingua();
+      mostraTema();
+      alCambioLingua();
+    }, function () { /* senza rete resta la lingua di prima */ });
   }
 
   /* ---------- modalità chiara e scura ----------
@@ -185,21 +226,25 @@
   }
   function mostraTema() {
     var scuro = temaAttuale() === "scuro";
-    $$("[data-tema-bottone]").forEach(function (b) {
-      var s = $(".tema__testo", b);
-      if (s) s.textContent = t(scuro ? "chiaro" : "scuro");
-      b.setAttribute("aria-label", t(scuro ? "aChiaro" : "aScuro"));
-    });
+    segnaVoci("[data-aspetto] [data-v]", scuro ? "scuro" : "chiaro");
     /* il colore della barra del browser sul telefono segue la modalità */
     $$('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", scuro ? "#0B0B0A" : "#EBEBE9"); });
   }
   function preparaComandi() {
-    $$("[data-tema-bottone]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var nuovo = temaAttuale() === "scuro" ? "chiaro" : "scuro";
-        radice.setAttribute("data-tema", nuovo);
-        try { localStorage.setItem(TEMA_CHIAVE, nuovo); } catch (e) { /* va bene lo stesso */ }
-        mostraTema();
+    $$("[data-lingue]").forEach(function (box) {
+      var nomi = box.hasAttribute("data-nomi");
+      LINGUE.forEach(function (x) {
+        box.appendChild(el("button", { class: "scelta__voce", type: "button", lang: x[0], "data-v": x[0], title: x[1], "aria-label": x[1], text: nomi ? x[1] : x[0], onclick: function () { cambiaLingua(x[0]); } }));
+      });
+    });
+    $$("[data-aspetto]").forEach(function (box) {
+      box.appendChild(el("span", { class: "scelta__nome", "data-t": "aspetto" }));
+      ["chiaro", "scuro"].forEach(function (x) {
+        box.appendChild(el("button", { class: "scelta__voce", type: "button", "data-v": x, onclick: function () {
+          radice.setAttribute("data-tema", x);
+          try { localStorage.setItem(TEMA_CHIAVE, x); } catch (e) { /* va bene lo stesso */ }
+          mostraTema();
+        } }, [el("span", { class: "scelta__segno scelta__segno--" + x, "aria-hidden": "true" }), el("span", { "data-t": x })]));
       });
     });
     if (sistemaScuro) {
@@ -207,16 +252,13 @@
       if (sistemaScuro.addEventListener) sistemaScuro.addEventListener("change", cambia);
       else if (sistemaScuro.addListener) sistemaScuro.addListener(cambia);
     }
-    $$("[data-lingua-bottone]").forEach(function (b) {
-      b.addEventListener("click", function () { cambiaLingua(LINGUA === "it" ? "en" : "it"); });
-    });
   }
 
   /* i testi fissi e i bottoni funzionano subito, prima che arrivino i contenuti */
+  preparaComandi();
   testiStatici();
   mostraLingua();
   mostraTema();
-  preparaComandi();
 
   /* ---------- avviso se i contenuti non si leggono ---------- */
   function avviso(titolo, righe) {
@@ -233,7 +275,7 @@
   var FILE_CONTENUTI = ["contenuti/profilo.json", "contenuti/lavori.json", "contenuti/curriculum.json"];
 
   function carica() {
-    if (window.SITO && typeof window.SITO === "object") { avvia(window.SITO); return; }
+    if (window.SITO && typeof window.SITO === "object") { DATI = window.SITO; if (!TESTI[LINGUA]) LINGUA = "en"; avvia(DATI); return; }
     if (location.protocol === "file:" || !window.fetch || !window.Promise) {
       avviso("Il sito si vede solo online", [
         "Aperto dal Mac con un doppio clic, il browser non lascia leggere i file dei contenuti.",
@@ -246,11 +288,15 @@
         if (!r.ok) throw new Error("Non trovo il file " + f + " (errore " + r.status + ").");
         return r.json().catch(function () { throw new Error("Il file " + f + " contiene un errore di scrittura."); });
       });
-    })).then(function (parti) {
+    }).concat(leggiLingua(LINGUA).catch(function () { LINGUA = "en"; }))).then(function (parti) {
       var D = {};
       parti.forEach(function (x) {
         if (x && typeof x === "object") Object.keys(x).forEach(function (k) { D[k] = x[k]; });
       });
+      DATI = D;
+      montaLingua(LINGUA);
+      testiStatici();
+      mostraLingua();
       avvia(D);
     }, function (err) {
       avviso("Il sito non riesce a leggere i contenuti", [
@@ -1531,10 +1577,10 @@
       righe.forEach(function (r, i) {
         var x = el("p", { class: i ? "" : "about__attacco" });
         /* i titoli dei lavori fra virgolette portano al lavoro */
-        r.split(/([«“][^»”]+[»”])/).forEach(function (q) {
-          var nome = /^[«“]/.test(q) ? q.slice(1, -1).toLowerCase() : "";
+        r.split(/([«“„][^»”“]+[»”“])/).forEach(function (q) {
+          var nome = /^[«“„]/.test(q) ? q.slice(1, -1).trim().toLowerCase() : "";
           var p = nome && progetti.filter(function (y) { return titoloDi(y).toLowerCase() === nome || testo(y.raw.titolo).toLowerCase() === nome; })[0];
-          x.appendChild(p ? el("a", { href: "#" + p.slug, text: q.slice(1, -1) }) : document.createTextNode(q.replace(/R-esistenze/g, "R\u2060-\u2060esistenze")));
+          x.appendChild(p ? el("a", { href: "#" + p.slug, text: q.slice(1, -1).trim() }) : document.createTextNode(q.replace(/R-esistenze/g, "R\u2060-\u2060esistenze")));
         });
         box.appendChild(x);
       });
@@ -1546,9 +1592,9 @@
     /* ---------- curriculum ---------- */
     function anniDi(v) {
       var a = testo(v.anni);
-      if (LINGUA === "en") {
-        if (testo(v.anni_en)) return testo(v.anni_en);
-        a = a.replace(/\boggi\b/gi, "present").replace(/\bin corso\b/gi, "present");
+      if (LINGUA !== "it") {
+        if (LINGUA === "en" && testo(v.anni_en)) return testo(v.anni_en);
+        a = a.replace(/\b(?:oggi|in corso)\b/gi, t("oggi"));
       }
       return a;
     }

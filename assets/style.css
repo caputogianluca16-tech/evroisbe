@@ -149,55 +149,46 @@
   66% { transform: translate(5px, 23px) rotate(1deg); }
 }
 
-/* ---------- cambio fra modalità chiara e scura ---------- */
-.tema {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font-family: var(--f-mono);
-  font-size: var(--t-meta);
-  cursor: pointer;
-}
-.tema__icona {
-  width: 14px;
-  height: 14px;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  background: linear-gradient(90deg, currentColor 0 50%, transparent 50% 100%);
-}
-.tema:hover { color: var(--rosso); }
-
-/* ---------- lingua: italiano e inglese ---------- */
+/* ---------- la lingua e l'aspetto (chiaro o scuro): si vedono tutte le voci, quella attiva è sottolineata ---------- */
 .comandi {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 20px;
+  align-items: baseline;
+  gap: 2px 26px;
+  font-family: var(--f-mono);
+  font-size: var(--t-meta);
 }
-.lingua {
+.scelta { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+.scelta__nome { color: var(--grigio); }
+.scelta__nome::after { content: ":"; }
+.scelta__voce {
   display: inline-flex;
   align-items: baseline;
-  gap: 5px;
-  padding: 4px 0;
+  gap: 6px;
+  padding: 5px 0;
   border: 0;
   background: none;
   color: var(--grigio);
-  font-family: var(--f-mono);
-  font-size: var(--t-meta);
+  font: inherit;
   cursor: pointer;
 }
-.lingua__voce--attiva {
+.scelta__voce:hover { color: var(--rosso); }
+.scelta__voce--attiva,
+.scelta__voce--attiva:hover {
   color: var(--inchiostro);
   text-decoration-line: underline;
   text-decoration-color: var(--rosso);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
-.lingua:hover .lingua__voce:not(.lingua__voce--attiva) { color: var(--rosso); }
+.scelta__segno {
+  align-self: center;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.scelta__segno--scuro { background: currentColor; }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -1584,7 +1575,7 @@ html:lang(en) .libro__titolo::before { content: "book to leaf through"; }
   font-size: clamp(20px, 2vw, 24px);
 }
 .lato__social a { text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.lato__piede .comandi { margin-top: 18px; }
+.lato__piede .comandi { display: grid; justify-items: start; gap: 2px; margin-top: 18px; }
 
 /* ---------- l'indice e le parti accanto al logo: sul telefono non ci sono ---------- */
 .menu,
@@ -1755,9 +1746,8 @@ html:lang(en) .libro__titolo::before { content: "book to leaf through"; }
   .menu__voce--scelta::before,
   .menu__voci a:focus-visible::before { transform: scale(1) !important; }
   .menu__voci a:hover { color: var(--rosso); }
-  .menu .comandi { gap: 16px; }
-  .menu .lingua,
-  .menu .tema { font-size: 13px; }
+  .menu .comandi { display: grid; justify-items: start; gap: 4px; font-size: 13px; }
+  .menu .scelta { gap: 0 12px; }
 
   /* le scene stanno una sull'altra, così il foglio non cambia altezza passando da una voce all'altra */
   .menu__scene { display: grid; min-width: 0; }
@@ -2135,3 +2125,4 @@ html.entrata .testata { animation: compare 0.5s ease both; }
   .libro__volume::before,
   .libro__foglio { transition: none; }
 }
+@media (max-width: 480px) { .lato__piede .comandi { font-size: 13px; } .lato__piede .scelta { gap: 0 10px; } }

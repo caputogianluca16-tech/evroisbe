@@ -27,11 +27,17 @@
     if (!location.hash || location.hash === "#") d.classList.add("inizio");
   })();
 </script>
+<link rel="alternate" hreflang="it" href="https://evroisbe.com/?lang=it">
+<link rel="alternate" hreflang="en" href="https://evroisbe.com/?lang=en">
+<link rel="alternate" hreflang="fr" href="https://evroisbe.com/?lang=fr">
+<link rel="alternate" hreflang="es" href="https://evroisbe.com/?lang=es">
+<link rel="alternate" hreflang="de" href="https://evroisbe.com/?lang=de">
+<link rel="alternate" hreflang="x-default" href="https://evroisbe.com/">
 <link rel="icon" href="assets/favicon.ico?v=4" sizes="32x32">
 <link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icona-180.png?v=4">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/style.css?v=20270102g">
+<link rel="stylesheet" href="assets/style.css?v=20270102h">
 </head>
 <body>
 
@@ -69,7 +75,7 @@
     <button class="testata__apri" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri l'indice" data-t-aria="apriIndice"></button>
     <p class="testata__sotto"><span class="testata__nome" data-nome>Gianluca Caputo</span> <span class="testata__ruolo" data-ruolo>Digital &amp; Media Artist</span></p>
   </div>
-  <div class="comandi"><button class="lingua" type="button" data-lingua-bottone aria-label="Read in English"><span class="lingua__voce" data-l="it" lang="it">it</span><span class="lingua__sep" aria-hidden="true">/</span><span class="lingua__voce" data-l="en" lang="en">en</span></button><button class="tema" type="button" data-tema-bottone aria-label="Passa alla modalità scura"><span class="tema__icona" aria-hidden="true"></span><span class="tema__testo">scuro</span></button></div>
+  <div class="comandi"><div class="scelta" data-lingue role="group" aria-label="lingua" data-t-aria="lingua"></div><div class="scelta" data-aspetto role="group" aria-label="aspetto" data-t-aria="aspetto"></div></div>
   <nav class="testata__nav" aria-label="Sezioni" data-t-aria="sezioni">
     <a href="#portfolio" data-sezione="portfolio" data-t="portfolio">portfolio</a>
     <a href="#about" data-sezione="about" data-t="about">about</a>
@@ -89,7 +95,7 @@
         <a href="#curriculum" data-voce="curriculum" data-t="curriculum">curriculum</a>
         <a href="#contatti" data-voce="contatti" data-t="contatti">contatti</a>
       </nav>
-      <div class="comandi"><button class="lingua" type="button" data-lingua-bottone aria-label="Read in English"><span class="lingua__voce" data-l="it" lang="it">it</span><span class="lingua__sep" aria-hidden="true">/</span><span class="lingua__voce" data-l="en" lang="en">en</span></button><button class="tema" type="button" data-tema-bottone aria-label="Passa alla modalità scura"><span class="tema__icona" aria-hidden="true"></span><span class="tema__testo">scuro</span></button></div>
+      <div class="comandi"><div class="scelta" data-lingue role="group" aria-label="lingua" data-t-aria="lingua"></div><div class="scelta" data-aspetto role="group" aria-label="aspetto" data-t-aria="aspetto"></div></div>
     </div>
     <div class="menu__scene">
       <div class="menu__scena menu__scena--lavori" data-scena="portfolio" id="menu-lavori"></div>
@@ -115,7 +121,7 @@
     <div class="lato__piede">
       <a class="lato__email" id="lato-email" href="mailto:biz.caputo@gmail.com">biz.caputo@gmail.com</a>
       <ul class="lato__social" id="lato-social"></ul>
-      <div class="comandi"><button class="lingua" type="button" data-lingua-bottone aria-label="Read in English"><span class="lingua__voce" data-l="it" lang="it">it</span><span class="lingua__sep" aria-hidden="true">/</span><span class="lingua__voce" data-l="en" lang="en">en</span></button><button class="tema" type="button" data-tema-bottone aria-label="Passa alla modalità scura"><span class="tema__icona" aria-hidden="true"></span><span class="tema__testo">scuro</span></button></div>
+      <div class="comandi"><div class="scelta" data-lingue data-nomi role="group" aria-label="lingua" data-t-aria="lingua"></div><div class="scelta" data-aspetto role="group" aria-label="aspetto" data-t-aria="aspetto"></div></div>
     </div>
   </div>
 </aside>
@@ -190,6 +196,6 @@
 
 <noscript><p class="errore pagina">Per vedere il sito attiva JavaScript nel browser. · To view this site, please enable JavaScript.</p></noscript>
 
-<script src="assets/app.js?v=20270102g"></script>
+<script src="assets/app.js?v=20270102h"></script>
 </body>
 </html>

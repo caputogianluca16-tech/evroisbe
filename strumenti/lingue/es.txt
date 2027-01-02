@@ -1,0 +1,505 @@
+[ui]
+salta = ir a los trabajos
+bozza = Contenido de ejemplo
+sezioni = Secciones
+indice = Índice del sitio
+portfolio = portfolio
+about = sobre mí
+curriculum = currículum
+contatti = contacto
+filtra = Filtrar los trabajos por categoría
+tutti = todos
+ritratto = Retrato de {n}, en trama
+parole = luz, error, cuerpo
+condizione_luce = la luz construye la imagen
+condizione_errore = el error la altera
+condizione_corpo = el cuerpo está delante de ella
+apriIndice = Abrir el índice
+chiudiIndice = Cerrar el índice
+scaricaCv = descargar el cv (pdf)
+scaricaCvBreve = descargar el cv (pdf)
+copia = copiar
+copiato = copiado
+tornaSu = volver arriba
+immaginiLavoro = Imágenes del trabajo
+chiudi = cerrar
+immPrec = Imagen anterior
+immSucc = Imagen siguiente
+aspetto = apariencia
+scuro = oscuro
+chiaro = claro
+aScuro = Cambiar al modo oscuro
+aChiaro = Cambiar al modo claro
+lingua = idioma
+senzaTitolo = Sin título
+nonTrovata = imagen no encontrada
+vuoto = Todavía no hay trabajos.
+anno = año
+categoria = categoría
+tecnica = técnica
+luogo = lugar
+crediti = créditos
+tornaPortfolio = volver al portfolio
+lavoroNdiM = trabajo {n} de {m}
+altri = Otros trabajos
+precedente = anterior
+successivo = siguiente
+riproduci = Reproducir el vídeo
+video = Vídeo
+videoNonTrovato = Vídeo no encontrado: {src}.
+nonRiproduce = Este navegador no puede reproducir el vídeo.
+apriFile = Abrir el archivo
+apriSu = abrir en {fonte}
+linkVideo = Este enlace de vídeo no se reconoce: «{src}».
+immagine = imagen
+apriImmagine = Abrir la imagen {n} de {m}
+scarica = descargar (pdf)
+copertina = cubierta
+pagina = página
+pagPrec = Página anterior
+pagSucc = Página siguiente
+vaiPagina = Ir a la página
+libro = Libro para hojear
+apriLibro = abrir el libro
+di = de
+vediProgetto = ver el proyecto →
+oggi = actualidad
+inEvidenza = destacado
+listaTitolo = mantente al día
+listaNota = Un correo cuando publico un trabajo nuevo o cambia el sitio. Nada más.
+listaEtichetta = tu correo
+listaInvia = suscribirse
+listaPiede = Recibirás un correo para confirmar y podrás darte de baja cuando quieras. Tu dirección la guarda Buttondown y solo sirve para esto.
+listaFatto = Casi listo: abre el correo que acabas de recibir y confirma.
+listaVoce = mailing list: mantente al día
+listaMail = suscribirse
+listaPiedeMail = Se abre tu correo con la solicitud ya escrita: solo tienes que enviarla. Para darte de baja, responde a cualquiera de mis correos.
+listaOggetto = Suscripción a la mailing list
+listaCorpo = Hola, Gianluca:\n\nme gustaría recibir un correo cuando publiques un trabajo nuevo.\n
+descrizione = Gianluca Caputo (EVROISBE), digital & media artist. Instalaciones interactivas, creative coding, vídeo, diseño gráfico y fotografía.
+
+[profilo]
+citazione = Construyo entornos visuales que distorsionan la realidad.
+~about
+Construyo imágenes y busco el punto en el que ceden.
+
+Es ahí donde se ve de qué están hechas: luz, señal, el cuerpo de quien las mira. En «Störungsbild» un retrato se destruye con cada movimiento de la persona que tiene delante y solo se recompone cuando esa persona se detiene. En «latency» un programa monta el vídeo sobre los golpes del tema, y un cuerpo queda atrapado en los retrasos de su propia imagen. En «Legàmi» dos rostros se funden y el afecto se convierte en una atadura.
+
+Cada trabajo empieza por el estudio. Mi tesis de grado, en la Accademia di Belle Arti de Bari, trataba de László Moholy-Nagy y de la luz como materia; la de máster, en la Accademia Albertina de Turín, sigue la imagen perturbada desde las sombras del cine de Weimar hasta el glitch. Llevo conmigo el rigor de la Bauhaus, lo grotesco y los televisores de tubo catódico.
+
+También soy diseñador gráfico. Empecé en una agencia; hoy diseño carteles, libros e identidades visuales, y me ocupo de la gráfica de exposiciones, congresos y ciclos de la Accademia Albertina. Formo parte de la redacción de «R-esistenze», que ha publicado mi novela gráfica «Romper el cemento».
+
+Me llamo Gianluca Caputo, nací en Barletta y firmo EVROISBE. Diseño instalaciones en tiempo real con TouchDesigner, Max y sensores, vídeo y gráfica: en Turín, donde vivo, en Milán y a distancia.
+~~
+
+[categorie]
+creative coding = Instalaciones y sistemas audiovisuales en tiempo real: sensores, cuerpo y sonido que deforman la imagen.
+graphics = Libros, novela gráfica, carteles e identidades visuales, para el sector editorial y las instituciones culturales.
+motion = Vídeo y video mapping, entre el glitch art y la estética analógica.
+stills = Fotografía y fotomontaje, del blanco y negro al collage digital.
+
+[lavoro Störungsbild]
+breve = Una instalación interactiva en la que el movimiento de quien mira destruye el retrato proyectado. Para recuperarlo hay que detenerse, bajar los brazos y mirarlo.
+tecnica = Kinect V2, TouchDesigner, Max 9, proyector y altavoces. Salida de vídeo a 60 fotogramas por segundo en un portátil.
+luogo = Accademia Albertina di Belle Arti, Turín, 12 de octubre de 2026
+crediti = Trabajo final de máster (110/110 cum laude), director prof. Andrea Balzola
+video.0.titolo = La sala
+video.0.nota = Sala real limpiada con IA, salida y sonido reales
+video.1.titolo = La mano delante del rostro
+video.1.nota = Salida real de la obra, mano animada con IA
+video.2.titolo = La salida de vídeo
+video.2.nota = La imagen generada por TouchDesigner
+~testo
+Störungsbild confía al cuerpo del espectador la destrucción de una imagen. El retrato que se disuelve no tiene un original en el mundo, y para recomponerlo hay que detenerse, bajar los brazos y mirarlo.
+
+## La experiencia
+
+En la oscuridad se proyecta uno de nueve retratos generados con Gemini y animados con Runway, según el modelo del cine expresionista. El sonido está siempre presente, pero amortiguado; cuando entra el espectador se abre, y cuanto más se mueve el cuerpo más se quiebra. Ante una obra interactiva el primer impulso es agitar los brazos para provocar una respuesta: aquí es precisamente ese gesto el que borra el rostro. El espectador descubre que es la causa de la pérdida de lo que intentaba ver.
+
+## El sistema
+
+En la oscuridad, una Kinect V2 lee la profundidad y el infrarrojo; una red neuronal obtiene de ello 21 articulaciones del cuerpo. TouchDesigner traduce postura, movimiento y cercanía en un único valor de 0 a 1, que atraviesa tres fases (La Infección de la Sombra, La Deformidad Fluida, El Colapso) y gobierna la corrupción de la imagen: degradación, datamoshing, pixel sorting. A través de OSC el mismo valor llega a Max 9 y perturba una composición de 192 segundos. La salida de vídeo se calcula a 60 fotogramas por segundo en un portátil.
+
+La regla definitiva es el resultado de una medición: una sesión grabada, en catorce fases y con 107 canales por fotograma, mostró que el rostro no volvía íntegro por un límite de la sala y no por un retraso del sensor. Sobre la misma grabación se compararon seis mapeos. En el adoptado, la corrupción es la suma ponderada de postura y movimiento; la cercanía contribuye solo si hay una postura o un gesto.
+
+## El contexto
+
+Es el trabajo final del diploma académico de segundo nivel en Nuevas Tecnologías del Arte, acompañado por los dos volúmenes de la tesis «Genealogías de la inestabilidad». El glitch cumple en ella la función que la sombra pintada cumplía en el cine de Weimar: hace visible el dispositivo en el momento en que cede.
+
+La sala es la verdadera, limpiada con inteligencia artificial: en la pantalla aparece la salida real de TouchDesigner, y el sonido es el que grabó el motor en Max. Las imágenes de la mano, de los volúmenes y de la Kinect son generadas.
+~~
+
+[lavoro L'altare cibernetico]
+titolo = El altar cibernético
+breve = Una instalación generativa en tres paneles: esqueletos en wireframe ejecutan una danza macabra guiada por el sonido, en tiempo real.
+tecnica = TouchDesigner, análisis de audio en tiempo real, mapping en tres paneles
+luogo = Examen de Técnicas de los nuevos medios integrados 2, Accademia Albertina
+crediti = Música: «Unstable Mind», Red Scan
+video.0.titolo = La instalación en funcionamiento
+video.0.nota = Tres paneles, TouchDesigner en tiempo real
+~testo
+«El altar cibernético» es una instalación audiovisual concebida como un rito. Tres paneles, dispuestos como un tríptico de altar, se abren como ventanas a un purgatorio digital. En el centro late un mandala; a los lados, esqueletos en wireframe, figuras de las identidades subidas a la red, están obligados a una danza macabra perpetua. La separación entre las pantallas los aísla y acentúa su cautiverio.
+
+## La idea
+
+El tema es la ilusión de la inmortalidad digital: la esperanza de conservar los propios datos para siempre choca con la descomposición inevitable de la «carne digital». La danza macabra, que a finales de la Edad Media recordaba a todos la misma suerte, atañe aquí a los perfiles y a los archivos. Calaveras y esqueletos reducen la identidad a su estructura esencial; bucles de feedback, ruido de vídeo y colores ácidos dan forma a la pérdida de memoria, hasta que las figuras se desvanecen en el ruido de fondo de los servidores.
+
+## El sistema
+
+Lo que se ve es un sistema generativo que responde al sonido en tiempo real, sin montaje previo. TouchDesigner descompone «Unstable Mind» de Red Scan en bandas de frecuencia y obtiene valores numéricos: los golpes de bombo distorsionan los esqueletos laterales, las frecuencias medias y altas deforman el mandala. La iconografía del techno underground, con un homenaje al sello Union Trance Mission, se encuentra así con la estética del error.
+
+El subtítulo de la obra es «Il Rituale di Rete: La Danza Macabra Digitale» (El ritual de la red: la danza macabra digital).
+~~
+
+[lavoro latency]
+breve = Un vídeo montado por un programa en Python: un cuerpo queda retenido en los retrasos de su propia imagen digital.
+tecnica = Clips generados con IA; Python (análisis de audio, MediaPipe), montaje algorítmico
+luogo = Proyecto final del curso de Coreografía digital, Accademia Albertina
+crediti = Música: «Afx237 v7», Aphex Twin
+video.0.titolo = latency
+video.0.nota = Vídeo íntegro
+~testo
+«latency» explora el desajuste temporal entre el cuerpo y su representación digital. En las videollamadas y en el streaming la imagen de uno mismo llega tarde, interrumpida por el buffer, los saltos y los errores de compresión: el vídeo toma esta condición cotidiana como materia coreográfica. Un cuerpo intenta un movimiento fluido y la tecnología lo retiene, lo repite, lo deshace en píxeles. Es una metáfora de la ansiedad tecnológica, de no conseguir coincidir con la propia imagen.
+
+## El montaje
+
+Los clips de partida están generados con inteligencia artificial, en plano fijo, como el ojo frío de una webcam o de un dispositivo de vigilancia; el montaje se confía a un programa escrito en Python. El programa analiza «Afx237 v7» de Aphex Twin, reconoce sus golpes y sus frecuencias y los usa como partitura: cada corte dura lo que el intervalo entre un golpe y el siguiente, los graves sacuden y disgregan la imagen, los agudos encienden sobre ella una retícula de neón. El resto se deja al azar: los clips se sacan a suerte, los efectos se combinan y se generan en el momento. Ralentizaciones y aceleraciones simulan la pérdida y la recuperación de la señal.
+
+## El cuerpo y el error
+
+Un sistema de visión artificial reconoce rostro, manos y postura, y donde encuentra una presencia humana multiplica la distorsión: en lugar de golpear la imagen de manera uniforme, el error busca el cuerpo. A ratos de la figura solo quedan cifras binarias; la densidad de los efectos crece con el tema, hasta la destrucción de la imagen. Las referencias son el minimalismo digital de Alva Noto y del sello Raster-Noton y, para la danza, Merce Cunningham, que utilizó el software para generar movimientos de otro modo imposibles.
+
+El reconocimiento de la figura usa MediaPipe. Cada fotograma recibe un acabado de pantalla catódica, con sombras cian y luces rojas; la probabilidad de los efectos sube del 90 al 99 % a lo largo del tema.
+~~
+
+[lavoro EVROISBE: identità visiva]
+titolo = EVROISBE: identidad visual
+breve = Mi marca: la firma del sitio, quieta, y detrás su sombra que baila, dibujada solo en contorno. Con el manual de uso y la imagen coordinada.
+tecnica = Marca vectorial, manual de uso en A4 apaisado (21 páginas), impresión a un color
+crediti = Proyecto personal
+libri.0.titolo = EVROISBE. Manual de uso de la marca e imagen coordinada
+libri.0.nota = 21 páginas, A4 apaisado
+~testo
+EVROISBE es el nombre con el que firmo mis trabajos. Para darle una marca partí de mi viejo logo, con las letras que bailaban, y de la firma de este sitio: negra, ancha y quieta.
+
+## La marca
+
+Se llama Ombra (sombra). Delante está la firma llena; detrás, su sombra se mueve por su cuenta: cada letra gira, cambia de escala y se desplaza un poco, como hacía el viejo logo. La sombra está dibujada solo en contorno, como un rastro o un eco, y de cerca se advierte que no corresponde a las letras. Es negra sobre fondos claros o de color y blanca sobre los oscuros: el color lo ponen las obras.
+
+## De los bocetos a la elección
+
+Las direcciones eran cinco: Rimbalzo, Ombra, Genealogia, Salto y Blocco. Quedaron dos, Ombra y Salto, y al final solo Ombra. La sombra, que en los bocetos era llena y de color coral, se convirtió en un contorno, y la marca en un blanco y negro.
+
+## El manual
+
+Veintiuna páginas de reglas: la retícula de construcción, que tiene por módulo la altura de las mayúsculas; las cuatro versiones (Ombra, la Firma para los usos pequeños, el icono EVRO / ISBE para los formatos cuadrados, el favicon con la O sola); el área de respeto, las dimensiones mínimas, los colores, la tipografía y los usos incorrectos. Las tipografías son las del sitio, Archivo y Space Mono; los colores son el negro, el papel y el blanco, más un gris para los textos secundarios.
+
+## La imagen coordinada
+
+Tarjeta de visita, papel de carta y sobre se imprimen con una sola tinta, el negro. Para las pantallas están la firma de correo, la foto de perfil y la cabecera de las redes, la marca de agua y el cartel final de los vídeos; en los objetos, la bolsa, el cuaderno, la camiseta y las pegatinas. Aquí se hojea todo el manual.
+~~
+
+[lavoro Genealogie dell'instabilità]
+titolo = Genealogías de la inestabilidad
+breve = Los dos volúmenes de la tesis de máster, escritos y maquetados por el autor: 424 páginas en las que la gráfica cambia con las épocas que cuentan.
+tecnica = InDesign, dos volúmenes en A5 (328 y 96 páginas)
+crediti = Tesis de máster en Nuevas Tecnologías del Arte, director prof. Andrea Balzola
+libri.0.nota = volumen teórico, 328 páginas
+libri.1.nota = volumen anexo sobre la instalación, 96 páginas
+~testo
+La tesis de máster «Genealogie dell'instabilità. Dal sismografo di Weimar all'estetica dell'errore postmediale» (Genealogías de la inestabilidad. Del sismógrafo de Weimar a la estética del error posmedial) se compone de un volumen teórico y de un volumen dedicado a la instalación «Störungsbild».
+
+## La investigación
+
+Si la tesis de grado estudiaba la confianza de la Bauhaus en un aparato capaz de ordenar la visión, aquí el mismo problema se observa desde el lado opuesto: qué ocurre cuando esa forma cede. La investigación procede por genealogía y no por analogía, reconstruyendo los pasos históricos por los que se transmite una forma: el cine de Weimar, leído con Kracauer y Eisner como sismógrafo de la sociedad; la emigración de aquellas sombras al cine negro estadounidense; el cuerpo deforme y lo siniestro; la estética del glitch y el post-horror; por último, el arte interactivo, en el que el cuerpo del espectador vuelve a entrar en el dispositivo. La sostiene una sola proposición: el glitch cumple hoy la función que la sombra pintada cumplía en 1920.
+
+## El proyecto gráfico
+
+La genealogía se lee también en la forma del libro. Cada parte adopta el lenguaje visual de la época que estudia: la Bauhaus y la gráfica suiza en la premisa, Weimar y el Dadá en la primera parte, el cine negro en la segunda, negra también en las páginas de texto, el glitch en la cuarta y en la quinta. Los estilos quedan confinados a las aperturas, los títulos, los marcos y los colores; el texto corrido es idéntico de la primera a la última página.
+
+## El volumen anexo
+
+«Störungsbild. Il fotogramma perturbante» (El fotograma siniestro), 96 páginas, reconstruye la génesis, la arquitectura y la anatomía de la instalación. Ambos volúmenes se pueden hojear aquí.
+~~
+
+[lavoro Infrangere il cemento]
+titolo = Romper el cemento
+breve = Una novela gráfica en diez láminas dobles, nacida de un haiku y presente en «R-esistenze»: un autómata defiende el cemento de la naturaleza, hasta que la naturaleza entra en sus circuitos.
+tecnica = Argumento, guion, storyboard y láminas
+luogo = «R-esistenze», Antología 2025/2026, p. 93
+crediti = Nacida en el curso de Dramaturgia multimedia del prof. Andrea Balzola, Accademia Albertina
+scarica.testo = descargar la novela gráfica (pdf, 10 MB)
+libri.0.titolo = La publicación. «R-esistenze», Antología 2025/2026
+libri.0.nota = Albertina Press / Gli Ori, página 93
+libri.1.titolo = La novela gráfica completa
+libri.1.nota = diez láminas dobles
+~testo
+«Romper el cemento» es una novela gráfica muda en diez láminas dobles, desarrollo en imágenes de un haiku: «Gaia scienza / cemento avanza / resilienza» (Gaya ciencia / el cemento avanza / resiliencia). Su tema es el conflicto entre el artificio tecnológico y la fuerza vital de la naturaleza.
+
+## La historia
+
+En una metrópolis brutalista de la que ha desaparecido el ser humano, el robot X-7 sella las grietas y arranca toda forma de vida que perturbe el orden. La vegetación avanza de todos modos, primero por las fisuras del cemento, después por su coraza y sus circuitos. La avería altera su mirada. X-7 intenta arrancarse el brazo invadido, se detiene, observa; al final recoge una semilla y la planta. Su cuerpo se hace tierra, y la última lámina es un árbol que lleva su nombre.
+
+## De la palabra a la imagen
+
+El proyecto nace en 2025 como ejercicio de traducción entre lenguajes: del haiku al guion de un cortometraje con su storyboard, después al texto teatral en cinco escenas y a las láminas. En cada paso la palabra se retira, hasta que solo queda el haiku, grabado en la corteza del árbol final. También el color es relato: las primeras láminas son en blanco y negro, con el único rojo del ojo y el verde de la savia, y se abren al color a medida que avanza la naturaleza.
+
+## La publicación
+
+La síntesis de la obra ocupa la página 93 de «R-esistenze. Culture etiche ed artistiche differenti», Antología 2025/2026 (Albertina Press / Gli Ori), por invitación del editor del volumen, el prof. Andrea Balzola. El libro reúne, entre otras, contribuciones de Marina Abramović, Tony Cragg, Franko B, Shilpa Gupta y Fritjof Capra.
+
+Aquí se hojean la página del volumen y, justo después, la novela gráfica completa.
+~~
+
+[lavoro Franco Bassi]
+titolo = Franco Bassi
+breve = Un folleto de veinte páginas sobre un diseñador gráfico de Olivetti: cada doble página es una sola composición geométrica, que atraviesa el pliegue.
+tecnica = InDesign; 20 páginas, 12 × 21 cm
+crediti = Curso de Diseño gráfico, prof. Gaspare Buonsante, Accademia di Belle Arti de Bari. Las vistas son simulaciones digitales a partir del archivo de imprenta.
+libri.0.titolo = Franco Bassi
+libri.0.nota = 20 páginas, 12 × 21 cm
+~testo
+«Franco Bassi» es un folleto monográfico de veinte páginas sobre uno de los diseñadores que construyeron la imagen de Olivetti. El formato es estrecho y alto, 12 × 21 cm: cerrado cabe en una mano, abierto se vuelve casi un cuadrado.
+
+## El tema
+
+Franco Bassi (Milán, 1920–2006) entra en 1949 en la Oficina de Publicidad y Desarrollo de Olivetti. En 1969 rediseña para las Edizioni Comunità la colección «Saggi di Cultura Contemporanea», con una retícula rigurosa y los textos en Helvetica. Es también pintor, cercano al arte abstracto y concreto. El folleto cuenta su vida, sus premios y el fondo que conserva sus proyectos, bocetos y pruebas de imprenta.
+
+## La doble página
+
+Está pensado para la imprenta y se lee a páginas enfrentadas. Cada apertura es una composición única, que atraviesa el pliegue: un hombre que corre entre bandas negras, círculos cortados por el margen, un laberinto azul, dos flechas que se cruzan detrás del apellido. El texto es breve y sigue la geometría: se alinea con los bordes, baja en escalones, corre a lo largo de una circunferencia.
+
+## La cubierta
+
+Anverso y reverso son una sola hoja. Las franjas magenta, naranja y marfil parten del reverso, rodean el lomo y en el anverso encuentran dos barras verticales, sobre el título.
+~~
+
+[lavoro We Matter]
+breve = Identidad visual para una creadora de contenidos activista: una W en 3D cuya sombra escribe M, con manual de uso e imagen coordinada.
+tecnica = Illustrator
+crediti = Identidad visual por encargo
+video.0.titolo = La cabecera de los directos
+video.0.nota = La sombra se alarga hasta escribir M
+libri.0.titolo = We Matter. Manual de uso de la marca e imagen coordinada
+libri.0.nota = 23 páginas, A4 apaisado
+~testo
+La marca de «We Matter» (nosotros importamos), para una creadora de contenidos que en directo habla de actualidad y de inclusión social: los derechos de la comunidad LGBTQ+, de las mujeres y de los colectivos discriminados, contra tabúes y lugares comunes.
+
+## La marca
+
+Entre cinco ideas sobre las dos iniciales, la clienta eligió esta: una W de pie, en axonometría, cuya larga sombra, tendida en el suelo, forma la M. En el boceto las letras estaban al revés; juntos decidimos intercambiarlas, para que se lea primero We y después Matter. Por petición suya, la marca es en blanco y negro.
+
+## El manual
+
+He reconstruido la marca a partir de los vectores originales y he escrito sus reglas: la retícula en axonometría (el módulo es la profundidad del volumen, la W mide cinco módulos de alto), la construcción de la sombra, los códigos de color cara por cara, las pruebas de contraste sobre grises y colores, el área de respeto y las dimensiones mínimas. Junto a la marca llena hay una versión de línea, para el papel.
+
+## La imagen coordinada
+
+La retícula de construcción se convierte en el suelo sobre el que está la W: en las escenas de los directos, en los posts, en la cabecera del canal. En movimiento, la sombra se alarga hasta escribir la M. En el papel, la hoja hace de suelo: papel de carta, sobre y tarjeta de visita. Aquí se hojea todo el manual.
+~~
+
+[lavoro Noia, Paura, Pelle]
+titolo = Tedio, Miedo, Piel
+breve = Tres estudios sobre la duración: un interior, un parque y un cuerpo, reducidos cada uno a una sola imagen que no se explica.
+video.0.titolo = Tedio
+video.0.nota = Скука · First experiment · 36 segundos
+video.0.testo = Un televisor de tubo catódico emite solo ruido blanco. En un interior en blanco y negro el encuadre cambia de distancia y de ángulo, pero la señal no llega: el tedio es la espera de una imagen que no se forma.
+video.1.titolo = Miedo
+video.1.nota = Жуткий · One Hour Landscape · 36 segundos
+video.1.testo = Una silueta a contraluz, de frente y de perfil, se alterna con un parque en el que una figura oscura permanece inmóvil entre los árboles. El lugar es familiar, la luz es diurna; la amenaza está solo en su presencia.
+video.2.titolo = Piel
+video.2.nota = Кожа · Skin Film · 40 segundos
+video.2.testo = El objetivo recorre la epidermis a una distancia tan corta que se pierde la escala. Pliegues, sombras y poros se vuelven relieves y hondonadas, y el cuerpo se reconoce solo a ratos, como un paisaje.
+~testo
+«Tedio, Miedo, Piel» es un tríptico de vídeos breves. Cada episodio aísla un estado perceptivo, lo nombra en dos lenguas, el italiano y el ruso, y lo reduce a una sola situación visual, sin relato y sin explicación.
+
+## El método
+
+La duración, entre 36 y 40 segundos, es la verdadera materia del trabajo: es el tiempo necesario para que una imagen deje de ser reconocida y empiece a ser mirada. La pantalla que no transmite nada, la figura que no se acerca, la superficie que no revela a qué pertenece retienen al espectador en el umbral de algo que no sucede.
+
+## Las palabras
+
+El doble título introduce un desfase. Entre el italiano y el ruso el significado se desplaza un poco: Скука es el tedio, Кожа la piel, mientras que a «paura» (miedo) le corresponde Жуткий, inquietante, el adjetivo del que el ruso obtiene el título del ensayo de Freud sobre lo siniestro.
+~~
+
+[lavoro Slut Commandments]
+breve = Un video mapping en seis paneles en semicírculo: cuerpos, labios y glitch al ritmo del tema, como un manifiesto de libertad.
+tecnica = Video mapping en seis paneles verticales
+luogo = Curso de Técnicas de los nuevos medios integrados 1, Accademia Albertina
+crediti = Música: «Slut Commandments», MCR-T y Miss Bashful. Imágenes: vídeos y clips en croma encontrados en la red, montados y reelaborados. Grabación de la proyección: Gianluca Caputo
+video.0.titolo = El video mapping en los seis paneles
+video.0.nota = Documentación en vídeo
+~testo
+«Slut Commandments» es un video mapping en seis paneles verticales, dispuestos en semicírculo alrededor del público y construido sobre el tema homónimo. Primeros planos de cuerpos femeninos y masculinos, ideales como los de los pósteres, se ofrecen y se sustraen a la mirada; los interrumpen grandes labios rojos, que pronuncian la letra de la canción al ritmo de la música. La voz se multiplica de una superficie a otra, y quien mira queda rodeado.
+
+## La idea
+
+El título, que es el del tema, invierte la forma del mandamiento: en lugar de una prohibición hay una afirmación. El trabajo emplea el lenguaje de la seducción para denunciar los límites que la sociedad impone a la libertad sexual y a la autodeterminación. Reivindica el cuerpo como espacio de expresión, de placer y de identidad, sea cual sea la orientación de quien lo habita, y lo sustrae al juicio y a la vergüenza.
+
+## El lenguaje
+
+La imagen está tratada con los medios del glitch art: distorsiones, artefactos de la cinta VHS, colores saturados y contrastes extremos, con Rob Sheridan y la cultura visual de los años 2000 entre las referencias. La fragmentación responde al tema. El relato se reparte entre seis pantallas y no tiene un punto de vista privilegiado; del mismo modo, la identidad de un cuerpo se compone por partes y no se deja reducir a una sola imagen.
+
+Las cuatro vistas de la sala parten de la grabación real, limpiada y ampliada con inteligencia artificial: las proyecciones vienen de la obra, el público es generado. Las otras dos imágenes son fotogramas de la documentación.
+~~
+
+[lavoro Legàmi]
+breve = Una serie fotográfica sobre la dependencia afectiva, reelaborada en 2026 en seis collages digitales en color.
+tecnica = Fotografía en blanco y negro, collage digital
+luogo = Examen de Fotografía 3, Accademia di Belle Arti de Bari
+crediti = Docente prof. Umberto Agnello
+didascalie = Collage 1\nCollage 2\nCollage 3\nCollage 4\nCollage 5\nCollage 6\nLos seis collages en una única imagen continua
+~testo
+La palabra italiana «legame» (vínculo) viene del latín «ligare», atar y unir: contiene a la vez el afecto y la atadura. «Legàmi» indaga esta ambivalencia en una relación entre dos hombres que las imágenes solo dejan intuir. Uno de los dos ejerce sobre el otro una presencia opresiva, que nace de la dependencia; el otro se defiende con la distancia, detrás de un rostro del que la emoción está ausente. El afecto se convierte en jerarquía, la cercanía en una forma de aislamiento.
+
+## La serie de 2023
+
+La serie original, de 2023, está compuesta por doce fotografías en blanco y negro, de contraste acentuado y grano grueso, ordenadas en cuatro trípticos. Los dos primeros presentan a los protagonistas, el tercero los hace encontrarse; en el último el tono se ensombrece, el encuadre se estrecha y la relación se deteriora. Sombras de ojos oscuras, tez pálida y mejillas enrojecidas retoman el maquillaje de los años veinte y del cine expresionista, y a la vez las portadas del post-punk, de Joy Division a The Cure: un pasado reconocible pero extrañado.
+
+## Los collages de 2026
+
+En 2026 las mismas fotografías se reelaboraron en seis collages en color. Lo que la serie contaba en secuencia ocurre ahora dentro de una sola imagen: los rostros se cortan, se reflejan y se injertan el uno en el otro, hasta que ya no es posible atribuir una mirada o una boca a uno de los dos. Puestos uno junto a otro, los collages forman una única imagen continua: el vínculo está completo cuando las dos identidades ya no se distinguen.
+
+Fotografía y fotomontaje están realizados sin inteligencia artificial.
+~~
+
+[lavoro László Moholy-Nagy: dare forma alla luce]
+titolo = László Moholy-Nagy: dar forma a la luz
+breve = El trabajo práctico de la tesis de grado: fotomontajes digitales que aplican al cuerpo los procedimientos de la Nueva Visión.
+tecnica = Fotografía en blanco y negro, fotomontaje digital
+crediti = Tesis de grado en Nuevas Tecnologías del Arte, Accademia di Belle Arti de Bari, director prof. Maurizio Guerri
+didascalie = Sombra: la figura y su perfil en la pared, a partir de una fotografía de Moholy-Nagy\nSimetría especular y superposición\nRepetición e injerto\nPositivo y negativo\nSimetría especular
+~testo
+Los fotomontajes son el trabajo práctico de la tesis de grado «L. Moholy-Nagy: dare forma alla luce» (dar forma a la luz), defendida en la Accademia di Belle Arti de Bari en 2023.
+
+## La tesis
+
+La investigación reconstruye el paso por el que, en la Bauhaus, la fotografía deja de documentar lo visible y se convierte en un instrumento para producirlo. En el centro está László Moholy-Nagy, que desde 1923 lleva a la escuela de Weimar y después de Dessau la idea de un arte fundado en la unidad entre técnica y expresión. Para él la cámara no imita el ojo, extiende sus facultades: revela escorzos, escalas y relaciones de luz que la visión natural no capta. Ver es, por tanto, una competencia que se educa, y el artista es responsable de ella ante la sociedad.
+
+## Dar forma a la luz
+
+La tesis sigue esta idea a través de las técnicas que la ponen en obra. El fotograma elimina el objetivo y registra directamente sobre el papel sensible el encuentro entre luz y objeto. El fotomontaje, la doble exposición y la solarización componen imágenes que ninguna mirada podría encontrar en lo real. Los puntos de vista de la Nueva Visión (Neues Sehen) sustraen el sujeto a la costumbre. En el Modulador de luz y espacio, por último, la luz ya no ilumina una forma: es la forma. La investigación discute también las objeciones hechas a esta visión, juzgada demasiado distante y mecánica, y reencuentra su herencia en la fotografía contemporánea y en las artes digitales.
+
+## Los fotomontajes
+
+El trabajo práctico traduce esa gramática al cuerpo humano. Cada imagen parte de fotografías en blanco y negro y reconstruye su sujeto con los procedimientos estudiados en la tesis: el negativo, la simetría especular, la superposición, la sombra separada del cuerpo que la produce. La figura pierde su unidad y se vuelve material para componer. Dos torsos se abren como alas de polilla; un hombre con cabeza de cabra atraviesa una secuencia de cuerpos tendidos; una mano se desdobla en su propio negativo. La figura de pie, con el perfil de su sombra en la pared, retoma directamente una fotografía de Moholy-Nagy.
+
+Las imágenes están compuestas enteramente a mano, en digital, sin inteligencia artificial.
+
+## Lo que siguió
+
+La confianza en un aparato capaz de ordenar la visión es el punto del que parte la investigación siguiente. «Genealogie dell'instabilità» observa el mismo problema desde el lado opuesto y se pregunta qué ocurre cuando esa forma cede.
+~~
+
+[curriculum]
+s0 = Experiencia laboral
+v0.0 = Colaborador de la cátedra de Dramaturgia multimedia (prof. Andrea Balzola)\nAccademia Albertina di Belle Arti, Turín\nRedacción de la revista «R-esistenze» (Albertina Press / Gli Ori), en el grupo que la coordina, con funciones compartidas: redacción, maquetación y revisión de los textos. Digitalización y subtitulado en italiano de unas 30 películas para el curso. Cultore della materia (colaborador honorario de docencia) en Dramaturgia multimedia (nombramiento en fase de formalización).
+v0.1 = Diseñador gráfico\nAccademia Albertina di Belle Arti, Escuela de Nuevas Tecnologías del Arte, Turín\nDiseño gráfico de los materiales de comunicación de congresos, ciclos y exposiciones: carteles, flyers, folletos, programas, catálogos y versiones para redes sociales. Entre los trabajos: el congreso internacional WP3-INAR, el documental en VR «I Remember. Digitali immortali» en el Museo Nazionale del Cinema, el encuentro con Nick Brandt con Gallerie d'Italia, catálogo y cartel de la exposición «Who Are We Speaking To?» en Hidra con la Escuela de Bellas Artes de Atenas.
+v0.2 = Diseñador gráfico e ilustrador autónomo\nClientes privados y empresas, a distancia\nDiseño gráfico e ilustración desde el briefing hasta los artes finales, para imprenta y web; entre los trabajos, Planetary Go (2021) y la identidad visual «We Matter» (2022).
+v0.3 = Diseñador gráfico, prácticas Erasmus+\nCommuniqué Ltd, La Valeta (Malta)\nConceptos visuales para la comunicación B2B y B2C, identidades visuales de los clientes en canales digitales e impresos, artes finales y formatos para redes sociales. Trabajo en inglés.
+v0.4 = Diseñador gráfico\nAll in One Consulting\nFolletos, carteles y flyers, rediseño de marcas, contenidos para redes sociales.
+v0.5 = Visual merchandiser, formación en alternancia\nPrisma (BT, Italia)\nMontaje de escaparates y espacios expositivos.
+s1 = Prácticas formativas
+v1.0 = Prácticas en catalogación y archivo digital\nPinacoteca de la Accademia Albertina (CoopCulture), Turín\nArchivo de las obras para el sitio web de ARWE, Art Research World Expo: recopilación y catalogación por artista de las imágenes de unos 300 artistas, con el prof. Riccardo Gagliarducci.
+s2 = Formación
+v2.0 = Máster en Nuevas Tecnologías del Arte, 110/110 cum laude\nAccademia Albertina di Belle Arti, Turín\nEspecialidad Multimedia Exhibit & Digital Performance. Tesis «Genealogie dell'instabilità. Dal sismografo di Weimar all'estetica dell'errore postmediale», director prof. Andrea Balzola; trabajo final: la instalación «Störungsbild» (12 de octubre de 2026).
+v2.1 = Grado en Nuevas Tecnologías del Arte, 110/110\nAccademia di Belle Arti de Bari\nTesis «L. Moholy-Nagy: dare forma alla luce» (dar forma a la luz).
+v2.2 = Diploma de bachillerato artístico, especialidad Diseño gráfico\nIISS «Leontine e Giuseppe De Nittis», Barletta
+s3 = Publicaciones
+v3.0 = «Infrangere il cemento» (Romper el cemento), novela gráfica\nEn «R-esistenze», Antología 2025/2026, Albertina Press / Gli Ori, p. 93\nArgumento, guion, storyboard y láminas. El volumen reúne, entre otras, contribuciones de Marina Abramović y Tony Cragg.
+s4 = Idiomas
+v4.0 = Italiano\nLengua materna
+v4.1 = Inglés\nNivel C1 en la prueba lingüística final del programa Erasmus+ y en la simulación del Duolingo English Test. Certificado Trinity GESE Grade 6 (B1.2, 2017), curso de nivel B2, un año de trabajo en inglés en Malta.
+s5 = Competencias
+v5.0 = Tiempo real\nTouchDesigner, Max/MSP (Max 9), Kinect V2, MediaPipe, OSC
+v5.1 = Montaje de instalaciones\nVideo mapping en varias superficies, equipos de audio y vídeo para instalaciones
+v5.2 = Diseño gráfico y editorial\nAdobe Photoshop, InDesign, Illustrator; Procreate
+v5.3 = Vídeo\nAdobe Premiere Pro, After Effects; datamoshing, pixel sorting
+v5.4 = IA generativa\nUso diario, con flujos que combinan varios modelos (entre ellos Claude, ChatGPT, Gemini, Runway)
+
+[pdf]
+2 = Diseñador multimedia y diseñador gráfico
+3 = Turín (domicilio) · +39 339 261 0478 · biz.caputo@gmail.com
+5 = Nacionalidad italiana · Permiso de conducir B
+6 = Perfil
+7 = Diseño instalaciones audiovisuales interactivas en tiempo real (TouchDesigner, Max/MSP, Kinect, video mapping) y me ocupo de la comunicación visual de eventos e instituciones culturales, del cartel al catálogo. Máster cum laude en Nuevas Tecnologías del Arte en la Accademia Albertina de Turín. Disponible de inmediato en Turín, en Milán o a distancia.
+8 = Experiencia
+9 = profesional
+10 = 2026 – actualidad
+11 = Colaborador de la cátedra de Dramaturgia multimedia (prof. Andrea Balzola)
+12 = Accademia Albertina di Belle Arti – Turín
+13 = Redacción de la revista «R-esistenze» (Albertina Press / Gli Ori), en el grupo que la coordina, con funciones compartidas: redacción, maquetación y revisión de los textos.
+14 = Digitalización y subtitulado en italiano de unas 30 películas para el curso.
+15 = Cultore della materia (colaborador honorario de docencia) en Dramaturgia multimedia (nombramiento en fase de formalización).
+17 = Prácticas en catalogación y archivo digital
+18 = Pinacoteca de la Accademia Albertina (CoopCulture) – Turín
+19 = Archivo de las obras para el sitio web de ARWE – Art Research World Expo (Turín): recopilación y catalogación por artista de las imágenes de unos 300 artistas en una base de datos Excel, con el prof. Riccardo Gagliarducci.
+20 = 2025 – actualidad
+21 = Diseñador gráfico
+22 = Accademia Albertina di Belle Arti, Escuela de Nuevas Tecnologías del Arte – Turín
+23 = Diseño gráfico de los materiales de comunicación de congresos, ciclos y exposiciones: carteles, flyers, folletos, programas, catálogos y versiones para redes sociales.
+24 = Entre los trabajos: cartel y programa del congreso internacional WP3-INAR; cartel del documental en VR «I Remember. Digitali immortali» en el Museo Nazionale del Cinema; cartel del encuentro con Nick Brandt, en colaboración con Gallerie d'Italia; catálogo y cartel de la exposición «Who Are We Speaking To?» en Hidra, con la Escuela de Bellas Artes de Atenas.
+25 = Coordinación con docentes e instituciones colaboradoras para contenidos, logotipos institucionales y artes finales.
+27 = Diseñador gráfico e ilustrador autónomo
+28 = Clientes privados y empresas – a distancia
+29 = Diseño gráfico e ilustración desde el briefing hasta los artes finales, para imprenta y web; entre los trabajos, Planetary Go (2021) y la identidad visual «We Matter» (2022).
+31 = Diseñador gráfico, prácticas Erasmus+
+32 = Communiqué Ltd – La Valeta (Malta)
+33 = Conceptos visuales para la comunicación B2B y B2C, identidades visuales de los clientes en canales digitales e impresos, artes finales y formatos para redes sociales. Trabajo en inglés.
+35 = Diseñador gráfico
+37 = Folletos, carteles y flyers, rediseño de marcas, contenidos para redes sociales.
+39 = Visual merchandiser, formación en alternancia
+40 = Prisma (BT, Italia)
+41 = Montaje de escaparates y espacios expositivos.
+43 = Página 1 de 2
+44 = Educación y
+45 = formación
+47 = Máster en Nuevas Tecnologías del Arte
+48 = Accademia Albertina di Belle Arti – Turín ·
+49 = Nivel EQF 7
+50 = Especialidad Multimedia Exhibit &amp; Digital Performance. Nota final 110/110 cum laude (12/10/2026).
+51 = Tesis «Genealogie dell'instabilità. Dal sismografo di Weimar all'estetica dell'errore postmediale» (Genealogías de la inestabilidad. Del sismógrafo de Weimar a la estética del error posmedial), director prof. Andrea Balzola; trabajo final: la instalación «Störungsbild».
+53 = Grado en Nuevas Tecnologías del Arte
+54 = Accademia di Belle Arti de Bari ·
+55 = Nivel EQF 6
+56 = Nota final 110/110. Tesis «L. Moholy-Nagy: dare forma alla luce» (dar forma a la luz).
+58 = Diploma de bachillerato artístico, especialidad Diseño gráfico
+59 = IISS «Leontine e Giuseppe De Nittis» – Barletta ·
+60 = Nivel EQF 4
+61 = Competencias
+62 = lingüísticas
+63 = Lengua materna
+64 = Italiano
+65 = Otros idiomas
+66 = Comprensión
+67 = Habla
+68 = Escritura
+69 = Auditiva
+70 = Lectura
+71 = Interacción
+72 = Expresión oral
+73 = Inglés
+79 = Certificado B1.2: Trinity GESE Grade 6 (2017). Curso de nivel B2. Nivel C1, no certificado, según la prueba final del programa Erasmus+ y la simulación del Duolingo English Test.
+80 = Niveles del Marco común europeo de referencia: A1-A2 básico, B1-B2 independiente, C1-C2 competente.
+81 = Competencias
+82 = digitales
+83 = Tiempo real
+85 = Montaje
+86 = video mapping en varias superficies, equipos de audio y vídeo para instalaciones
+87 = Diseño y edición
+89 = Vídeo
+91 = IA generativa
+92 = nivel avanzado, uso diario: elección del modelo según la tarea y flujos que combinan varios (entre ellos Claude, ChatGPT, Gemini, Runway)
+93 = Sistemas operativos
+95 = Proyectos
+97 = Störungsbild. Il fotogramma perturbante (El fotograma siniestro)
+98 = Instalación audiovisual interactiva, expuesta en la Accademia Albertina el 12/10/2026: un rostro generado se disgrega siguiendo el cuerpo de quien mira (Kinect V2, TouchDesigner, Max 9).
+100 = L'altare cibernetico (El altar cibernético)
+101 = Instalación audiovisual generativa en tres paneles (TouchDesigner): bombo, graves y frecuencias altas del tema deforman esqueletos en wireframe y un mandala central.
+104 = Vídeo, proyecto final del curso de Coreografía digital: clips generados con IA, montaje algorítmico en Python guiado por el tema (Aphex Twin) y seguimiento del cuerpo con MediaPipe.
+107 = Video mapping en seis paneles verticales dispuestos en semicírculo: primeros planos de cuerpos y labios sincronizados con el tema, entre glitch art y estética VHS.
+108 = Publicaciones
+110 = «Infrangere il cemento» (Romper el cemento), novela gráfica
+111 = Argumento, guion, storyboard y láminas. En «R-esistenze», Antología 2025/2026, Albertina Press / Gli Ori, p. 93, con contribuciones, entre otras, de Marina Abramović y Tony Cragg.
+112 = Autorizo el tratamiento de los datos personales contenidos en mi currículum vítae conforme al Decreto Legislativo italiano 196/2003 y al Reglamento UE 2016/679 (RGPD).
+114 = Página 2 de 2
