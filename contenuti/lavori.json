@@ -60,7 +60,8 @@
       "tecnica": "Kinect V2, TouchDesigner, Max 9, proiettore e diffusori. Uscita video a 60 fotogrammi al secondo su un portatile.",
       "luogo": "Accademia Albertina di Belle Arti, Torino, 12 ottobre 2026",
       "crediti": "Elaborato del diploma accademico di secondo livello (110/110 e lode), relatore prof. Andrea Balzola",
-      "nascosto": false
+      "nascosto": false,
+      "in_evidenza": true
     },
     {
       "titolo": "L'altare cibernetico",
@@ -456,7 +457,7 @@
       "anno": "2023–2026",
       "categoria": "stills",
       "breve": "Una serie fotografica sulla dipendenza affettiva, rielaborata nel 2026 in sei collage digitali a colori.",
-      "copertina": "/immagini/legami/3.jpg",
+      "copertina": "/immagini/legami/copertina-due.jpg",
       "testo": "La parola «legame» viene dal latino «ligare», legare e unire: contiene insieme l'affetto e il vincolo. «Legàmi» indaga questa ambivalenza in una relazione fra due uomini che le immagini lasciano soltanto intuire. Uno dei due esercita sull'altro una presenza oppressiva, che nasce dalla dipendenza; l'altro si difende con la distanza, dietro un volto da cui l'emozione è assente. L'affetto diventa una gerarchia, la vicinanza una forma di isolamento.\n\n## La serie del 2023\n\nLa serie originaria, del 2023, è composta da dodici fotografie in bianco e nero, dal contrasto accentuato e dalla grana spessa, ordinate in quattro trittici. I primi due presentano i protagonisti, il terzo li fa incontrare; nell'ultimo il tono si incupisce, l'inquadratura si stringe e il rapporto si deteriora. Ombretti scuri, incarnato pallido e guance arrossate riprendono il trucco degli anni Venti e del cinema espressionista, e insieme le copertine del post-punk, dai Joy Division ai Cure: un passato riconoscibile ma estraniato.\n\n## I collage del 2026\n\nNel 2026 le stesse fotografie sono state rielaborate in sei collage a colori. Ciò che la serie raccontava in sequenza accade ora dentro una sola immagine: i volti vengono tagliati, specchiati e innestati l'uno sull'altro, finché non è più possibile attribuire uno sguardo o una bocca a uno dei due. Affiancati, i collage formano un'unica immagine continua: il legame è completo quando le due identità non si distinguono più.\n\nFotografia e fotomontaggio sono realizzati senza intelligenza artificiale.",
       "en": {
         "breve": "A photographic series on emotional dependence, reworked in 2026 into six colour digital collages.",
@@ -487,7 +488,7 @@
       "anno": "2023",
       "categoria": "stills",
       "breve": "L'elaborato della tesi triennale: fotomontaggi digitali che applicano al corpo i procedimenti della Nuova Visione.",
-      "copertina": "/immagini/fotomontaggi/5.jpg",
+      "copertina": "/immagini/fotomontaggi/copertina-due.jpg",
       "testo": "I fotomontaggi sono l'elaborato pratico della tesi triennale «L. Moholy-Nagy: dare forma alla luce», discussa all'Accademia di Belle Arti di Bari nel 2023.\n\n## La tesi\n\nLa ricerca ricostruisce il passaggio con cui, al Bauhaus, la fotografia smette di documentare il visibile e diventa uno strumento per produrlo. Al centro è László Moholy-Nagy, che dal 1923 porta nella scuola di Weimar e poi di Dessau l'idea di un'arte fondata sull'unità fra tecnica ed espressione. Per lui la macchina fotografica non imita l'occhio, ne estende le facoltà: rivela scorci, scale e rapporti di luce che la visione naturale non coglie. Vedere è quindi una competenza che si educa, e l'artista ne è responsabile di fronte alla società.\n\n## Dare forma alla luce\n\nLa tesi segue questa idea attraverso le tecniche che la mettono in opera. Il fotogramma elimina l'obiettivo e registra direttamente sulla carta sensibile l'incontro fra luce e oggetto. Il fotomontaggio, la doppia esposizione e la solarizzazione compongono immagini che nessuno sguardo potrebbe incontrare nel reale. I punti di vista della Nuova Visione (Neues Sehen) sottraggono il soggetto all'abitudine. Nel Modulatore di luce e spazio, infine, la luce non illumina più una forma: è la forma. La ricerca discute anche le obiezioni mosse a questa visione, giudicata troppo distaccata e meccanica, e ne ritrova l'eredità nella fotografia contemporanea e nelle arti digitali.\n\n## I fotomontaggi\n\nL'elaborato traduce quella grammatica nel corpo umano. Ogni immagine parte da fotografie in bianco e nero e ne ricostruisce il soggetto con i procedimenti studiati nella tesi: il negativo, la simmetria speculare, la sovrapposizione, l'ombra separata dal corpo che la produce. La figura perde la propria unità e diventa materiale da comporre. Due torsi si aprono come ali di falena; un uomo dalla testa di capra attraversa una sequenza di corpi distesi; una mano si sdoppia nel proprio negativo. La figura in piedi, con il profilo della sua ombra sul muro, riprende direttamente una fotografia di Moholy-Nagy.\n\nLe immagini sono composte interamente a mano, in digitale, senza intelligenza artificiale.\n\n## Il seguito\n\nLa fiducia in un apparato capace di ordinare la visione è il punto da cui muove la ricerca successiva. «Genealogie dell'instabilità» osserva lo stesso problema dal lato opposto e si chiede che cosa accada quando quella forma cede.",
       "en": {
         "titolo": "László Moholy-Nagy: Giving Form to Light",

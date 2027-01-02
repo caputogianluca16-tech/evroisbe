@@ -330,6 +330,12 @@ singletons:
             label: 👥 Crediti
             widget: string
             required: false
+          - name: in_evidenza
+            label: 🔴 In evidenza sulla home
+            widget: boolean
+            required: false
+            default: false
+            hint: Nella pagina d'ingresso, accanto a «portfolio», compare il titolo di questo lavoro. Se ne scegli più di uno, vale il primo dell'elenco.
           - name: nascosto
             label: 🙈 Nascondi dal sito
             widget: boolean

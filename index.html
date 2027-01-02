@@ -27,11 +27,11 @@
     if (!location.hash || location.hash === "#") d.classList.add("inizio");
   })();
 </script>
-<link rel="icon" href="assets/favicon.ico?v=3" sizes="32x32">
-<link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icona-180.png?v=3">
+<link rel="icon" href="assets/favicon.ico?v=4" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icona-180.png?v=4">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/style.css?v=20270102d">
+<link rel="stylesheet" href="assets/style.css?v=20270102e">
 </head>
 <body>
 
@@ -107,7 +107,7 @@
     <p class="lato__nome" data-nome>Gianluca Caputo</p>
     <p class="lato__ruolo" data-ruolo>Digital &amp; Media Artist</p>
     <nav class="lato__nav" aria-label="Sezioni" data-t-aria="sezioni">
-      <a href="#portfolio" data-t="portfolio">portfolio</a>
+      <div class="lato__riga"><a href="#portfolio" data-t="portfolio">portfolio</a><a class="lato__evidenza" id="evidenza" href="#portfolio" hidden></a></div>
       <a href="#about" data-t="about">about</a>
       <a href="#curriculum" data-t="curriculum">curriculum</a>
       <a href="#contatti" data-t="contatti">contatti</a>
@@ -172,6 +172,7 @@
         <label class="lista__etichetta" for="lista-email" data-t="listaEtichetta">la tua email</label>
         <input class="lista__email" id="lista-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="nome@esempio.it">
         <button class="bottone lista__invia" type="submit" data-t="listaInvia">iscriviti</button>
+        <a class="bottone lista__mail" id="lista-mail" href="mailto:biz.caputo@gmail.com" data-t="listaMail" hidden>iscriviti</a>
       </div>
       <p class="lista__piede" id="lista-piede" role="status" data-t="listaPiede">Ti arriva una mail per confermare e ti cancelli quando vuoi. L'indirizzo lo custodisce Buttondown e serve solo a questo.</p>
     </form>
@@ -189,6 +190,6 @@
 
 <noscript><p class="errore pagina">Per vedere il sito attiva JavaScript nel browser. · To view this site, please enable JavaScript.</p></noscript>
 
-<script src="assets/app.js?v=20270102d"></script>
+<script src="assets/app.js?v=20270102e"></script>
 </body>
 </html>
