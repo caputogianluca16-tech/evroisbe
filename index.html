@@ -23,9 +23,11 @@
     if (!location.hash || location.hash === "#") d.classList.add("inizio");
   })();
 </script>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icona-180.png">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/style.css?v=20270101a">
+<link rel="stylesheet" href="assets/style.css?v=20270102a">
 </head>
 <body>
 
@@ -55,7 +57,8 @@
 
 <p class="bozza" id="bozza" hidden data-t="bozza">Contenuti di esempio</p>
 
-<!-- sul telefono e sul tablet: in alto il logo, nome e ruolo, lingua e modalità, le sezioni -->
+<!-- la barra in alto: il logo, nome e ruolo, le sezioni, lingua e modalità. Sul computer resta ferma
+     e sotto «portfolio» e «curriculum» si apre un menu; sul telefono scorre via con la pagina. -->
 <header class="testata pagina">
   <div class="testata__marchio">
     <h1 class="testata__titolo"><a class="testata__firma" href="#"><svg class="logo logo--testata" viewBox="0 0 1200 200.36" role="img" aria-label="EVROISBE"><g class="logo__ombre" mask="url(#evro-taglio-piccolo)"><use href="#evro-l1" class="logo__ombra"/><use href="#evro-l2" class="logo__ombra"/><use href="#evro-l3" class="logo__ombra"/><use href="#evro-l4" class="logo__ombra"/><use href="#evro-l5" class="logo__ombra"/><use href="#evro-l6" class="logo__ombra"/><use href="#evro-l7" class="logo__ombra"/><use href="#evro-l8" class="logo__ombra"/></g><g class="logo__lettere"><use href="#evro-l1"/><use href="#evro-l2"/><use href="#evro-l3"/><use href="#evro-l4"/><use href="#evro-l5"/><use href="#evro-l6"/><use href="#evro-l7"/><use href="#evro-l8"/></g></svg></a></h1>
@@ -63,48 +66,33 @@
   </div>
   <div class="comandi"><button class="lingua" type="button" data-lingua-bottone aria-label="Read in English"><span class="lingua__voce" data-l="it" lang="it">it</span><span class="lingua__sep" aria-hidden="true">/</span><span class="lingua__voce" data-l="en" lang="en">en</span></button><button class="tema" type="button" data-tema-bottone aria-label="Passa alla modalità scura"><span class="tema__icona" aria-hidden="true"></span><span class="tema__testo">scuro</span></button></div>
   <nav class="testata__nav" aria-label="Sezioni" data-t-aria="sezioni">
-    <a href="#portfolio" data-t="portfolio">portfolio</a>
-    <a href="#about" data-t="about">about</a>
-    <a href="#curriculum" data-t="curriculum">curriculum</a>
-    <a href="#contatti" data-t="contatti">contatti</a>
+    <div class="menu" data-menu="portfolio">
+      <a href="#portfolio" data-sezione="portfolio" data-t="portfolio">portfolio</a>
+      <button class="menu__apri" type="button" aria-expanded="false" aria-controls="menu-portfolio" aria-label="Mostra tutti i lavori" data-t-aria="apriPortfolio"></button>
+      <div class="menu__pop" id="menu-portfolio"><div class="menu__dentro menu__dentro--lavori" id="menu-lavori"></div></div>
+    </div>
+    <a href="#about" data-sezione="about" data-t="about">about</a>
+    <div class="menu" data-menu="curriculum">
+      <a href="#curriculum" data-sezione="curriculum" data-t="curriculum">curriculum</a>
+      <button class="menu__apri" type="button" aria-expanded="false" aria-controls="menu-curriculum" aria-label="Mostra le sezioni del curriculum" data-t-aria="apriCurriculum"></button>
+      <div class="menu__pop" id="menu-curriculum"><div class="menu__dentro"><ul class="menu__cv" id="indice-cv"></ul></div></div>
+    </div>
+    <a href="#contatti" data-sezione="contatti" data-t="contatti">contatti</a>
   </nav>
+  <div class="testata__barra" aria-hidden="true"></div>
 </header>
 
-<!-- la pagina d'ingresso e, sul computer, la colonna fissa a sinistra: sono la stessa cosa.
-     All'ingresso sta al centro dello schermo; quando si sceglie una voce si sposta a sinistra. -->
+<!-- la pagina d'ingresso: sta al centro dello schermo; quando si sceglie una voce, logo e voci salgono nella barra in alto. -->
 <aside class="lato" aria-label="Indice del sito" data-t-aria="indice">
   <div class="lato__dentro">
     <h1 class="lato__titolo"><a class="lato__firma" href="#"><svg class="logo logo--piccolo" viewBox="0 0 1200 200.36" role="img" aria-label="EVROISBE"><g class="logo__ombre" mask="url(#evro-taglio-piccolo)"><use href="#evro-l1" class="logo__ombra"/><use href="#evro-l2" class="logo__ombra"/><use href="#evro-l3" class="logo__ombra"/><use href="#evro-l4" class="logo__ombra"/><use href="#evro-l5" class="logo__ombra"/><use href="#evro-l6" class="logo__ombra"/><use href="#evro-l7" class="logo__ombra"/><use href="#evro-l8" class="logo__ombra"/></g><g class="logo__lettere"><use href="#evro-l1"/><use href="#evro-l2"/><use href="#evro-l3"/><use href="#evro-l4"/><use href="#evro-l5"/><use href="#evro-l6"/><use href="#evro-l7"/><use href="#evro-l8"/></g></svg></a></h1>
-    <div class="lato__barra" aria-hidden="true"></div>
     <p class="lato__nome" data-nome>Gianluca Caputo</p>
     <p class="lato__ruolo" data-ruolo>Digital &amp; Media Artist</p>
     <nav class="lato__nav" aria-label="Sezioni" data-t-aria="sezioni">
-      <div class="voce" data-voce="portfolio">
-        <div class="voce__riga">
-          <a href="#portfolio" data-sezione="portfolio" data-t="portfolio">portfolio</a>
-          <button class="voce__apri" type="button" aria-expanded="false" aria-controls="sotto-portfolio" aria-label="Mostra le categorie" data-t-aria="apriPortfolio"><span aria-hidden="true"></span></button>
-        </div>
-        <div class="voce__sotto" id="sotto-portfolio">
-          <div class="voce__elenco">
-            <div class="filtri filtri--lato" id="filtri-lato" role="group" aria-label="Filtra i lavori per categoria" data-t-aria="filtra"></div>
-          </div>
-        </div>
-      </div>
-      <div class="voce" data-voce="about">
-        <div class="voce__riga"><a href="#about" data-sezione="about" data-t="about">about</a></div>
-      </div>
-      <div class="voce" data-voce="curriculum">
-        <div class="voce__riga">
-          <a href="#curriculum" data-sezione="curriculum" data-t="curriculum">curriculum</a>
-          <button class="voce__apri" type="button" aria-expanded="false" aria-controls="sotto-curriculum" aria-label="Mostra le sezioni del curriculum" data-t-aria="apriCurriculum"><span aria-hidden="true"></span></button>
-        </div>
-        <div class="voce__sotto" id="sotto-curriculum">
-          <div class="voce__elenco"><ul class="sotto" id="indice-cv"></ul></div>
-        </div>
-      </div>
-      <div class="voce" data-voce="contatti">
-        <div class="voce__riga"><a href="#contatti" data-sezione="contatti" data-t="contatti">contatti</a></div>
-      </div>
+      <a href="#portfolio" data-t="portfolio">portfolio</a>
+      <a href="#about" data-t="about">about</a>
+      <a href="#curriculum" data-t="curriculum">curriculum</a>
+      <a href="#contatti" data-t="contatti">contatti</a>
     </nav>
     <div class="lato__piede">
       <a class="lato__email" id="lato-email" href="mailto:biz.caputo@gmail.com">biz.caputo@gmail.com</a>
@@ -157,6 +145,18 @@
       <button class="contatti__copia" id="copia-email" type="button" data-t="copia">copia</button>
     </div>
     <ul class="contatti__social" id="social"></ul>
+    <form class="lista" id="lista" method="post" target="_blank" hidden>
+      <div class="lista__testo">
+        <h3 class="lista__titolo" data-t="listaTitolo">resta aggiornato</h3>
+        <p class="lista__nota" data-t="listaNota">Una mail quando pubblico un lavoro nuovo o cambia il sito. Nient'altro.</p>
+      </div>
+      <div class="lista__campo">
+        <label class="lista__etichetta" for="lista-email" data-t="listaEtichetta">la tua email</label>
+        <input class="lista__email" id="lista-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="nome@esempio.it">
+        <button class="bottone lista__invia" type="submit" data-t="listaInvia">iscriviti</button>
+      </div>
+      <p class="lista__piede" id="lista-piede" role="status" data-t="listaPiede">Ti arriva una mail per confermare e ti cancelli quando vuoi. L'indirizzo lo custodisce Buttondown e serve solo a questo.</p>
+    </form>
     <p class="contatti__piede"><span id="copyright"></span> <a href="#portfolio" id="torna-su" data-t="tornaSu">torna su</a></p>
   </footer>
 </div>
@@ -171,6 +171,6 @@
 
 <noscript><p class="errore pagina">Per vedere il sito attiva JavaScript nel browser. · To view this site, please enable JavaScript.</p></noscript>
 
-<script src="assets/app.js?v=20270101a"></script>
+<script src="assets/app.js?v=20270102a"></script>
 </body>
 </html>

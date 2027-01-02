@@ -1,0 +1,30 @@
+# Quando dal pannello esce un lavoro nuovo (o un «Avviso agli iscritti»),
+# programma una mail a chi è iscritto alla mailing list. Vedi strumenti/avvisa_iscritti.py
+name: Avvisa gli iscritti
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - contenuti/lavori.json
+      - contenuti/avviso.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: avvisa-iscritti
+
+jobs:
+  avvisa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Cerca le novità e programma la mail
+        env:
+          PRIMA: ${{ github.event.before }}
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: python3 strumenti/avvisa_iscritti.py

@@ -54,7 +54,7 @@
       sezioni: "Sezioni", indice: "Indice del sito",
       portfolio: "portfolio", about: "about", curriculum: "curriculum", contatti: "contatti",
       filtra: "Filtra i lavori per categoria", tutti: "tutti",
-      ritratto: "Ritratto di {n}, a retino", parole: "luce, errore, corpo", condizione_luce: "la luce costruisce l'immagine", condizione_errore: "l'errore la altera", condizione_corpo: "il corpo le sta davanti", apriPortfolio: "Mostra le categorie", apriCurriculum: "Mostra le sezioni del curriculum",
+      ritratto: "Ritratto di {n}, a retino", parole: "luce, errore, corpo", condizione_luce: "la luce costruisce l'immagine", condizione_errore: "l'errore la altera", condizione_corpo: "il corpo le sta davanti", apriPortfolio: "Mostra tutti i lavori", apriCurriculum: "Mostra le sezioni del curriculum",
       scaricaCv: "scarica il cv (pdf)", scaricaCvBreve: "scarica il cv (pdf)",
       copia: "copia", copiato: "copiato", tornaSu: "torna su",
       immaginiLavoro: "Immagini del lavoro", chiudi: "chiudi", immPrec: "Immagine precedente", immSucc: "Immagine successiva",
@@ -73,6 +73,8 @@
       copertina: "copertina", pagina: "pagina", pagPrec: "Pagina precedente", pagSucc: "Pagina successiva",
       vaiPagina: "Vai alla pagina", libro: "Libro da sfogliare", apriLibro: "apri il libro", di: "di",
       vediProgetto: "vedi il progetto →",
+      listaTitolo: "resta aggiornato", listaNota: "Una mail quando pubblico un lavoro nuovo o cambia il sito. Nient'altro.", listaEtichetta: "la tua email", listaInvia: "iscriviti",
+      listaPiede: "Ti arriva una mail per confermare e ti cancelli quando vuoi. L'indirizzo lo custodisce Buttondown e serve solo a questo.", listaFatto: "Quasi fatto: apri la mail che ti è appena arrivata e conferma.",
       descrizione: "Gianluca Caputo (EVROISBE), digital & media artist. Installazioni interattive, creative coding, video, grafica e fotografia."
     },
     en: {
@@ -80,7 +82,7 @@
       sezioni: "Sections", indice: "Site index",
       portfolio: "portfolio", about: "about", curriculum: "cv", contatti: "contact",
       filtra: "Filter works by category", tutti: "all",
-      ritratto: "Halftone portrait of {n}", parole: "light, error, body", condizione_luce: "light builds the image", condizione_errore: "error alters it", condizione_corpo: "the body stands before it", apriPortfolio: "Show categories", apriCurriculum: "Show cv sections",
+      ritratto: "Halftone portrait of {n}", parole: "light, error, body", condizione_luce: "light builds the image", condizione_errore: "error alters it", condizione_corpo: "the body stands before it", apriPortfolio: "Show all works", apriCurriculum: "Show cv sections",
       scaricaCv: "download cv (pdf)", scaricaCvBreve: "download cv (pdf)",
       copia: "copy", copiato: "copied", tornaSu: "back to top",
       immaginiLavoro: "Work images", chiudi: "close", immPrec: "Previous image", immSucc: "Next image",
@@ -99,6 +101,8 @@
       copertina: "cover", pagina: "page", pagPrec: "Previous page", pagSucc: "Next page",
       vaiPagina: "Go to page", libro: "Book to leaf through", apriLibro: "open the book", di: "of",
       vediProgetto: "see the project →",
+      listaTitolo: "stay in touch", listaNota: "One email when I publish a new work or the site changes. Nothing else.", listaEtichetta: "your email", listaInvia: "subscribe",
+      listaPiede: "You will get an email to confirm, and you can unsubscribe whenever you like. Your address is kept by Buttondown and used only for this.", listaFatto: "Almost there: open the email you just received and confirm.",
       descrizione: "Gianluca Caputo (EVROISBE), digital & media artist. Interactive installations, creative coding, video, graphic design and photography."
     }
   };
@@ -408,56 +412,99 @@
       }
     }
 
-    /* ---------- la colonna a sinistra ----------
-       Le voci si aprono e si chiudono (una alla volta): portfolio mostra le categorie,
-       curriculum le sue sezioni. Si apre da sola la voce della sezione che si sta guardando. */
-    function apriVoce(nome, apri) {
-      $$(".voce").forEach(function (v) {
-        var b = $(".voce__apri", v);
-        if (!b) return;
-        var questa = v.getAttribute("data-voce") === nome;
-        var aperta = questa ? !!apri && !b.hidden : (apri ? false : v.classList.contains("voce--aperta"));
-        v.classList.toggle("voce--aperta", aperta);
-        b.setAttribute("aria-expanded", String(aperta));
+    /* ---------- le sezioni ----------
+       Sul computer ogni sezione è una pagina a sé e comincia dall'alto;
+       sul telefono stanno una sotto l'altra, in un'unica pagina che scorre. */
+    var SEZIONI = ["portfolio", "about", "curriculum", "contatti"];
+    var schermoLargo = window.matchMedia ? window.matchMedia("(min-width: 1000px)") : { matches: false };
+    function largo() { return schermoLargo.matches; }
+    function paginaAperta() { return radice.getAttribute("data-pagina") || ""; }
+    function apriPagina(nome) { radice.setAttribute("data-pagina", nome); }
+
+    /* ---------- i menu della barra in alto (sul computer) ----------
+       Sotto «portfolio» tutti i lavori divisi per categoria, sotto «curriculum» le sue sezioni.
+       Si aprono passando sopra la voce col mouse, oppure col più. */
+    function chiudiMenu(tranne) {
+      $$(".menu").forEach(function (m) {
+        if (m === tranne) return;
+        m.classList.remove("menu--aperto");
+        $(".menu__apri", m).setAttribute("aria-expanded", "false");
       });
     }
-    function preparaVoci() {
-      $$(".voce__apri").forEach(function (b) {
+    function apriMenu(m) {
+      if ($(".menu__apri", m).hidden) return;
+      chiudiMenu(m);
+      m._aperto = Date.now();
+      m.classList.add("menu--aperto");
+      $(".menu__apri", m).setAttribute("aria-expanded", "true");
+    }
+    function preparaMenu() {
+      $$(".menu").forEach(function (m) {
+        var b = $(".menu__apri", m), attesa = 0, fermo = false;
+        function chiudi() { m.classList.remove("menu--aperto"); b.setAttribute("aria-expanded", "false"); }
+        m.addEventListener("pointerenter", function (e) {
+          if (e.pointerType !== "mouse" || !largo() || fermo) return;
+          clearTimeout(attesa);
+          attesa = setTimeout(function () { apriMenu(m); }, 90);
+        });
+        m.addEventListener("pointerleave", function (e) {
+          if (e.pointerType !== "mouse") return;
+          fermo = false;
+          clearTimeout(attesa);
+          attesa = setTimeout(chiudi, 240);
+        });
         b.addEventListener("click", function () {
-          var v = b.closest(".voce");
-          apriVoce(v.getAttribute("data-voce"), b.getAttribute("aria-expanded") !== "true");
+          clearTimeout(attesa);
+          if (!m.classList.contains("menu--aperto")) apriMenu(m);
+          else if (Date.now() - m._aperto > 500) chiudi();
+        });
+        /* scelta una voce il menu si chiude, e non si riapre finché il mouse non esce */
+        m.addEventListener("click", function (e) {
+          if (!e.target.closest("a")) return;
+          fermo = true;
+          clearTimeout(attesa);
+          chiudi();
         });
       });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        var m = $(".menu--aperto");
+        if (!m) return;
+        var dentro = m.contains(document.activeElement);
+        chiudiMenu();
+        if (dentro) $(".menu__apri", m).focus();
+      });
+      document.addEventListener("click", function (e) { if (!e.target.closest(".menu")) chiudiMenu(); });
+      document.addEventListener("focusin", function (e) { if (!e.target.closest(".menu")) chiudiMenu(); });
     }
 
-    /* l'indice a sinistra segna la sezione che si sta guardando */
+    /* la barra in alto segna la sezione che si sta guardando */
     var segnaIndice = function () {};
     function preparaIndice() {
-      var voci = $$(".lato__nav a[data-sezione]");
+      var voci = $$(".testata__nav a[data-sezione]");
       if (!voci.length) return;
-      segnaIndice = function (nome, senzaAprire) {
+      segnaIndice = function (nome) {
         voci.forEach(function (a) {
           if (a.getAttribute("data-sezione") === nome) a.setAttribute("aria-current", "true");
           else a.removeAttribute("aria-current");
         });
-        if (!senzaAprire) apriVoce(nome, true);
       };
       if (!("IntersectionObserver" in window)) return;
       var oss = new IntersectionObserver(function (voce) {
-        if (vista !== "home" || radice.classList.contains("inizio")) return;
+        if (largo() || vista !== "home" || radice.classList.contains("inizio")) return;
         voce.forEach(function (x) { if (x.isIntersecting) segnaIndice(x.target.id); });
       }, { rootMargin: "-40% 0px -55% 0px" });
-      ["portfolio", "about", "curriculum", "contatti"].forEach(function (id) {
+      SEZIONI.forEach(function (id) {
         var s = document.getElementById(id);
         if (s) oss.observe(s);
       });
     }
 
-    /* La barretta sotto il logo, nella colonna a sinistra, dice quanto della pagina hai già visto:
+    /* Il filo sotto la barra in alto dice quanto della pagina hai già visto:
        si riempie di rosso mentre scorri. */
     var aggiornaBarra = function () {};
     function preparaBarra() {
-      var barre = $$(".lato__barra");
+      var barre = $$(".testata__barra");
       if (!barre.length) return;
       var attesa = false;
       aggiornaBarra = function () {
@@ -537,7 +584,7 @@
     });
     function nomeCategoria(c) { return testo(trad(c.raw, "nome")) || c.nome; }
 
-    /* l'indice delle categorie: sopra il portfolio sul telefono e, sul computer, nella colonna a sinistra */
+    /* l'indice delle categorie, sopra il portfolio; sul computer resta fermo sotto la barra */
     var categoriaAttiva = "";
     function segnaCategoria(id) {
       categoriaAttiva = id;
@@ -547,9 +594,8 @@
       });
     }
     function disegnaIndiceCategorie() {
-      ["#filtri", "#filtri-lato"].forEach(function (sel) {
-        var box = $(sel);
-        if (!box) return;
+      var box = $("#filtri");
+      if (box) {
         box.textContent = "";
         box.hidden = CATEGORIE.length < 2;
         CATEGORIE.forEach(function (c) {
@@ -558,10 +604,35 @@
             onclick: function (e) { e.preventDefault(); vaiACategoria(c.id); }
           }, [nomeCategoria(c), el("span", { class: "filtro__n", text: String(c.lavori.length) })]));
         });
-      });
-      var apri = $('.voce[data-voce="portfolio"] .voce__apri'), lato = $("#filtri-lato");
-      if (apri && lato) apri.hidden = lato.hidden;
+      }
       segnaCategoria(categoriaAttiva);
+      disegnaMenuLavori();
+    }
+    /* il menu sotto «portfolio»: una colonna per categoria, tutti i titoli e, a destra, la copertina di quello sotto il mouse */
+    function disegnaMenuLavori() {
+      var box = $("#menu-lavori");
+      if (!box) return;
+      box.textContent = "";
+      var foto = el("img", { class: "menu__foto", alt: "", decoding: "async" });
+      function mostraFoto(p) { if (p.copertina && foto.getAttribute("src") !== p.copertina) foto.src = p.copertina; }
+      CATEGORIE.forEach(function (c) {
+        box.appendChild(el("div", { class: "menu__colonna" }, [
+          el("a", {
+            class: "menu__categoria", href: "#" + c.id, text: nomeCategoria(c),
+            onclick: function (e) { e.preventDefault(); vaiACategoria(c.id); }
+          }),
+          el("ul", null, c.lavori.map(function (p) {
+            return el("li", null, [el("a", { href: "#" + p.slug, onpointerenter: function () { mostraFoto(p); }, onfocus: function () { mostraFoto(p); } }, [
+              el("span", { class: "menu__lavoro", text: titoloDi(p) }), el("span", { class: "menu__anno", text: p.anno })
+            ])]);
+          }))
+        ]));
+      });
+      var cornice = el("div", { class: "menu__cornice", "aria-hidden": "true" }, [foto]);
+      box.appendChild(cornice);
+      var m = box.closest(".menu");
+      if (m && progetti.length) m.addEventListener("pointerenter", function () { if (!foto.getAttribute("src")) mostraFoto(progetti[0]); });
+      if (progetti.length && m && m.classList.contains("menu--aperto")) mostraFoto(progetti[0]);
     }
     function vaiACategoria(id) {
       function fai() {
@@ -569,7 +640,7 @@
         if (sez) sez.scrollIntoView({ behavior: calma ? "auto" : "smooth", block: "start" });
         segnaCategoria(id);
       }
-      if (vista !== "home") { dopoPercorso = fai; posizioneHome = 0; location.hash = "portfolio"; return; }
+      if (vista !== "home" || (largo() && paginaAperta() !== "portfolio")) { dopoPercorso = fai; posizioneHome = 0; location.hash = "portfolio"; return; }
       if (location.hash !== "#portfolio" && history.replaceState) history.replaceState(null, "", "#portfolio");
       fai();
     }
@@ -830,7 +901,10 @@
         giro.ultimo = carte.indexOf(a);
         giro.attuale = a;
         muovi(a);
-        giro.timer = setTimeout(function () {
+        giro.timer = setTimeout(function fine() {
+          /* un'anteprima video più lunga finisce il suo giro */
+          var v = giro.attuale && giro.attuale._clip, resta = v && v.duration ? v.duration - v.currentTime : 0;
+          if (resta > 0.4 && resta < 5 && v.duration > 5.3 && v.currentTime > 1) { giro.timer = setTimeout(fine, resta * 1000 - 150); return; }
           if (giro.attuale && giro.attuale !== sotto) ferma(giro.attuale);
           giro.attuale = null;
           giro.timer = setTimeout(passoGiro, 700);
@@ -1329,7 +1403,7 @@
         var voci = (Array.isArray(s.voci) ? s.voci : []).filter(function (v) { return v && testo(v.testo); });
         if (!voci.length) return;
         var conAnni = voci.some(function (v) { return testo(v.anni); });
-        box.appendChild(el("details", { class: "cv__sezione", open: aperte[k++] ? true : null }, [
+        box.appendChild(el("details", { class: "cv__sezione", open: (aperte.length ? aperte[k++] : k++ === 0 && largo()) ? true : null }, [
           el("summary", null, [el("span", { text: testo(trad(s, "sezione")) }), el("span", { class: "cv__segno", "aria-hidden": "true" })]),
           el("ul", { class: "cv__voci" + (conAnni ? "" : " cv__voci--semplice") }, voci.map(function (v) {
             var righe = String(trad(v, "testo")).split("\n").map(testo).filter(Boolean);
@@ -1347,7 +1421,7 @@
       else link.hidden = true;
       disegnaIndiceCv();
     }
-    /* nella colonna a sinistra, sotto «curriculum»: le sue sezioni e il pdf */
+    /* il menu sotto «curriculum»: le sue sezioni e il pdf */
     function disegnaIndiceCv() {
       var ul = $("#indice-cv");
       if (!ul) return;
@@ -1361,9 +1435,9 @@
       });
       var link = $("#link-cv");
       if (link && !link.hidden) {
-        ul.appendChild(el("li", null, [el("a", { class: "sotto__cv", href: link.getAttribute("href"), target: "_blank", rel: "noopener", text: t("scaricaCvBreve") })]));
+        ul.appendChild(el("li", null, [el("a", { class: "menu__pdf", href: link.getAttribute("href"), target: "_blank", rel: "noopener", text: t("scaricaCvBreve") })]));
       }
-      var apri = $('.voce[data-voce="curriculum"] .voce__apri');
+      var apri = $('.menu[data-menu="curriculum"] .menu__apri');
       if (apri) apri.hidden = !ul.children.length;
     }
     /* apre una sezione del curriculum e ci porta */
@@ -1374,7 +1448,7 @@
         d.open = true;
         d.scrollIntoView({ behavior: calma ? "auto" : "smooth", block: "start" });
       }
-      if (vista !== "home") { dopoPercorso = fai; location.hash = "curriculum"; return; }
+      if (vista !== "home" || (largo() && paginaAperta() !== "curriculum")) { dopoPercorso = fai; location.hash = "curriculum"; return; }
       if (location.hash !== "#curriculum" && history.replaceState) history.replaceState(null, "", "#curriculum");
       fai();
     }
@@ -1400,11 +1474,18 @@
         });
         social.hidden = !social.children.length;
       });
-      /* l'email anche nella colonna a sinistra */
+      /* l'email anche nella pagina d'ingresso */
       var latoEmail = $("#lato-email");
       if (latoEmail) {
         latoEmail.hidden = !email;
         if (email) { latoEmail.textContent = email; latoEmail.setAttribute("href", "mailto:" + email); }
+      }
+
+      /* la mailing list: compare quando nel pannello c'è il nome dell'account Buttondown */
+      var modulo = $("#lista"), conto = testo(D.mailing_list).replace(/^.*buttondown\.(?:com|email)\//i, "").replace(/[^\w.-]/g, "");
+      if (modulo) {
+        modulo.hidden = !conto;
+        if (conto) modulo.setAttribute("action", "https://buttondown.com/api/emails/embed-subscribe/" + conto);
       }
 
       $("#copyright").textContent = "© " + new Date().getFullYear() + " " + (NOME || FIRMA);
@@ -1429,6 +1510,13 @@
         } else {
           seleziona();
         }
+      });
+      var modulo = $("#lista");
+      if (modulo) modulo.addEventListener("submit", function () {
+        var piede = $("#lista-piede");
+        piede.setAttribute("data-t", "listaFatto");
+        piede.textContent = t("listaFatto");
+        piede.classList.add("lista__piede--fatto");
       });
       var su = $("#torna-su");
       if (su) su.addEventListener("click", function (e) {
@@ -1981,8 +2069,8 @@
 
     /* ---------- navigazione: pagina d'ingresso, sezioni e lavori ----------
        Senza nulla dopo # nell'indirizzo si vede la pagina d'ingresso: logo, voci, contatti.
-       Scegliendo una voce il blocco si sposta nella colonna a sinistra (sul telefono in alto)
-       e compare la sezione scelta; il logo riporta all'ingresso. */
+       Scegliendo una voce logo e voci salgono nella barra in alto e compare la sezione scelta;
+       il logo riporta all'ingresso. */
     var vista = "home", posizioneHome = 0, dopoPercorso = null;
 
     /* scorrimento immediato, anche se la pagina di solito scorre morbida */
@@ -2058,7 +2146,7 @@
       chiudiLightbox();
       $$(".opera").forEach(ferma);
       if (vista === "lavoro") chiudiLavoro();
-      apriVoce("", true);
+      chiudiMenu();
       radice.classList.add("inizio");
       document.title = TITOLO_BASE;
       posizioneHome = 0;
@@ -2084,7 +2172,7 @@
     function instrada(h, daIngresso) {
       var p = lavoroDa(h);
       if (p) {
-        if (vista === "home" && !daIngresso) posizioneHome = window.scrollY;
+        if (vista === "home" && !daIngresso) posizioneHome = !largo() || paginaAperta() === "portfolio" ? window.scrollY : 0;
         chiudiLightbox();
         $$(".opera").forEach(ferma);
         disegnaLavoro(p);
@@ -2092,15 +2180,9 @@
         $("#curriculum").hidden = true;
         $("#lavoro").hidden = false;
         vista = "lavoro";
-        /* nella colonna a sinistra si vede la categoria del lavoro aperto */
+        apriPagina("lavoro");
         CATEGORIE.forEach(function (c) { if (c.chiave === p.chiave) segnaCategoria(c.id); });
-        if (daIngresso) {
-          apriVoce("", true);
-          segnaIndice("portfolio", true);
-          dopoPassaggio = function () { segnaIndice("portfolio"); };
-        } else {
-          segnaIndice("portfolio");
-        }
+        segnaIndice("portfolio");
         adattaTitolo();
         adattaEmail();
         vai(0);
@@ -2115,19 +2197,20 @@
       adattaEmail();
 
       var bersaglio = document.getElementById(h);
-      if (daIngresso) {
-        /* dall'ingresso si arriva già alla sezione scelta */
+      var sezione = SEZIONI.indexOf(h) >= 0 ? h : "portfolio";
+      apriPagina(sezione);
+      if (daIngresso || daLavoro || largo()) segnaIndice(sezione);
+      adattaEmail();
+      if (ripristina && daLavoro && posizioneHome > 0) vai(posizioneHome);
+      else if (largo()) {
+        /* sul computer ogni sezione si apre dall'alto */
+        if (bersaglio && h !== sezione) senzaMorbido(function () { bersaglio.scrollIntoView(); });
+        else vai(0);
+      } else if (daIngresso) {
         if (h === "portfolio" || !bersaglio) vai(0);
         else senzaMorbido(function () { bersaglio.scrollIntoView(); });
-        var sezione = ["portfolio", "about", "curriculum", "contatti"].indexOf(h) >= 0 ? h : (p ? "portfolio" : "");
-        apriVoce("", true);
-        if (sezione) {
-          segnaIndice(sezione, true);
-          dopoPassaggio = function () { segnaIndice(sezione); };
-        }
       } else if (daLavoro) {
-        if (ripristina && posizioneHome > 0) vai(posizioneHome);
-        else if (bersaglio) bersaglio.scrollIntoView();
+        if (bersaglio) bersaglio.scrollIntoView();
         else vai(posizioneHome);
       }
       ripristina = false;
@@ -2165,7 +2248,7 @@
       disegnaContatti();
       preparaContatti();
       preparaLightbox();
-      preparaVoci();
+      preparaMenu();
       preparaIndice();
       preparaCategorie();
       preparaBarra();
@@ -2175,8 +2258,8 @@
       percorso();
       var h = hashAttuale();
       if (vista === "home" && h && document.getElementById(h)) {
-        document.getElementById(h).scrollIntoView();
-        if (["portfolio", "about", "curriculum", "contatti"].indexOf(h) >= 0) segnaIndice(h);
+        if (!largo()) document.getElementById(h).scrollIntoView();
+        if (SEZIONI.indexOf(h) >= 0) segnaIndice(h);
       }
 
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { adattaTitolo(); adattaEmail(); controllaColonna(); });

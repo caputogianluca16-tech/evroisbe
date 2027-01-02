@@ -449,6 +449,11 @@ singletons:
         widget: string
         required: false
         hint: Se lo lasci vuoto, il link non compare.
+      - name: mailing_list
+        label: 📮 Mailing list (nome utente Buttondown)
+        widget: string
+        required: false
+        hint: "Il nome utente del tuo account su buttondown.com. Quando c'è, nei contatti compare il modulo per iscriversi; se lo togli, sparisce."
       - name: cv
         label: 📄 Curriculum in PDF
         widget: file
@@ -484,3 +489,28 @@ singletons:
                 label: Frase in inglese
                 widget: string
                 required: false
+
+  - name: avviso
+    label: Avviso agli iscritti
+    icon: campaign
+    file: contenuti/avviso.json
+    fields:
+      - name: oggetto
+        label: ✉️ Oggetto della mail
+        widget: string
+        required: false
+        hint: "I lavori nuovi vengono annunciati da soli. Questa pagina serve per tutto il resto: una mostra, il sito rifatto, un talk. Se lo lasci vuoto, l'oggetto è «Novità su evroisbe.com»."
+      - name: testo
+        label: 📝 Testo
+        widget: text
+        required: false
+        hint: "Quando salvi un testo nuovo, la mail parte un'ora dopo. Fino ad allora la puoi correggere o cancellare su buttondown.com. Il testo non compare sul sito."
+      - name: testo_en
+        label: 🇬🇧 Testo in inglese
+        widget: text
+        required: false
+      - name: link
+        label: 🔗 Link
+        widget: string
+        required: false
+        hint: Dove porta il pulsante della mail. Se lo lasci vuoto, porta alla prima pagina del sito.

@@ -885,6 +885,45 @@ button { font: inherit; color: inherit; }
 }
 .contatti__social a { text-underline-offset: 4px; }
 .contatti__social a:hover { color: var(--rosso); }
+/* la mailing list: si iscrive chi vuole sapere quando esce un lavoro nuovo */
+.lista {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s2) var(--s3);
+  align-items: end;
+  margin-top: var(--s4);
+  padding-top: var(--s3);
+  border-top: 2px solid var(--inchiostro);
+}
+.lista__testo { grid-column: 1 / span 5; }
+.lista__titolo {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 760;
+  font-stretch: 125%;
+  font-size: clamp(22px, 2.2vw, 36px);
+  line-height: 1.05;
+}
+.lista__nota { margin: 8px 0 0; max-width: 40ch; color: var(--grigio); }
+.lista__campo { grid-column: 6 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 0; }
+.lista__etichetta { grid-column: 1 / -1; font-family: var(--f-mono); font-size: var(--t-mini); color: var(--grigio); }
+.lista__email {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 2px solid var(--inchiostro);
+  border-right: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--f-testo);
+  font-size: 17px;
+  appearance: none;
+}
+.lista__email::placeholder { color: var(--grigio); opacity: 0.7; }
+.lista__invia { border: 0; cursor: pointer; }
+.lista__piede { grid-column: 6 / -1; margin: 0; font-family: var(--f-mono); font-size: var(--t-mini); line-height: 1.5; color: var(--grigio); }
+.lista__piede--fatto { color: var(--inchiostro); border-left: 8px solid var(--rosso); padding-left: 10px; }
+
 .contatti__piede {
   display: flex;
   flex-wrap: wrap;
@@ -1460,10 +1499,9 @@ html:lang(en) .libro__titolo::before { content: "book to leaf through"; }
 .errore__box strong { display: block; margin-bottom: var(--s1); font-family: var(--f-testo); font-size: 20px; }
 .errore__box p { margin: 0 0 0.6em; }
 
-/* ---------- la colonna a sinistra e la pagina d'ingresso ----------
-   Sono lo stesso blocco. All'apertura del sito sta al centro dello schermo (pagina d'ingresso);
-   quando si sceglie una voce si sposta: sul computer diventa la colonna fissa a sinistra,
-   sul telefono lascia il posto alla testata in alto. */
+/* ---------- il blocco della pagina d'ingresso ----------
+   All'apertura del sito sta al centro dello schermo: logo, voci, contatti.
+   Quando si sceglie una voce lascia il posto alla barra in alto. */
 
 .lato { display: none; }
 .lato__dentro { display: flex; flex-direction: column; }
@@ -1475,147 +1513,57 @@ html:lang(en) .libro__titolo::before { content: "book to leaf through"; }
 }
 .lato__firma .logo { width: 100%; }
 .lato__firma:hover { color: var(--rosso); }
-/* la barretta sotto il logo dice quanto della pagina hai già visto: si riempie di rosso mentre scorri */
-.lato__barra {
-  position: relative;
-  height: 6px;
-  margin-top: 14px;
-  background: var(--filetto);
-}
-.lato__barra::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: calc(var(--avanzamento, 0) * 100%);
-  background: var(--rosso);
-}
 .lato__nome {
-  margin: 18px 0 0;
+  margin: 22px 0 0;
   font-weight: 620;
-  font-size: 17px;
+  font-size: 20px;
   line-height: 1.25;
 }
 .lato__ruolo {
-  margin: 3px 0 0;
+  margin: 4px 0 0;
   font-family: var(--f-mono);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.4;
   color: var(--grigio);
 }
 .lato__nav {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-top: clamp(28px, 7vh, 72px);
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: clamp(32px, 6vh, 60px);
 }
-
-/* le voci si aprono e si chiudono, una alla volta */
-.voce__riga {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.voce__riga > a {
+.lato__nav a {
   position: relative;
-  padding-left: 22px;
+  padding-left: 28px;
   font-family: var(--f-display);
   font-weight: 760;
   font-stretch: 125%;
-  font-size: clamp(20px, 1.55vw, 26px);
-  line-height: 1.15;
+  font-size: clamp(32px, 4.2vw, 50px);
+  line-height: 1.12;
   text-decoration: none;
 }
-.voce__riga > a::before {
+/* il quadrato rosso accanto alla voce, all'ingresso e nella barra */
+.lato__nav a::before,
+.testata__nav a[data-sezione]::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.3em;
-  width: 11px;
-  height: 11px;
+  top: 0.33em;
+  width: 14px;
+  height: 14px;
   background: var(--rosso);
   transform: scale(0);
   transform-origin: 0 50%;
   transition: transform 0.18s ease-out;
 }
-.voce__riga > a:hover::before,
-.voce__riga > a[aria-current]::before { transform: scale(1); }
-/* un più che diventa un meno */
-.voce__apri {
-  position: relative;
-  flex: none;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--grigio);
-  cursor: pointer;
-}
-.voce__apri::before,
-.voce__apri::after {
-  content: "";
-  position: absolute;
-  left: 6px;
-  right: 6px;
-  top: 50%;
-  height: 2px;
-  margin-top: -1px;
-  background: currentColor;
-  transition: transform 0.22s ease-out;
-}
-.voce__apri::after { transform: rotate(90deg); }
-.voce__apri[aria-expanded="true"]::after { transform: rotate(0deg); }
-.voce__apri:hover,
-.voce__apri[aria-expanded="true"] { color: var(--inchiostro); }
-.voce__apri:hover { color: var(--rosso); }
-.voce__sotto {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition: grid-template-rows 0.3s ease, visibility 0.3s;
-}
-.voce--aperta .voce__sotto {
-  grid-template-rows: 1fr;
-  visibility: visible;
-}
-.voce__elenco { min-height: 0; overflow: hidden; }
-.filtri--lato {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-  margin: 6px 0 14px 22px;
-  font-size: 13px;
-}
-.filtri--lato .filtro { padding: 3px 0 2px; border-bottom-width: 2px; }
-.sotto {
-  margin: 6px 0 14px 22px;
-  padding: 0;
-  list-style: none;
-  font-family: var(--f-mono);
-  font-size: 13px;
-  line-height: 1.35;
-}
-.sotto a {
-  display: inline-block;
-  text-transform: lowercase;
-  padding: 3px 0 2px;
-  border-bottom: 2px solid transparent;
-  color: var(--grigio);
-  text-decoration: none;
-}
-.sotto a:hover { color: var(--inchiostro); }
-.sotto .sotto__cv {
-  margin-top: 6px;
-  color: var(--inchiostro);
-  border-bottom-color: var(--rosso);
-}
+.lato__nav a:hover::before,
+.lato__nav a:focus-visible::before { transform: scale(1); }
 
 .lato__piede {
-  padding-top: var(--s4);
+  margin-top: clamp(32px, 6vh, 60px);
   font-family: var(--f-mono);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.5;
 }
 .lato__email { overflow-wrap: anywhere; text-underline-offset: 3px; }
@@ -1624,47 +1572,219 @@ html:lang(en) .libro__titolo::before { content: "book to leaf through"; }
 .lato__social {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  margin: 8px 0 0;
+  gap: 6px 28px;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
+  font-family: var(--f-display);
+  font-weight: 760;
+  font-stretch: 125%;
+  font-size: clamp(20px, 2vw, 24px);
 }
-.lato__social a { text-underline-offset: 3px; }
-.lato__piede .comandi { margin-top: 12px; }
-.lato__piede .tema,
-.lato__piede .lingua { font-size: 13px; }
+.lato__social a { text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.lato__piede .comandi { margin-top: 18px; }
 
-/* ---------- computer: la colonna fissa a sinistra ----------
-   Sugli schermi larghi il logo, l'indice e i contatti stanno in una colonna
-   ferma a sinistra; a destra i lavori cominciano subito, in cima alla pagina. */
+/* ---------- i menu della barra in alto: sul telefono non ci sono ---------- */
+.menu { display: contents; }
+.menu__apri,
+.menu__pop,
+.testata__barra { display: none; }
+.testata__nav a[data-sezione] { position: relative; }
+.testata__nav a[data-sezione]::before { display: none; }
+
+/* ---------- computer ----------
+   La barra resta ferma in alto, con le quattro voci sempre in vista; sotto, una sezione alla volta
+   a tutta larghezza. Passando su «portfolio» e «curriculum» si apre un menu. */
 @media (min-width: 1000px) {
   :root {
-    --lato: clamp(260px, 20vw, 340px);
-    --t-sezione: clamp(34px, 3vw, 54px);
+    --alto: 76px;
+    --t-sezione: clamp(44px, 4.6vw, 84px);
   }
-  body { padding-left: var(--lato); }
-  .testata { display: none; }
+  html { scroll-padding-top: calc(var(--alto) + 60px); overflow-x: clip; }
 
-  .lato {
-    position: fixed;
+  .testata {
+    position: sticky;
     top: 0;
+    z-index: 30;
+    display: grid;
+    grid-template: minmax(0, 1fr) / auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: clamp(16px, 2vw, 32px);
+    max-width: none;
+    height: var(--alto);
+    padding-block: 0;
+    padding-inline: calc(var(--margine) + max(0px, (100vw - 1680px) / 2));
+    background: var(--carta) url("grana.png");
+  }
+  .testata__marchio { flex-direction: row; align-items: center; gap: clamp(14px, 1.6vw, 26px); grid-area: 1 / 1; }
+  .testata__firma .logo { width: clamp(150px, 12.5vw, 196px); }
+  .testata__firma:hover { color: var(--rosso); }
+  .testata__nome { font-size: 14px; }
+  .testata__nav {
+    grid-area: 1 / 3;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: clamp(14px, 1.7vw, 30px);
+    height: 100%;
+    font-family: var(--f-display);
+    font-weight: 760;
+    font-stretch: 125%;
+    font-size: clamp(16px, 1.3vw, 20px);
+  }
+  .testata__nav > a,
+  .menu { display: flex; align-items: center; }
+  .testata__nav a[data-sezione] { padding: 4px 0 4px 18px; border-bottom: 0; white-space: nowrap; }
+  .testata__nav a[data-sezione]::before { display: block; top: 50%; width: 10px; height: 10px; margin-top: -5px; }
+  .testata__nav a[data-sezione]:hover::before,
+  .testata__nav a[data-sezione]:focus-visible::before,
+  .testata__nav a[aria-current]::before,
+  .menu--aperto > a[data-sezione]::before { transform: scale(1); }
+  .testata .comandi { grid-area: 1 / 4; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 16px; margin-left: clamp(4px, 1vw, 18px); }
+  .testata .lingua,
+  .testata .tema { font-size: 13px; }
+
+  /* un più che diventa un meno */
+  .menu__apri {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 24px;
+    height: 32px;
+    margin-left: 2px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--grigio);
+    cursor: pointer;
+  }
+  .menu__apri[hidden] { display: none; }
+  .menu__apri::before,
+  .menu__apri::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    background: currentColor;
+    transition: transform 0.22s ease-out;
+  }
+  .menu__apri::after { transform: rotate(90deg); }
+  .menu--aperto .menu__apri::after { transform: rotate(0deg); }
+  .menu--aperto .menu__apri { color: var(--inchiostro); }
+  .menu__apri:hover { color: var(--rosso); }
+
+  /* il menu scende da sotto la barra, largo quanto la pagina */
+  .menu__pop {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: block;
+    max-height: calc(100vh - var(--alto));
+    overflow-y: auto;
+    border-bottom: 2px solid var(--inchiostro);
+    background: var(--carta) url("grana.png");
+    font-family: var(--f-testo);
+    font-weight: 400;
+    font-stretch: 100%;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.28s cubic-bezier(0.7, 0, 0.2, 1), visibility 0.28s;
+  }
+  .menu--aperto .menu__pop { visibility: visible; clip-path: inset(0 0 0 0); }
+  .menu__dentro {
+    max-width: 1680px;
+    margin-inline: auto;
+    padding: clamp(22px, 2.6vw, 40px) max(var(--margine), env(safe-area-inset-right, 0px)) clamp(28px, 3vw, 48px) max(var(--margine), env(safe-area-inset-left, 0px));
+  }
+  .menu__dentro--lavori {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.25fr);
+    gap: clamp(20px, 2.4vw, 40px);
+  }
+  .testata__nav .menu__pop a { padding-block: 0; border-bottom: 0; }
+  .menu__dentro ul { margin: 0; padding: 0; list-style: none; }
+  .testata__nav .menu__pop .menu__categoria {
+    display: block;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid currentColor;
+    font-family: var(--f-display);
+    font-weight: 760;
+    font-stretch: 125%;
+    font-size: 17px;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .menu__categoria:hover { color: var(--rosso); }
+  .testata__nav .menu__pop .menu__colonna li a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 12px;
+    padding: 6px 0;
+    font-size: 15px;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .menu__anno { font-family: var(--f-mono); font-size: 11px; color: var(--grigio); font-variant-numeric: tabular-nums; }
+  .menu__colonna li a:hover .menu__lavoro { color: var(--rosso); }
+  .menu__cornice { position: relative; min-height: 200px; }
+  .menu__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--velo); }
+  .menu__foto:not([src]) { visibility: hidden; }
+  .menu__cv {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px clamp(24px, 3vw, 52px);
+    font-family: var(--f-display);
+    font-weight: 760;
+    font-stretch: 125%;
+    font-size: clamp(17px, 1.4vw, 21px);
+  }
+  .menu__cv a { text-transform: lowercase; text-decoration: none; }
+  .menu__cv a:hover { color: var(--rosso); }
+  .testata__nav .menu__pop .menu__pdf {
+    font-family: var(--f-mono);
+    font-weight: 400;
+    font-stretch: 100%;
+    font-size: var(--t-meta);
+    border-bottom: 3px solid var(--rosso);
+  }
+
+  /* il filo sotto la barra: nero, e si riempie di rosso mentre scorri */
+  .testata__barra {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    display: block;
+    height: 2px;
+    background: var(--inchiostro);
+    z-index: 2;
+  }
+  .testata__barra::after {
+    content: "";
+    position: absolute;
+    top: -2px;
     bottom: 0;
     left: 0;
-    z-index: 30;
-    display: block;
-    width: var(--lato);
-    padding: clamp(28px, 4vh, 44px) clamp(20px, 1.8vw, 32px) clamp(20px, 3vh, 32px);
-    border-right: 1px solid var(--inchiostro);
-    background: var(--carta) url("grana.png");
-    overflow-y: auto;
+    width: calc(var(--avanzamento, 0) * 100%);
+    background: var(--rosso);
   }
-  .lato__dentro { min-height: 100%; }
-  .lato__piede { margin-top: auto; }
 
-  /* a destra la griglia comincia subito: titolo e filtri del portfolio stanno nella colonna */
-  #portfolio { padding-top: clamp(28px, 4vh, 44px); }
-  #portfolio > .filtri { display: none; }
-  #portfolio .sezione__testa {
+  /* una sezione alla volta; i contatti chiudono ogni pagina */
+  html:not([data-pagina="portfolio"]) #portfolio,
+  html:not([data-pagina="about"]) #about,
+  html:not([data-pagina="curriculum"]) #curriculum { display: none; }
+
+  #portfolio,
+  #about { padding-top: 0; }
+  #portfolio .sezione__testa,
+  #about .sezione__testa {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1672,16 +1792,90 @@ html:lang(en) .libro__titolo::before { content: "book to leaf through"; }
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
-  .contatti__indirizzo { font-size: clamp(28px, 4.2vw, 76px); }
-  .lavoro { padding-top: clamp(28px, 4vh, 44px); }
+  /* le categorie, ferme sotto la barra */
+  #portfolio > .filtri {
+    position: sticky;
+    top: calc(var(--alto) + 2px);
+    z-index: 20;
+    gap: 0 clamp(20px, 2.2vw, 36px);
+    margin: 0 calc(50% - 50vw) clamp(24px, 2.6vw, 40px);
+    padding: 12px calc(50vw - 50%) 9px;
+    border-bottom: 1px solid var(--filetto);
+    background: var(--carta) url("grana.png");
+  }
+  .categoria:first-child .categoria__testa { padding-top: 0; border-top: 0; }
+
+  #curriculum { padding-top: clamp(36px, 4vw, 64px); }
+  #curriculum .sezione__testa { padding-top: 0; border-top: 0; }
+
+  .contatti__indirizzo { font-size: clamp(40px, 6vw, 104px); }
+  html[data-pagina="contatti"] .contatti {
+    min-height: calc(100vh - var(--alto));
+    align-content: center;
+    padding-top: var(--s5);
+  }
+
+  .lavoro { padding-top: clamp(24px, 3vh, 36px); }
   .lavoro__testa { margin-top: var(--s3); }
-  .lavoro__titolo { font-size: clamp(36px, 4.4vw, 80px); }
+  .lavoro__titolo { font-size: clamp(44px, 5.4vw, 96px); }
+  .lavoro__colonna { top: calc(var(--alto) + var(--s3)); }
+
+  /* about: a sinistra la grafica, a destra il testo, che comincia subito in alto */
+  .about--rete {
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: clamp(28px, 3.4vw, 64px);
+    align-items: start;
+    padding-top: clamp(24px, 3vh, 36px);
+  }
+  .about--rete .rete__condizioni { grid-column: 1 / span 7; grid-row: 1; gap: clamp(10px, 1.2vw, 20px); }
+  .about--rete .rete__figura {
+    grid-column: 1 / span 7;
+    grid-row: 2;
+    width: clamp(440px, calc((100vh - var(--alto)) * 0.7), 700px);
+    min-width: 0;
+    margin-top: clamp(56px, 5vw, 84px);
+    /* il ritratto arriva fino al bordo dello schermo */
+    margin-left: calc(var(--margine) * -1 - max(0px, (100vw - 1680px) / 2));
+  }
+  /* la linea su cui poggia il ritratto */
+  .about--rete::after {
+    content: "";
+    grid-column: 1 / span 7;
+    grid-row: 3;
+    height: 2px;
+    margin-left: calc(var(--margine) * -1 - max(0px, (100vw - 1680px) / 2));
+    background: var(--inchiostro);
+  }
+  .about--rete .rete__parole {
+    grid-column: 8 / -1;
+    grid-row: 1;
+    align-self: end;
+    justify-self: start;
+    margin: 0;
+    font-size: clamp(34px, 3.5vw, 64px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+  .about--rete .rete__parole span { display: inline; }
+  .about--rete .rete__parole span + span::before { content: " "; }
+  .about--rete .about__testo {
+    grid-column: 8 / -1;
+    grid-row: 2 / span 3;
+    columns: 1;
+    margin-top: clamp(16px, 1.6vw, 26px);
+    padding-top: clamp(14px, 1.4vw, 22px);
+    padding-bottom: var(--s4);
+    font-size: 14.5px;
+    line-height: 1.68;
+  }
+}
+@media (min-width: 1000px) and (max-width: 1180px) {
+  .testata__sotto { display: none; }
 }
 
 /* ---------- la pagina d'ingresso ----------
    Al centro: il logo, nome e ruolo, le voci, l'email, Instagram e LinkedIn,
    la lingua e la modalità. Il resto del sito compare quando si sceglie una voce. */
-html.inizio body { padding-left: 0; }
 html.inizio .testata,
 html.inizio main,
 html.inizio .fondo,
@@ -1702,37 +1896,6 @@ html.inizio .lato__dentro {
   min-height: 0;
   margin: auto;
 }
-html.inizio .lato__barra { display: none; }
-html.inizio .lato__nome { margin-top: 22px; font-size: 20px; }
-html.inizio .lato__ruolo { margin-top: 4px; font-size: 14px; }
-html.inizio .lato__nav { gap: 2px; margin-top: clamp(32px, 6vh, 60px); }
-html.inizio .voce__riga > a {
-  padding-left: 28px;
-  font-size: clamp(32px, 4.2vw, 50px);
-  line-height: 1.12;
-}
-html.inizio .voce__riga > a::before { top: 0.33em; width: 14px; height: 14px; }
-html.inizio .voce__riga > a[aria-current]:not(:hover)::before { transform: scale(0); }
-html.inizio .voce__apri,
-html.inizio .voce__sotto { display: none; }
-html.inizio .lato__piede {
-  margin-top: clamp(32px, 6vh, 60px);
-  padding-top: 0;
-  font-size: 15px;
-}
-html.inizio .lato__social {
-  gap: 6px 28px;
-  margin-top: 14px;
-  font-family: var(--f-display);
-  font-weight: 760;
-  font-stretch: 125%;
-  font-size: clamp(20px, 2vw, 24px);
-}
-html.inizio .lato__social a { text-decoration-thickness: 2px; text-underline-offset: 5px; }
-html.inizio .lato__piede .comandi { margin-top: 18px; }
-html.inizio .lato__piede .tema,
-html.inizio .lato__piede .lingua { font-size: 14px; }
-
 /* il passaggio fra l'ingresso e il sito: ogni pezzo scivola al suo posto
    (nei browser che lo sanno fare; negli altri il sito compare con una dissolvenza) */
 .passaggio .lato__titolo,
@@ -1741,14 +1904,22 @@ html.inizio .lato__piede .lingua { font-size: 14px; }
 .passaggio .testata__nome { view-transition-name: nome; }
 .passaggio .lato__ruolo,
 .passaggio .testata__ruolo { view-transition-name: ruolo; }
-/* sul computer scivolano a sinistra anche le voci e i contatti;
+/* sul computer salgono nella barra anche le voci, la lingua e la modalità;
    sul telefono, dove cambiano forma, sfumano con il resto */
 @media (min-width: 1000px) {
-  .passaggio .lato__barra { view-transition-name: barra; }
-  .passaggio .lato__nav { view-transition-name: indice; }
-  .passaggio .lato__email { view-transition-name: email; }
-  .passaggio .lato__social { view-transition-name: social; }
-  .passaggio .lato__piede .comandi { view-transition-name: comandi; }
+  .lato__nome,
+  .lato__ruolo,
+  .lato__piede .comandi { width: fit-content; }
+  .passaggio .lato__nav a[href="#portfolio"],
+  .passaggio .testata__nav a[data-sezione="portfolio"] { view-transition-name: voce-portfolio; }
+  .passaggio .lato__nav a[href="#about"],
+  .passaggio .testata__nav a[data-sezione="about"] { view-transition-name: voce-about; }
+  .passaggio .lato__nav a[href="#curriculum"],
+  .passaggio .testata__nav a[data-sezione="curriculum"] { view-transition-name: voce-curriculum; }
+  .passaggio .lato__nav a[href="#contatti"],
+  .passaggio .testata__nav a[data-sezione="contatti"] { view-transition-name: voce-contatti; }
+  .passaggio .lato__piede .comandi,
+  .passaggio .testata .comandi { view-transition-name: comandi; }
 }
 ::view-transition-group(*) {
   animation-duration: 0.7s;
@@ -1757,6 +1928,21 @@ html.inizio .lato__piede .lingua { font-size: 14px; }
 /* il resto della pagina sfuma: quello vecchio subito, quello nuovo quando il blocco è quasi arrivato */
 ::view-transition-old(root) { animation-duration: 0.3s; }
 ::view-transition-new(root) { animation-duration: 0.4s; animation-delay: 0.3s; animation-fill-mode: both; }
+/* le voci, il nome e il ruolo cambiano misura: si vede solo la scritta nuova, senza doppie immagini */
+::view-transition-old(voce-portfolio),
+::view-transition-old(voce-about),
+::view-transition-old(voce-curriculum),
+::view-transition-old(voce-contatti),
+::view-transition-old(nome),
+::view-transition-old(ruolo),
+::view-transition-old(comandi) { display: none; }
+::view-transition-new(voce-portfolio),
+::view-transition-new(voce-about),
+::view-transition-new(voce-curriculum),
+::view-transition-new(voce-contatti),
+::view-transition-new(nome),
+::view-transition-new(ruolo),
+::view-transition-new(comandi) { animation: none; }
 @keyframes compare { from { opacity: 0; } }
 html.entrata main,
 html.entrata .fondo,
@@ -1791,6 +1977,8 @@ html.entrata .testata { animation: compare 0.5s ease both; }
   .lavoro__video { grid-template-columns: minmax(0, 1fr); }
   .lavoro__altri { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
   .cv__voce { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .lista { display: block; }
+  .lista > * + * { margin-top: var(--s2); }
   .lightbox {
     padding-left: max(8px, env(safe-area-inset-left, 0px));
     padding-right: max(8px, env(safe-area-inset-right, 0px));
@@ -1803,9 +1991,9 @@ html.entrata .testata { animation: compare 0.5s ease both; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .voce__sotto,
-  .voce__apri::before,
-  .voce__apri::after { transition: none; }
+  .menu__pop,
+  .menu__apri::before,
+  .menu__apri::after { transition: none; }
   .opera__img::after { transition: none; }
   .sequenza__pezzo { transition: none; }
   .rete__segnale { display: none; }
