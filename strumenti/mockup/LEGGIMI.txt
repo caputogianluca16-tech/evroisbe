@@ -1,0 +1,7 @@
+Le copertine del portfolio fatte come oggetti veri (Blender da Python: pip install bpy).
+scene.py   le nove scene: biglietti, libri, albo, doppie pagine, kit, schermi, cornici, telefoni
+           python3 scene.py 88 56 bassi     -> v_bassi.png (grandezza in %, campioni, scena)
+anim.py    gli stessi oggetti che cambiano pagina, per il passaggio del mouse; basi.py e componi.py per biglietto e telefoni
+video.py   monta i fotogrammi in video/anteprime/*-oggetto.mp4
+metti.py   mette copertine e video nel sito
+Le immagini da mettere sugli oggetti stanno in una cartella tex/ che non è qui.
