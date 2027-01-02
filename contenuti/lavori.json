@@ -274,7 +274,11 @@
         "/immagini/infrangere-il-cemento/6.jpg",
         "/immagini/infrangere-il-cemento/8.jpg"
       ],
-      "anteprima_video": "/video/anteprime/infrangere-il-cemento.mp4"
+      "anteprima_punti": [
+        "/immagini/infrangere-il-cemento/punti-1@0.415,0.83",
+        "/immagini/infrangere-il-cemento/punti-2@0.77,0.45",
+        "/immagini/infrangere-il-cemento/punti-3@0.885,0.34"
+      ]
     },
     {
       "titolo": "Franco Bassi",

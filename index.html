@@ -27,7 +27,7 @@
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icona-180.png">
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/style.css?v=20270102a">
+<link rel="stylesheet" href="assets/style.css?v=20270102b">
 </head>
 <body>
 
@@ -57,32 +57,46 @@
 
 <p class="bozza" id="bozza" hidden data-t="bozza">Contenuti di esempio</p>
 
-<!-- la barra in alto: il logo, nome e ruolo, le sezioni, lingua e modalità. Sul computer resta ferma
-     e sotto «portfolio» e «curriculum» si apre un menu; sul telefono scorre via con la pagina. -->
+<!-- in alto. Sul telefono: logo, nome, voci. Sul computer non c'è una barra: resta solo il logo nell'angolo,
+     con accanto le parti della sezione in cui si è; passando sul logo si riapre l'indice (#menu). -->
 <header class="testata pagina">
   <div class="testata__marchio">
     <h1 class="testata__titolo"><a class="testata__firma" href="#"><svg class="logo logo--testata" viewBox="0 0 1200 200.36" role="img" aria-label="EVROISBE"><g class="logo__ombre" mask="url(#evro-taglio-piccolo)"><use href="#evro-l1" class="logo__ombra"/><use href="#evro-l2" class="logo__ombra"/><use href="#evro-l3" class="logo__ombra"/><use href="#evro-l4" class="logo__ombra"/><use href="#evro-l5" class="logo__ombra"/><use href="#evro-l6" class="logo__ombra"/><use href="#evro-l7" class="logo__ombra"/><use href="#evro-l8" class="logo__ombra"/></g><g class="logo__lettere"><use href="#evro-l1"/><use href="#evro-l2"/><use href="#evro-l3"/><use href="#evro-l4"/><use href="#evro-l5"/><use href="#evro-l6"/><use href="#evro-l7"/><use href="#evro-l8"/></g></svg></a></h1>
+    <button class="testata__apri" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri l'indice" data-t-aria="apriIndice"></button>
     <p class="testata__sotto"><span class="testata__nome" data-nome>Gianluca Caputo</span> <span class="testata__ruolo" data-ruolo>Digital &amp; Media Artist</span></p>
   </div>
   <div class="comandi"><button class="lingua" type="button" data-lingua-bottone aria-label="Read in English"><span class="lingua__voce" data-l="it" lang="it">it</span><span class="lingua__sep" aria-hidden="true">/</span><span class="lingua__voce" data-l="en" lang="en">en</span></button><button class="tema" type="button" data-tema-bottone aria-label="Passa alla modalità scura"><span class="tema__icona" aria-hidden="true"></span><span class="tema__testo">scuro</span></button></div>
   <nav class="testata__nav" aria-label="Sezioni" data-t-aria="sezioni">
-    <div class="menu" data-menu="portfolio">
-      <a href="#portfolio" data-sezione="portfolio" data-t="portfolio">portfolio</a>
-      <button class="menu__apri" type="button" aria-expanded="false" aria-controls="menu-portfolio" aria-label="Mostra tutti i lavori" data-t-aria="apriPortfolio"></button>
-      <div class="menu__pop" id="menu-portfolio"><div class="menu__dentro menu__dentro--lavori" id="menu-lavori"></div></div>
-    </div>
+    <a href="#portfolio" data-sezione="portfolio" data-t="portfolio">portfolio</a>
     <a href="#about" data-sezione="about" data-t="about">about</a>
-    <div class="menu" data-menu="curriculum">
-      <a href="#curriculum" data-sezione="curriculum" data-t="curriculum">curriculum</a>
-      <button class="menu__apri" type="button" aria-expanded="false" aria-controls="menu-curriculum" aria-label="Mostra le sezioni del curriculum" data-t-aria="apriCurriculum"></button>
-      <div class="menu__pop" id="menu-curriculum"><div class="menu__dentro"><ul class="menu__cv" id="indice-cv"></ul></div></div>
-    </div>
+    <a href="#curriculum" data-sezione="curriculum" data-t="curriculum">curriculum</a>
     <a href="#contatti" data-sezione="contatti" data-t="contatti">contatti</a>
   </nav>
-  <div class="testata__barra" aria-hidden="true"></div>
+  <div class="testata__qui" id="qui"></div>
 </header>
 
-<!-- la pagina d'ingresso: sta al centro dello schermo; quando si sceglie una voce, logo e voci salgono nella barra in alto. -->
+<!-- l'indice che esce dal logo (solo sul computer): a sinistra le voci della pagina d'ingresso, a destra quello che c'è dentro -->
+<div class="menu" id="menu">
+  <div class="menu__dentro pagina">
+    <div class="menu__colonna-voci">
+      <nav class="menu__voci" aria-label="Sezioni" data-t-aria="sezioni">
+        <a href="#portfolio" data-voce="portfolio" data-t="portfolio">portfolio</a>
+        <a href="#about" data-voce="about" data-t="about">about</a>
+        <a href="#curriculum" data-voce="curriculum" data-t="curriculum">curriculum</a>
+        <a href="#contatti" data-voce="contatti" data-t="contatti">contatti</a>
+      </nav>
+      <div class="comandi"><button class="lingua" type="button" data-lingua-bottone aria-label="Read in English"><span class="lingua__voce" data-l="it" lang="it">it</span><span class="lingua__sep" aria-hidden="true">/</span><span class="lingua__voce" data-l="en" lang="en">en</span></button><button class="tema" type="button" data-tema-bottone aria-label="Passa alla modalità scura"><span class="tema__icona" aria-hidden="true"></span><span class="tema__testo">scuro</span></button></div>
+    </div>
+    <div class="menu__scene">
+      <div class="menu__scena menu__scena--lavori" data-scena="portfolio" id="menu-lavori"></div>
+      <div class="menu__scena menu__scena--about" data-scena="about" id="menu-about"></div>
+      <div class="menu__scena" data-scena="curriculum"><ul class="menu__cv" id="indice-cv"></ul></div>
+      <div class="menu__scena menu__scena--contatti" data-scena="contatti" id="menu-contatti"></div>
+    </div>
+  </div>
+</div>
+
+<!-- la pagina d'ingresso: sta al centro dello schermo; quando si sceglie una voce, tutto si stringe dentro il logo, nell'angolo. -->
 <aside class="lato" aria-label="Indice del sito" data-t-aria="indice">
   <div class="lato__dentro">
     <h1 class="lato__titolo"><a class="lato__firma" href="#"><svg class="logo logo--piccolo" viewBox="0 0 1200 200.36" role="img" aria-label="EVROISBE"><g class="logo__ombre" mask="url(#evro-taglio-piccolo)"><use href="#evro-l1" class="logo__ombra"/><use href="#evro-l2" class="logo__ombra"/><use href="#evro-l3" class="logo__ombra"/><use href="#evro-l4" class="logo__ombra"/><use href="#evro-l5" class="logo__ombra"/><use href="#evro-l6" class="logo__ombra"/><use href="#evro-l7" class="logo__ombra"/><use href="#evro-l8" class="logo__ombra"/></g><g class="logo__lettere"><use href="#evro-l1"/><use href="#evro-l2"/><use href="#evro-l3"/><use href="#evro-l4"/><use href="#evro-l5"/><use href="#evro-l6"/><use href="#evro-l7"/><use href="#evro-l8"/></g></svg></a></h1>
@@ -171,6 +185,6 @@
 
 <noscript><p class="errore pagina">Per vedere il sito attiva JavaScript nel browser. · To view this site, please enable JavaScript.</p></noscript>
 
-<script src="assets/app.js?v=20270102a"></script>
+<script src="assets/app.js?v=20270102b"></script>
 </body>
 </html>

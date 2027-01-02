@@ -54,7 +54,7 @@
       sezioni: "Sezioni", indice: "Indice del sito",
       portfolio: "portfolio", about: "about", curriculum: "curriculum", contatti: "contatti",
       filtra: "Filtra i lavori per categoria", tutti: "tutti",
-      ritratto: "Ritratto di {n}, a retino", parole: "luce, errore, corpo", condizione_luce: "la luce costruisce l'immagine", condizione_errore: "l'errore la altera", condizione_corpo: "il corpo le sta davanti", apriPortfolio: "Mostra tutti i lavori", apriCurriculum: "Mostra le sezioni del curriculum",
+      ritratto: "Ritratto di {n}, a retino", parole: "luce, errore, corpo", condizione_luce: "la luce costruisce l'immagine", condizione_errore: "l'errore la altera", condizione_corpo: "il corpo le sta davanti", apriIndice: "Apri l'indice", chiudiIndice: "Chiudi l'indice",
       scaricaCv: "scarica il cv (pdf)", scaricaCvBreve: "scarica il cv (pdf)",
       copia: "copia", copiato: "copiato", tornaSu: "torna su",
       immaginiLavoro: "Immagini del lavoro", chiudi: "chiudi", immPrec: "Immagine precedente", immSucc: "Immagine successiva",
@@ -82,7 +82,7 @@
       sezioni: "Sections", indice: "Site index",
       portfolio: "portfolio", about: "about", curriculum: "cv", contatti: "contact",
       filtra: "Filter works by category", tutti: "all",
-      ritratto: "Halftone portrait of {n}", parole: "light, error, body", condizione_luce: "light builds the image", condizione_errore: "error alters it", condizione_corpo: "the body stands before it", apriPortfolio: "Show all works", apriCurriculum: "Show cv sections",
+      ritratto: "Halftone portrait of {n}", parole: "light, error, body", condizione_luce: "light builds the image", condizione_errore: "error alters it", condizione_corpo: "the body stands before it", apriIndice: "Open the index", chiudiIndice: "Close the index",
       scaricaCv: "download cv (pdf)", scaricaCvBreve: "download cv (pdf)",
       copia: "copy", copiato: "copied", tornaSu: "back to top",
       immaginiLavoro: "Work images", chiudi: "close", immPrec: "Previous image", immSucc: "Next image",
@@ -359,6 +359,10 @@
         copertina: relativo(p.copertina) || immagini[0] || (libri[0] && (libri[0].copertina || libri[0].pagine[0])) || "",
         fuoco: fuocoCss(p.fuoco),
         anteprimaVideo: relativo(p.anteprima_video),
+        punti: lista(p.anteprima_punti).map(function (x) {          /* «file@x,y»: da dove comincia la crepa */
+          var m = x.split("@"), o = (m[1] || "0.5,0.5").split(",");
+          return { file: relativo(m[0]), x: parseFloat(o[0]) || 0, y: parseFloat(o[1]) || 0 };
+        }),
         anteprime: lista(p.anteprime).map(relativo),
         video: videoLista(p.video),
         immagini: immagini,
@@ -421,64 +425,153 @@
     function paginaAperta() { return radice.getAttribute("data-pagina") || ""; }
     function apriPagina(nome) { radice.setAttribute("data-pagina", nome); }
 
-    /* ---------- i menu della barra in alto (sul computer) ----------
-       Sotto «portfolio» tutti i lavori divisi per categoria, sotto «curriculum» le sue sezioni.
-       Si aprono passando sopra la voce col mouse, oppure col più. */
-    function chiudiMenu(tranne) {
-      $$(".menu").forEach(function (m) {
-        if (m === tranne) return;
-        m.classList.remove("menu--aperto");
-        $(".menu__apri", m).setAttribute("aria-expanded", "false");
-      });
+    /* ---------- l'indice dentro il logo (sul computer) ----------
+       Scelta una voce, la pagina d'ingresso si stringe nel logo, in alto a sinistra. Passandoci sopra
+       si riapre come indice: a sinistra le quattro voci, a destra quello che c'è dentro ognuna.
+       Un clic sul logo riporta all'ingresso. */
+    var menuAperto = false;
+    function chiudiMenu() {
+      if (!menuAperto) return;
+      menuAperto = false;
+      radice.classList.remove("indice-aperto");
+      var b = $(".testata__apri");
+      b.setAttribute("aria-expanded", "false");
+      b.setAttribute("aria-label", t("apriIndice"));
     }
-    function apriMenu(m) {
-      if ($(".menu__apri", m).hidden) return;
-      chiudiMenu(m);
-      m._aperto = Date.now();
-      m.classList.add("menu--aperto");
-      $(".menu__apri", m).setAttribute("aria-expanded", "true");
+    function apriMenu() {
+      if (menuAperto || !largo()) return;
+      menuAperto = true;
+      $("#menu")._da = Date.now();
+      var qui = paginaAperta() === "lavoro" ? "portfolio" : paginaAperta();
+      scena(qui || "portfolio");
+      radice.classList.remove("testata-via");
+      radice.classList.add("indice-aperto");
+      var b = $(".testata__apri");
+      b.setAttribute("aria-expanded", "true");
+      b.setAttribute("aria-label", t("chiudiIndice"));
+    }
+    function scena(nome) {
+      $$("#menu [data-voce]").forEach(function (a) { a.classList.toggle("menu__voce--scelta", a.getAttribute("data-voce") === nome); });
+      $$("#menu [data-scena]").forEach(function (s) { s.classList.toggle("menu__scena--aperta", s.getAttribute("data-scena") === nome); });
     }
     function preparaMenu() {
-      $$(".menu").forEach(function (m) {
-        var b = $(".menu__apri", m), attesa = 0, fermo = false;
-        function chiudi() { m.classList.remove("menu--aperto"); b.setAttribute("aria-expanded", "false"); }
-        m.addEventListener("pointerenter", function (e) {
-          if (e.pointerType !== "mouse" || !largo() || fermo) return;
-          clearTimeout(attesa);
-          attesa = setTimeout(function () { apriMenu(m); }, 90);
-        });
-        m.addEventListener("pointerleave", function (e) {
-          if (e.pointerType !== "mouse") return;
-          fermo = false;
-          clearTimeout(attesa);
-          attesa = setTimeout(chiudi, 240);
-        });
-        b.addEventListener("click", function () {
-          clearTimeout(attesa);
-          if (!m.classList.contains("menu--aperto")) apriMenu(m);
-          else if (Date.now() - m._aperto > 500) chiudi();
-        });
-        /* scelta una voce il menu si chiude, e non si riapre finché il mouse non esce */
-        m.addEventListener("click", function (e) {
-          if (!e.target.closest("a")) return;
-          fermo = true;
-          clearTimeout(attesa);
-          chiudi();
-        });
+      var menu = $("#menu"), marchio = $(".testata__marchio"), firma = $(".testata__firma"), apri = $(".testata__apri");
+      var attesa = 0, cambio = 0, fermo = false, tocco = "";
+      if (!menu) return;
+      function esci(e) {
+        if (e.pointerType !== "mouse") return;
+        clearTimeout(attesa);
+        attesa = setTimeout(chiudiMenu, 280);
+      }
+      marchio.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "mouse" || fermo) return;
+        clearTimeout(attesa);
+        attesa = setTimeout(apriMenu, 70);
+      });
+      marchio.addEventListener("pointerleave", function (e) { fermo = false; esci(e); });
+      menu.addEventListener("pointerenter", function () { clearTimeout(attesa); });
+      menu.addEventListener("pointerleave", esci);
+      /* col dito, sui tablet larghi, il primo tocco sul logo apre l'indice */
+      firma.addEventListener("pointerdown", function (e) { tocco = e.pointerType; });
+      firma.addEventListener("click", function (e) {
+        if (largo() && tocco === "touch" && !menuAperto) { e.preventDefault(); apriMenu(); return; }
+        fermo = true;
+        clearTimeout(attesa);
+        chiudiMenu();
+      });
+      apri.addEventListener("click", function () {
+        clearTimeout(attesa);
+        if (menuAperto) { if (Date.now() - menu._da > 500) chiudiMenu(); } else apriMenu();
+      });
+      $$("[data-voce]", menu).forEach(function (a) {
+        var nome = a.getAttribute("data-voce");
+        /* un attimo di attesa: andando in diagonale verso destra non si cambia voce per sbaglio */
+        a.addEventListener("pointerenter", function () { clearTimeout(cambio); cambio = setTimeout(function () { scena(nome); }, 90); });
+        a.addEventListener("pointerleave", function () { clearTimeout(cambio); });
+        a.addEventListener("focus", function () { scena(nome); });
+      });
+      /* scelta una voce l'indice si chiude, e non si riapre finché il mouse non esce dal logo */
+      menu.addEventListener("click", function (e) {
+        if (!e.target.closest("a")) return;
+        clearTimeout(attesa);
+        fermo = marchio.matches(":hover");
+        chiudiMenu();
       });
       document.addEventListener("keydown", function (e) {
-        if (e.key !== "Escape") return;
-        var m = $(".menu--aperto");
-        if (!m) return;
-        var dentro = m.contains(document.activeElement);
+        if (e.key !== "Escape" || !menuAperto) return;
+        var dentro = menu.contains(document.activeElement);
         chiudiMenu();
-        if (dentro) $(".menu__apri", m).focus();
+        if (dentro) apri.focus();
       });
-      document.addEventListener("click", function (e) { if (!e.target.closest(".menu")) chiudiMenu(); });
-      document.addEventListener("focusin", function (e) { if (!e.target.closest(".menu")) chiudiMenu(); });
+      function fuori(e) { if (menuAperto && !e.target.closest("#menu, .testata")) chiudiMenu(); }
+      document.addEventListener("click", fuori);
+      document.addEventListener("focusin", fuori);
+      disegnaOrlo();
+    }
+    /* il bordo dell'indice e quello del logo non sono linee: la carta finisce a punti, come il ritratto */
+    function disegnaOrlo() {
+      [["--orlo", 44], ["--orlo-corto", 28]].forEach(function (o) {
+        var g = grana(), c = document.createElement("canvas"), x = c.getContext("2d"), W = 128, H = o[1];
+        c.width = W; c.height = H;
+        var im = x.createImageData(W, H), i, k;
+        for (i = 0; i < W * H; i++) {
+          var px = (i % W) >> 1, py = Math.floor(i / W) >> 1;
+          k = (py + 0.5) / (H / 2);
+          im.data[i * 4 + 3] = g[(py & 63) * 64 + (px & 63)] > k * k * (3 - 2 * k) ? 255 : 0;
+        }
+        x.putImageData(im, 0, 0);
+        radice.style.setProperty(o[0], "url(" + c.toDataURL() + ")");
+      });
     }
 
-    /* la barra in alto segna la sezione che si sta guardando */
+    /* accanto al logo: le parti della sezione in cui si è, e nient'altro */
+    function disegnaQui() {
+      var box = $("#qui");
+      if (!box) return;
+      var pagina = paginaAperta();
+      box.textContent = "";
+      if (pagina === "portfolio" || pagina === "lavoro") {
+        CATEGORIE.forEach(function (c) { box.appendChild(filtroCategoria(c)); });
+        if (pagina === "lavoro") {
+          var p = lavoroDa(hashAttuale()), n = progetti.length, i = progetti.indexOf(p);
+          if (i >= 0 && n > 1) {
+            var prec = progetti[(i - 1 + n) % n], succ = progetti[(i + 1) % n];
+            box.appendChild(el("span", { class: "qui__passo" }, [
+              el("a", { href: "#" + prec.slug, "aria-label": t("precedente") + ": " + titoloDi(prec), text: "←" }),
+              el("span", { text: due(i + 1) + "/" + due(n) }),
+              el("a", { href: "#" + succ.slug, "aria-label": t("successivo") + ": " + titoloDi(succ), text: "→" })
+            ]));
+          }
+        }
+        segnaCategoria(categoriaAttiva);
+      } else if (pagina === "curriculum") {
+        $$(".cv__sezione").forEach(function (d, i) {
+          var nome = $("summary > span", d);
+          box.appendChild(el("a", { class: "filtro", href: "#curriculum", text: (nome ? nome.textContent : "").toLowerCase(), onclick: function (e) { e.preventDefault(); apriCv(i); } }));
+        });
+      } else if (SEZIONI.indexOf(pagina) >= 0) {
+        box.appendChild(el("span", { class: "filtro", "aria-current": "true", text: t(pagina) }));
+      }
+    }
+
+    /* scorrendo in giù quello che sta in alto se ne va, e torna appena si risale;
+       nel portfolio e nel curriculum resta, perché serve a passare da una parte all'altra */
+    function preparaTestata() {
+      var prima = window.scrollY, giu = 0;
+      window.addEventListener("scroll", function () {
+        var y = window.scrollY, d = y - prima;
+        prima = y;
+        if (!largo() || menuAperto) return;
+        giu = d > 0 ? Math.max(0, giu) + d : Math.min(0, giu) + d;
+        if (y < 90 || giu < -14 || paginaAperta() === "portfolio" || paginaAperta() === "curriculum") radice.classList.remove("testata-via");
+        else if (giu > 40) radice.classList.add("testata-via");
+      }, { passive: true });
+      document.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "mouse" && e.clientY < 60) radice.classList.remove("testata-via");
+      }, { passive: true });
+    }
+
+    /* sul telefono le voci in alto segnano la sezione che si sta guardando */
     var segnaIndice = function () {};
     function preparaIndice() {
       var voci = $$(".testata__nav a[data-sezione]");
@@ -498,28 +591,6 @@
         var s = document.getElementById(id);
         if (s) oss.observe(s);
       });
-    }
-
-    /* Il filo sotto la barra in alto dice quanto della pagina hai già visto:
-       si riempie di rosso mentre scorri. */
-    var aggiornaBarra = function () {};
-    function preparaBarra() {
-      var barre = $$(".testata__barra");
-      if (!barre.length) return;
-      var attesa = false;
-      aggiornaBarra = function () {
-        attesa = false;
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        var v = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-        barre.forEach(function (b) { b.style.setProperty("--avanzamento", v.toFixed(4)); });
-      };
-      window.addEventListener("scroll", function () {
-        if (attesa) return;
-        attesa = true;
-        requestAnimationFrame(aggiornaBarra);
-      }, { passive: true });
-      window.addEventListener("resize", function () { aggiornaBarra(); });
-      aggiornaBarra();
     }
 
     /* L'indirizzo email grande dei contatti sta sempre su una riga:
@@ -584,7 +655,7 @@
     });
     function nomeCategoria(c) { return testo(trad(c.raw, "nome")) || c.nome; }
 
-    /* l'indice delle categorie, sopra il portfolio; sul computer resta fermo sotto la barra */
+    /* l'indice delle categorie: sul telefono sopra il portfolio, sul computer accanto al logo */
     var categoriaAttiva = "";
     function segnaCategoria(id) {
       categoriaAttiva = id;
@@ -593,22 +664,23 @@
         else a.removeAttribute("aria-current");
       });
     }
+    function filtroCategoria(c) {
+      return el("a", {
+        class: "filtro", href: "#" + c.id, "data-categoria": c.id,
+        onclick: function (e) { e.preventDefault(); vaiACategoria(c.id); }
+      }, [nomeCategoria(c), el("span", { class: "filtro__n", text: String(c.lavori.length) })]);
+    }
     function disegnaIndiceCategorie() {
       var box = $("#filtri");
       if (box) {
         box.textContent = "";
         box.hidden = CATEGORIE.length < 2;
-        CATEGORIE.forEach(function (c) {
-          box.appendChild(el("a", {
-            class: "filtro", href: "#" + c.id, "data-categoria": c.id,
-            onclick: function (e) { e.preventDefault(); vaiACategoria(c.id); }
-          }, [nomeCategoria(c), el("span", { class: "filtro__n", text: String(c.lavori.length) })]));
-        });
+        CATEGORIE.forEach(function (c) { box.appendChild(filtroCategoria(c)); });
       }
       segnaCategoria(categoriaAttiva);
       disegnaMenuLavori();
     }
-    /* il menu sotto «portfolio»: una colonna per categoria, tutti i titoli e, a destra, la copertina di quello sotto il mouse */
+    /* nell'indice, accanto a «portfolio»: una colonna per categoria, tutti i titoli e, a destra, la copertina di quello sotto il mouse */
     function disegnaMenuLavori() {
       var box = $("#menu-lavori");
       if (!box) return;
@@ -630,9 +702,7 @@
       });
       var cornice = el("div", { class: "menu__cornice", "aria-hidden": "true" }, [foto]);
       box.appendChild(cornice);
-      var m = box.closest(".menu");
-      if (m && progetti.length) m.addEventListener("pointerenter", function () { if (!foto.getAttribute("src")) mostraFoto(progetti[0]); });
-      if (progetti.length && m && m.classList.contains("menu--aperto")) mostraFoto(progetti[0]);
+      if (progetti.length) mostraFoto(progetti[0]);
     }
     function vaiACategoria(id) {
       function fai() {
@@ -659,7 +729,7 @@
       if (r > 0) a.style.setProperty("--r", Math.max(0.5, Math.min(2.6, r)).toFixed(4));
       sommaFile();
     }
-    /* la somma delle proporzioni di una fila: serve a non farla diventare troppo alta */
+    /* la somma delle proporzioni di una fila: serve a non farla diventare troppo alta. Poi, sul computer, si compone */
     var attesaFile = false;
     function sommaFile() {
       if (attesaFile) return;
@@ -673,15 +743,17 @@
           });
           f.style.setProperty("--somma", somma.toFixed(4));
         });
+        disponi();
       });
     }
 
     /* ---------- anteprime che si muovono ----------
-       Al passaggio del mouse (o, sul telefono, quando l'anteprima è in vista):
-       i lavori con un'anteprima video la fanno partire, gli altri fanno
-       scorrere le loro immagini come un pieghevole. */
+       Al passaggio del mouse (o, sul telefono, quando l'anteprima è in vista) la copertina si sgrana in punti,
+       a partire da dove sta il puntatore, e sotto compare l'anteprima: un video, le altre immagini del lavoro,
+       oppure una storia fatta solo di punti. Uscendo la copertina si ricompone allo stesso modo. */
     var conMouse = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     var risparmio = !!(navigator.connection && navigator.connection.saveData);
+    var ROSSO_PX = 0xFF1B24E3;
 
     function fotogrammi(p) {
       var f = [p.copertina];
@@ -692,6 +764,87 @@
       }
       fonte.forEach(function (s) { if (s && f.indexOf(s) < 0) f.push(s); });
       return f.slice(0, 9);
+    }
+
+    /* che cosa si vede adesso nel riquadro: copertina, clip, scorre o punti */
+    function strato(a) { return a.getAttribute("data-strato") || "copertina"; }
+    function mostraStrato(a, nome) { a.setAttribute("data-strato", nome); }
+
+    /* una fotografia di quello che si vede nel riquadro in questo momento */
+    function fotografa(a, box, W, H) {
+      var d = Math.min(2, window.devicePixelRatio || 1), c = document.createElement("canvas"), x = c.getContext("2d");
+      c.width = Math.round(W * d); c.height = Math.round(H * d);
+      x.scale(d, d);
+      function metti(im, w, h, intera) {
+        if (!w || !h) return;
+        var s = intera ? Math.min(W / w, H / h) : Math.max(W / w, H / h);
+        x.drawImage(im, (W - w * s) / 2, (H - h * s) / 2, w * s, h * s);
+      }
+      var quale = strato(a), stile = getComputedStyle(box);
+      x.fillStyle = quale === "clip" ? "#000" : quale === "punti" ? getComputedStyle(radice).getPropertyValue("--carta") : stile.getPropertyValue("--velo");
+      x.fillRect(0, 0, W, H);
+      try {
+        if (quale === "clip" && a._clip) metti(a._clip, a._clip.videoWidth, a._clip.videoHeight, a._clip.classList.contains("opera__clip--intera"));
+        else if (quale === "punti" && a._punti) { x.imageSmoothingEnabled = false; x.drawImage(a._punti.tela, 0, 0, W, H); }
+        else if (quale === "scorre" && a._scorre) {
+          var R = box.getBoundingClientRect();
+          $$("img", a._scorre.lastra).forEach(function (im) {
+            var r = im.getBoundingClientRect();
+            if (im.naturalWidth) x.drawImage(im, r.left - R.left, r.top - R.top, r.width, r.height);
+          });
+        } else {
+          var im = $(".opera__img > img", a);
+          if (im && im.naturalWidth) metti(im, im.naturalWidth, im.naturalHeight, false);
+        }
+        if (a._grana && a._grana.viva) x.drawImage(a._grana.tela, 0, 0, W, H);
+      } catch (e) { /* senza fotografia il cambio è secco */ }
+      return c;
+    }
+    /* la fotografia di prima se ne va a punti, partendo da un punto del riquadro; sotto c'è già quello che viene dopo */
+    function sgrana(a, cambia, px, py) {
+      var box = $(".opera__img", a), W = box.clientWidth, H = box.clientHeight;
+      if (calma || !W || !H || document.hidden) { cambia(); return; }
+      var foto = fotografa(a, box, W, H), g = a._grana;
+      if (!g) {
+        g = a._grana = { tela: el("canvas", { class: "opera__grana", "aria-hidden": "true" }), viva: false, giro: 0 };
+        box.appendChild(g.tela);
+      }
+      cambia();
+      var mio = ++g.giro, P = 2, mw = Math.ceil(W / P), mh = Math.ceil(H / P), n = mw * mh, i, x, y;
+      var ox = (px === undefined ? 0.5 : px) * mw, oy = (py === undefined ? 0.5 : py) * mh;
+      var lontano = Math.sqrt(Math.pow(Math.max(ox, mw - ox), 2) + Math.pow(Math.max(oy, mh - oy), 2)) || 1;
+      var b = grana(), quando = new Float32Array(n);
+      for (y = 0, i = 0; y < mh; y++) for (x = 0; x < mw; x++, i++) {
+        var dx = x - ox, dy = y - oy;
+        quando[i] = Math.sqrt(dx * dx + dy * dy) / lontano * 0.6 + b[(y & 63) * 64 + (x & 63)] * 0.4;
+      }
+      var tela = g.tela, tc = tela.getContext("2d");
+      tela.width = foto.width; tela.height = foto.height;
+      tc.drawImage(foto, 0, 0);
+      var masc = document.createElement("canvas"), rossa = document.createElement("canvas");
+      masc.width = rossa.width = mw; masc.height = rossa.height = mh;
+      var mc = masc.getContext("2d"), rc = rossa.getContext("2d"), mi = mc.createImageData(mw, mh), ri = rc.createImageData(mw, mh);
+      var mp = new Uint32Array(mi.data.buffer), rp = new Uint32Array(ri.data.buffer), inizio = 0;
+      g.viva = true;
+      tela.style.display = "block";
+      (function passo(ms) {
+        if (mio !== g.giro) return;
+        if (!inizio) inizio = ms;
+        var k = Math.min(1, (ms - inizio) / 620), q = k * 1.06;
+        if (k >= 1 || !a.isConnected) { g.viva = false; tela.style.display = "none"; return; }
+        for (i = 0; i < n; i++) {
+          var r = quando[i] - q;
+          mp[i] = r > 0 ? 0xFF000000 : 0;
+          rp[i] = r > 0 && r < 0.045 ? ROSSO_PX : 0;
+        }
+        mc.putImageData(mi, 0, 0); rc.putImageData(ri, 0, 0);
+        tc.globalCompositeOperation = "copy"; tc.imageSmoothingEnabled = true;
+        tc.drawImage(foto, 0, 0);
+        tc.imageSmoothingEnabled = false;
+        tc.globalCompositeOperation = "destination-in"; tc.drawImage(masc, 0, 0, tela.width, tela.height);
+        tc.globalCompositeOperation = "source-over"; tc.drawImage(rossa, 0, 0, tela.width, tela.height);
+        requestAnimationFrame(passo);
+      })(performance.now());
     }
 
     /* proporzioni (larghezza / altezza) delle immagini già misurate */
@@ -785,6 +938,7 @@
       if (!p || a.hidden || a._attiva) return;
       a._attiva = true;
       var box = $(".opera__img", a);
+      if (p.punti.length) { storiaAPunti(a, box, p); return; }
       if (p.anteprimaVideo) {
         var v = a._clip;
         if (!v) {
@@ -794,38 +948,37 @@
           v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
           v.preload = "auto";
           if (p.fuoco) v.style.objectPosition = p.fuoco;
-          v.addEventListener("playing", function () { if (a._attiva) a.classList.add("opera--in-moto"); });
           v.addEventListener("loadedmetadata", function () {
             var rb = box.clientWidth / Math.max(1, box.clientHeight), rv = v.videoWidth / Math.max(1, v.videoHeight);
             v.classList.toggle("opera__clip--intera", Math.abs(Math.log(rv / rb)) > 0.08);
           });
+          v.addEventListener("timeupdate", function () {   /* il primo fotogramma c'è: si può scoprire */
+            if (a._attiva && strato(a) !== "clip") sgrana(a, function () { mostraStrato(a, "clip"); }, a._px, a._py);
+          });
           v.src = p.anteprimaVideo;
           box.appendChild(v);
           a._clip = v;
-        }
+        } else v.currentTime = 0;
         var pr = v.play();
         if (pr && pr.catch) pr.catch(function () {});
         return;
       }
-      pieghevole(a, box, p);
+      scorri_(a, box, p);
     }
     function ferma(a) {
       if (!a._attiva) return;
       a._attiva = false;
-      a.classList.remove("opera--in-moto");
-      if (a._clip) a._clip.pause();
       clearTimeout(a._timer);
+      if (strato(a) !== "copertina") sgrana(a, function () { mostraStrato(a, "copertina"); }, a._px, a._py);
+      if (a._clip) a._clip.pause();
     }
-    function pieghevole(a, box, p) {
+    /* le immagini del lavoro, una pagina dopo l'altra */
+    function scorri_(a, box, p) {
       var s = a._scorre;
       if (!s) {
-        var strato = el("div", { class: "opera__scorre", "aria-hidden": "true" });
-        var lastre = [el("div", { class: "opera__lastra" }), el("div", { class: "opera__lastra" })];
-        lastre.forEach(function (l) { strato.appendChild(l); });
-        var conta = el("span", { class: "opera__conta" });
-        strato.appendChild(conta);
-        box.appendChild(strato);
-        s = a._scorre = { f: fotogrammi(p), i: 0, sopra: 0, lastre: lastre, conta: conta, giro: 0 };
+        var lastra = el("div", { class: "opera__lastra" }), conta = el("span", { class: "opera__conta" });
+        box.appendChild(el("div", { class: "opera__scorre", "aria-hidden": "true" }, [lastra, conta]));
+        s = a._scorre = { f: fotogrammi(p), i: 0, lastra: lastra, conta: conta, giro: 0 };
       }
       if (s.f.length < 2) return;
       clearTimeout(a._timer);
@@ -834,37 +987,147 @@
       misuraTutte(s.f, function () {
         if (!vivo()) return;
         /* le pagine dipendono dalla forma del riquadro, che cambia con lo schermo */
-        var esito = pagineDi(s.f, box.clientWidth / Math.max(1, box.clientHeight));
-        s.pagine = esito.pagine;
-        if (s.pagine.length < 2) return;
-        function metti(lastra, j, stato) {
-          var tipo = riempi(lastra, s.pagine[j], p.fuoco, box, esito.colonna);
-          lastra.className = "opera__lastra" + tipo + (stato ? " " + stato : "");
-          return tipo;
-        }
-        /* si riparte sempre dalla copertina */
-        s.i = 0; s.sopra = 0;
-        metti(s.lastre[0], 0, "fermo");
-        s.lastre[1].className = "opera__lastra";
-        s.conta.textContent = due(1) + " / " + due(s.pagine.length);
+        var esito = pagineDi(s.f, box.clientWidth / Math.max(1, box.clientHeight)), pagine = esito.pagine, primo = true;
+        if (pagine.length < 2) return;
+        s.i = 0;
         function prossimo() {
           if (!vivo()) return;
-          var j = (s.i + 1) % s.pagine.length;
-          var nuova = s.lastre[1 - s.sopra], vecchia = s.lastre[s.sopra];
-          pronta(s.pagine[j]).then(function () {
+          var j = (s.i + 1) % pagine.length;
+          pronta(pagine[j]).then(function () {
             if (!vivo()) return;
-            var tipo = metti(nuova, j, "");
-            void nuova.offsetWidth;
-            nuova.className = "opera__lastra" + tipo + " entra";
-            vecchia.className = vecchia.className.replace(/ (fermo|entra|esce)\b/g, "") + " esce";
-            a.classList.add("opera--in-moto");
-            s.i = j; s.sopra = 1 - s.sopra;
-            s.conta.textContent = due(j + 1) + " / " + due(s.pagine.length);
-            a._timer = setTimeout(prossimo, 1600);
+            sgrana(a, function () {
+              if (pagine[j][0].copertina) { mostraStrato(a, "copertina"); return; }
+              s.lastra.className = "opera__lastra" + riempi(s.lastra, pagine[j], p.fuoco, box, esito.colonna);
+              s.conta.textContent = due(j + 1) + " / " + due(pagine.length);
+              mostraStrato(a, "scorre");
+            }, primo ? a._px : Math.random(), primo ? a._py : Math.random());
+            primo = false;
+            s.i = j;
+            a._timer = setTimeout(prossimo, 2000);
           });
         }
-        a._timer = setTimeout(prossimo, 380);
+        a._timer = setTimeout(prossimo, 120);
       });
+    }
+
+    /* ---------- una storia fatta solo di punti ----------
+       Le tavole sono disegni a retino (un file per la modalità chiara, uno per quella scura). Da un punto parte
+       una crepa: i punti si staccano, cadono, si posano in polvere; poi la polvere cresce dal basso
+       e diventa la tavola dopo. I punti rossi restano rossi: l'occhio dell'automa finisce per essere un fiore. */
+    var tavole = {};
+    function caricaTavola(file, tema, fatto) {
+      var k = file + "-" + (tema === "scuro" ? "luce" : "ombra") + ".png";
+      if (tavole[k]) { fatto(tavole[k]); return; }
+      var im = new Image();
+      im.onload = function () {
+        var w = im.naturalWidth, h = im.naturalHeight, c = document.createElement("canvas"), x = c.getContext("2d", { willReadFrequently: true });
+        c.width = w; c.height = h;
+        x.drawImage(im, 0, 0);
+        var d = x.getImageData(0, 0, w, h).data, T = { w: w, h: h, neri: [], rossi: [] }, i, j;
+        /* colonna per colonna, dall'alto in basso: così due tavole si accoppiano punto a punto senza incroci */
+        for (i = 0; i < w; i++) for (j = 0; j < h; j++) {
+          var q = (j * w + i) * 4;
+          if (d[q + 3] > 127) (d[q] > 110 && d[q + 1] < 100 ? T.rossi : T.neri).push(j * w + i);
+        }
+        tavole[k] = T;
+        fatto(T);
+      };
+      im.src = k;
+    }
+    function passaggioPunti(A, B, ox, oy) {
+      var w = A.w, h = A.h, g = grana(), n = 0, liste = [[A.neri, B.neri, 0], [A.rossi, B.rossi, 1]];
+      liste.forEach(function (l) { n += Math.max(l[0].length, l[1].length); });
+      var P = { n: n, ax: new Float32Array(n), ay: new Float32Array(n), bx: new Float32Array(n), by: new Float32Array(n), via: new Float32Array(n), cade: new Float32Array(n), vx: new Float32Array(n), px: new Float32Array(n), py: new Float32Array(n), su: new Float32Array(n), caso: new Float32Array(n), rosso: new Uint8Array(n), dura: 0 };
+      var k = 0, lontano = Math.hypot(Math.max(ox, 1 - ox) * w, Math.max(oy, 1 - oy) * h);
+      liste.forEach(function (l) {
+        var a = l[0], b = l[1], m = Math.max(a.length, b.length), i;
+        if (!a.length || !b.length) { P.n -= m; return; }
+        for (i = 0; i < m; i++, k++) {
+          var qa = a[Math.floor(i * a.length / m)], qb = b[Math.floor(i * b.length / m)];
+          var ax = qa % w, ay = (qa - ax) / w, bx = qb % w, by = (qb - bx) / w;
+          var n1 = g[(i * 7 + ax) & 4095], n2 = g[(i * 13 + ay * 5 + 901) & 4095], n3 = g[(i * 29 + 377) & 4095];
+          P.ax[k] = ax; P.ay[k] = ay; P.bx[k] = bx; P.by[k] = by; P.rosso[k] = l[2]; P.caso[k] = n3;
+          P.via[k] = Math.hypot(ax - ox * w, ay - oy * h) / lontano * 0.95 + n1 * 0.22;
+          P.py[k] = h - 1 - n2 * n2 * h * (0.07 + 0.03 * Math.sin(ax * 0.021) + 0.025 * Math.sin(ax * 0.057 + 1));
+          P.cade[k] = Math.sqrt(Math.max(0, 2 * (P.py[k] - ay)) / 1500) + 0.02;
+          P.vx[k] = (n1 - 0.5) * 70 + (ax - ox * w) * 0.16;
+          P.px[k] = ax + P.vx[k] * P.cade[k];
+          /* cresce dal basso, a ciuffi: ogni colonnina col suo passo; prima però deve essere caduto */
+          P.su[k] = Math.max(0.95 + (1 - by / h) * 0.7 + g[((bx >> 3) * 17 + 50) & 4095] * 0.4 + n2 * 0.15, P.via[k] + P.cade[k] + 0.05);
+          if (P.su[k] > P.dura) P.dura = P.su[k];
+        }
+      });
+      P.dura += 0.8;
+      return P;
+    }
+    function storiaAPunti(a, box, p) {
+      var s = a._punti, tema = temaAttuale();
+      if (!s) {
+        s = a._punti = { tela: el("canvas", { class: "opera__punti", "aria-hidden": "true" }), piccola: document.createElement("canvas"), giro: 0, mano: null };
+        box.appendChild(s.tela);
+        a.addEventListener("pointermove", function (e) {
+          var R = box.getBoundingClientRect();
+          s.mano = e.pointerType === "mouse" && e.clientY < R.bottom ? [(e.clientX - R.left) / R.width, (e.clientY - R.top) / R.height] : null;
+        });
+        a.addEventListener("pointerleave", function () { s.mano = null; });
+      }
+      var mio = ++s.giro, T = [], mancano = p.punti.length;
+      p.punti.forEach(function (x, i) { caricaTavola(x.file, tema, function (q) { T[i] = q; if (--mancano === 0) parti(); }); });
+      function parti() {
+        if (!a._attiva || mio !== s.giro) return;
+        var w = T[0].w, h = T[0].h, pc = s.piccola.getContext("2d"), tc = s.tela.getContext("2d"), N = T.length;
+        s.piccola.width = w; s.piccola.height = h;
+        var im = pc.createImageData(w, h), px = new Uint32Array(im.data.buffer), nero = tema === "scuro" ? 0xFFE9EBEB : 0xFF000000;
+        var passi = [], i = 0, da = 0, spinta = 0, mx = 0, my = 0, PAUSA = [0.75, 1.1, 1.9];
+        function disegna(tt) {
+          var P = passi[i] || (passi[i] = passaggioPunti(T[i], T[(i + 1) % N], p.punti[i].x, p.punti[i].y));
+          px.fill(0);
+          spinta += ((s.mano && conMouse ? 1 : 0) - spinta) * 0.12;
+          if (s.mano) { mx = s.mano[0] * w; my = s.mano[1] * h; }
+          var R = 46, forte = spinta * Math.max(0, Math.min(1, Math.min(mx, w - mx, my, h - my) / 30)), k, n = P.n;
+          for (k = 0; k < n; k++) {
+            var x, y, c = P.rosso[k], tau = tt - P.via[k];
+            if (tau <= 0) { x = P.ax[k]; y = P.ay[k]; }
+            else if (tt < P.su[k]) {
+              if (tau < P.cade[k]) {
+                x = P.ax[k] + P.vx[k] * tau; y = P.ay[k] + 750 * tau * tau;
+                if (tau < 0.16 && P.caso[k] < 0.4) c = 1;
+              } else { x = P.px[k]; y = P.py[k]; }
+            } else {
+              var e = Math.min(1, (tt - P.su[k]) / 0.8), q = 1 - (1 - e) * (1 - e) * (1 - e), z = q * q;
+              x = P.px[k] + (P.bx[k] - P.px[k]) * z + Math.sin(e * 5 + P.caso[k] * 6) * 7 * (1 - q); y = P.py[k] + (P.by[k] - P.py[k]) * q;
+            }
+            if (forte > 0.02) {
+              var dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy;
+              if (d2 < R * R && d2 > 0) {
+                var d = Math.sqrt(d2), f = (1 - d / R) * forte * (10 + 34 * P.caso[k]);
+                x += dx / d * f; y += dy / d * f;
+                if (f > 15) c = 1;
+              }
+            }
+            x = (x + 0.5) | 0; y = (y + 0.5) | 0;
+            if (x >= 0 && x < w && y >= 0 && y < h) px[y * w + x] = c ? ROSSO_PX : nero;
+          }
+          pc.putImageData(im, 0, 0);
+          var sc = Math.max(1, Math.min(3, Math.round(box.clientWidth * (window.devicePixelRatio || 1) / w)));
+          if (s.tela.width !== w * sc) { s.tela.width = w * sc; s.tela.height = h * sc; }
+          tc.imageSmoothingEnabled = false;
+          tc.clearRect(0, 0, s.tela.width, s.tela.height);
+          tc.drawImage(s.piccola, 0, 0, s.tela.width, s.tela.height);
+        }
+        disegna(0);
+        sgrana(a, function () { mostraStrato(a, "punti"); }, a._px, a._py);
+        (function passo(ms) {
+          if (mio !== s.giro || !a.isConnected) return;
+          if (!a._attiva && !(a._grana && a._grana.viva)) return;
+          requestAnimationFrame(passo);
+          if (!a._attiva) return;
+          if (!da) da = ms;
+          var tt = (ms - da) / 1000 - PAUSA[Math.min(i, PAUSA.length - 1)];
+          if (tt > passi[i].dura) { i = (i + 1) % N; da = ms; tt = 0; }
+          disegna(Math.max(0, tt));
+        })(performance.now());
+      }
     }
     /* Senza nessuno sopra le anteprime non restano ferme:
        - sul computer si anima da sola un'anteprima alla volta, a turno fra quelle in vista;
@@ -874,7 +1137,7 @@
       if (calma) return;
       var carte = $$(".opera").filter(function (a) {
         var p = a._p;
-        return p && (p.anteprimaVideo || fotogrammi(p).length > 1);
+        return p && (p.punti.length || p.anteprimaVideo || fotogrammi(p).length > 1);
       });
       if (!carte.length) return;
       var sotto = null;                       /* il lavoro sotto il mouse */
@@ -900,6 +1163,7 @@
         var a = dopo.length ? dopo[0] : lista[0];
         giro.ultimo = carte.indexOf(a);
         giro.attuale = a;
+        a._px = Math.random(); a._py = Math.random();
         muovi(a);
         giro.timer = setTimeout(function fine() {
           /* un'anteprima video più lunga finisce il suo giro */
@@ -907,8 +1171,8 @@
           if (resta > 0.4 && resta < 5 && v.duration > 5.3 && v.currentTime > 1) { giro.timer = setTimeout(fine, resta * 1000 - 150); return; }
           if (giro.attuale && giro.attuale !== sotto) ferma(giro.attuale);
           giro.attuale = null;
-          giro.timer = setTimeout(passoGiro, 700);
-        }, a._p.anteprimaVideo ? 5200 : 3700);
+          giro.timer = setTimeout(passoGiro, 900);
+        }, a._p.punti.length ? 9500 : a._p.anteprimaVideo ? 5200 : 6300);
       }
       function alCentro() {
         var meta = window.innerHeight / 2, scelta = null, d = Infinity;
@@ -923,8 +1187,14 @@
       }
 
       carte.forEach(function (a) {
-        a.addEventListener("mouseenter", function () { sotto = a; fermaGiro(); muovi(a); });
-        a.addEventListener("mouseleave", function () {
+        function dove(e) {
+          var R = $(".opera__img", a).getBoundingClientRect();
+          a._px = Math.max(0, Math.min(1, (e.clientX - R.left) / (R.width || 1)));
+          a._py = Math.max(0, Math.min(1, (e.clientY - R.top) / (R.height || 1)));
+        }
+        a.addEventListener("mouseenter", function (e) { dove(e); sotto = a; fermaGiro(); muovi(a); });
+        a.addEventListener("mouseleave", function (e) {
+          dove(e);
           if (sotto === a) sotto = null;
           ferma(a);
           if (conMouse) riprendiGiro(1600);
@@ -964,6 +1234,119 @@
       }
     }
 
+    /* ---------- la composizione di ogni categoria (sul computer) ----------
+       Tutti i lavori di una categoria insieme nello schermo, interi e mai tagliati: fra le disposizioni possibili
+       (a righe, oppure uno grande a sinistra e gli altri a righe accanto) si sceglie quella che usa meglio lo spazio. */
+    function righePossibili(n, max) {
+      if (!n) return [[]];
+      var out = [];
+      for (var k = 1; k <= Math.min(n, max); k++) righePossibili(n - k, max).forEach(function (r) { out.push([k].concat(r)); });
+      return out;
+    }
+    /* altezza di un blocco di righe largo w: a * w + b */
+    function bloccoRighe(pezzi, righe, g, gr) {
+      var a = 0, b = (righe.length - 1) * gr, i = 0, R = [];
+      righe.forEach(function (m) {
+        var q = pezzi.slice(i, i + m), s = 0, c = 0;
+        i += m;
+        q.forEach(function (x) { s += x.r; c = Math.max(c, x.c); });
+        a += 1 / s; b += c - (m - 1) * g / s;
+        R.push({ q: q, s: s, c: c, m: m });
+      });
+      return { a: a, b: b, R: R };
+    }
+    function posaRighe(B, x0, w, g, gr, out) {
+      var y = 0;
+      B.R.forEach(function (r) {
+        var h = (w - (r.m - 1) * g) / r.s, x = x0;
+        r.q.forEach(function (p) { out.push({ p: p, x: x, y: y, w: h * p.r, h: h }); x += h * p.r + g; });
+        y += h + r.c + gr;
+      });
+      return y - gr;
+    }
+    function componi(pezzi, W, H, g, gr) {
+      var n = pezzi.length, migliore = null;
+      function prova(pos, w, alto) {
+        if (pos.some(function (q) { return !(q.w > 0) || !(q.h > 0); })) return;
+        var area = 0, stretto = Infinity, largo1 = 0, piccola = Infinity, grande = 0;
+        pos.forEach(function (q) { var k = q.w * q.h; area += k; piccola = Math.min(piccola, k); grande = Math.max(grande, k); stretto = Math.min(stretto, q.w); largo1 = Math.max(largo1, q.w); });
+        var voto = area * Math.pow(Math.min(1, w / W), 0.6);
+        if (stretto < 190) voto *= Math.pow(stretto / 190, 3);
+        if (n > 1 && largo1 > W * 0.68) voto *= 0.8;
+        if (grande > piccola * 5) voto *= Math.pow(piccola * 5 / grande, 0.35);      /* niente giganti accanto ai francobolli */
+        if (alto > H + 1) voto *= Math.pow(H / alto, 3);
+        if (!migliore || voto > migliore.voto) migliore = { voto: voto, pos: pos, alto: alto, w: w };
+      }
+      if (n > 9) {                                         /* tanti lavori: righe da tre, e si scorre */
+        var tre = [], k = n;
+        while (k > 0) { tre.push(Math.min(3, k)); k -= 3; }
+        var T = bloccoRighe(pezzi, tre, g, gr), pt = [], at = posaRighe(T, 0, W, g, gr, pt);
+        return { pos: pt, alto: at, w: W };
+      }
+      righePossibili(n, 4).forEach(function (righe) {
+        var B = bloccoRighe(pezzi, righe, g, gr), w = Math.min(W, (H - B.b) / B.a), pos = [];
+        if (w < 240) w = W;
+        prova(pos, w, posaRighe(B, 0, w, g, gr, pos));
+      });
+      if (n >= 3) righePossibili(n - 1, 2).forEach(function (righe) {
+        var uno = pezzi[0], B = bloccoRighe(pezzi.slice(1), righe, g, gr);
+        /* il grande e il blocco accanto finiscono alla stessa altezza */
+        var w2 = ((W - g) / uno.r + uno.c - B.b) / (B.a + 1 / uno.r), alto = B.a * w2 + B.b, w1;
+        if (alto > H) { alto = H; w2 = (H - B.b) / B.a; }
+        w1 = (alto - uno.c) * uno.r;
+        if (w1 < 200 || w2 < 160) return;
+        var pos = [{ p: uno, x: 0, y: 0, w: w1, h: w1 / uno.r }];
+        posaRighe(B, w1 + g, w2, g, gr, pos);
+        prova(pos, w1 + g + w2, alto);
+      });
+      return migliore;
+    }
+    function disponi() {
+      $$(".categoria__lavori").forEach(function (box) {
+        var carte = $$(".opera", box);
+        if (!largo()) {
+          if (box._composta) { box._composta = false; box.style.height = ""; carte.forEach(function (a) { a.style.left = a.style.top = a.style.width = ""; a.classList.remove("opera--breve"); }); }
+          return;
+        }
+        var W = box.clientWidth, H = Math.max(420, Math.min(window.innerHeight - 76 - 40, W * 0.72));
+        if (!W || !carte.length) return;
+        box._composta = true;
+        var g = Math.round(Math.max(18, Math.min(34, W * 0.022))), E;
+        /* le didascalie cambiano altezza con la larghezza: si misura e si ricompone, finché ci stanno tutte */
+        var alte = carte.map(function () { return 70; });
+        for (var giro = 0; giro < 9; giro++) {
+          var pezzi = carte.map(function (a, i) { return { a: a, r: parseFloat(a.style.getPropertyValue("--r")) || 4 / 3, c: alte[i] }; });
+          E = componi(pezzi, W, H, g, Math.round(g * 1.05));
+          E.pos.forEach(function (q) {
+            var s = q.p.a.style;
+            s.left = q.x.toFixed(1) + "px"; s.top = q.y.toFixed(1) + "px"; s.width = q.w.toFixed(1) + "px";
+            if (giro < 3) q.p.a.classList.toggle("opera--breve", q.w < 300);
+          });
+          var vere = carte.map(function (a) { return $(".opera__testo", a).offsetHeight + 9; });
+          if (giro > 2 && vere.every(function (v, i) { return v <= alte[i]; })) break;
+          alte = vere.map(function (v, i) { return giro > 3 ? Math.max(v, alte[i]) : v; });
+        }
+        box.style.height = Math.ceil(E.pos.reduce(function (m, q) { return Math.max(m, q.y + q.p.a.offsetHeight); }, 0)) + "px";
+      });
+    }
+
+    /* una freccia fatta di punti, che scende a ondate */
+    function frecciaPunti() {
+      var F = ["...#...", "...#...", "...#...", "...#...", "#..#..#", ".#.#.#.", "..###..", "...#..."], NS = "http://www.w3.org/2000/svg";
+      var s = document.createElementNS(NS, "svg");
+      s.setAttribute("viewBox", "0 0 35 40"); s.setAttribute("class", "freccia"); s.setAttribute("aria-hidden", "true");
+      F.forEach(function (r, y) {
+        r.split("").forEach(function (q, x) {
+          if (q !== "#") return;
+          var c = document.createElementNS(NS, "circle");
+          c.setAttribute("cx", x * 5 + 2.5); c.setAttribute("cy", y * 5 + 2.5); c.setAttribute("r", 1.9);
+          c.style.animationDelay = (y * 0.09 - 2) + "s";
+          s.appendChild(c);
+        });
+      });
+      return s;
+    }
+
     function carta(p, numero, prima) {
       var img = p.copertina ? seManca(el("img", { src: p.copertina, alt: "", decoding: "async" })) : null;
       var breve = testo(trad(p.raw, "breve"));
@@ -997,8 +1380,8 @@
         return;
       }
       var n = 0;
-      CATEGORIE.forEach(function (c) {
-        var descr = testo(trad(c.raw, "descrizione"));
+      CATEGORIE.forEach(function (c, k) {
+        var descr = testo(trad(c.raw, "descrizione")), prossima = CATEGORIE[k + 1];
         var box = el("div", { class: "categoria__lavori" });
         /* con un numero dispari di lavori il primo esce grande, con il testo accanto; gli altri vanno a coppie */
         var primo = c.lavori.length % 2 === 1;
@@ -1013,8 +1396,16 @@
         g.appendChild(el("section", { class: "categoria", id: c.id, "aria-labelledby": c.id + "-t" }, [
           el("header", { class: "categoria__testa" }, [
             el("h3", { class: "categoria__nome", id: c.id + "-t", text: nomeCategoria(c) }),
-            el("span", { class: "categoria__conta", text: due(c.lavori.length) }),
-            descr ? el("p", { class: "categoria__testo", text: descr }) : null
+            el("span", { class: "categoria__conta", text: due(k + 1) + "/" + due(CATEGORIE.length) }),
+            descr ? el("p", { class: "categoria__testo", text: descr }) : null,
+            el("a", {
+              class: "categoria__avanti", href: prossima ? "#" + prossima.id : "#contatti",
+              onclick: function (e) {
+                e.preventDefault();
+                if (prossima) vaiACategoria(prossima.id);
+                else $("#contatti").scrollIntoView({ behavior: calma ? "auto" : "smooth", block: "end" });
+              }
+            }, [frecciaPunti(), el("span", { text: prossima ? nomeCategoria(prossima) : t("contatti") })])
           ]),
           box
         ]));
@@ -1033,15 +1424,17 @@
         metti(".opera__tecnica", datoDi(p, "tecnica"));
         metti(".opera__vai", t("vediProgetto"));
       });
-      CATEGORIE.forEach(function (c) {
+      CATEGORIE.forEach(function (c, k) {
         var sez = document.getElementById(c.id);
         if (!sez) return;
+        $(".categoria__avanti span", sez).textContent = CATEGORIE[k + 1] ? nomeCategoria(CATEGORIE[k + 1]) : t("contatti");
         var x = $(".categoria__nome", sez);
         if (x) x.textContent = nomeCategoria(c);
         x = $(".categoria__testo", sez);
         if (x) x.textContent = testo(trad(c.raw, "descrizione"));
       });
       disegnaIndiceCategorie();
+      disponi();
     }
 
     /* ---------- about ---------- */
@@ -1054,6 +1447,7 @@
        Sono tre e restano tre: non dipendono da quanti lavori ci sono nel portfolio. */
     var CONDIZIONI = ["luce", "errore", "corpo"], CAVI = 4;
     var RW = 520, RH = 594;            /* il ritratto, in punti di retino */
+    var RM = 110, GW = RW + RM, GH = RH + 2 * RM;   /* la tela è più grande del ritratto: i punti che volano via non trovano un bordo */
     var reteCavi = null, ritratti = {}, blu = null;
     function grana() {                 /* una trama di soglie senza disegno visibile (rumore blu, 64 × 64) */
       if (!blu) {
@@ -1072,7 +1466,12 @@
         x.drawImage(im, 0, 0, RW, RH);
         try {
           var d = x.getImageData(0, 0, RW, RH).data, b = new Uint8Array(RW * RH);
-          for (var i = 0; i < b.length; i++) b[i] = d[i * 4 + 3] > 127 ? 1 : 0;
+          /* in alto la fotografia è tagliata: lì il ritratto finisce a punti, non con una riga */
+          var g = grana();
+          for (var i = 0; i < b.length; i++) {
+            var y = (i / RW) | 0, x1 = i % RW;
+            b[i] = d[i * 4 + 3] > 127 && (y > 22 || g[(y & 63) * 64 + (x1 & 63)] < (y + 0.5) / 22) ? 1 : 0;
+          }
           ritratti[quale] = b; fatto(b);
         } catch (e) { /* resta il ritratto fermo, disegnato dal foglio di stile */ }
       };
@@ -1246,9 +1645,9 @@
       };
 
       /* ---------- il ritratto vivo ---------- */
-      var tela = document.createElement("canvas"), piccola = document.createElement("canvas"), pc = piccola.getContext("2d");
-      piccola.width = RW; piccola.height = RH;
-      var im = pc.createImageData(RW, RH), px = new Uint32Array(im.data.buffer), ROSSO = 0xFF1B24E3, inchiostro = 0, punti = null, tema = "";
+      var tela = el("canvas", { class: "rete__tela" }), piccola = document.createElement("canvas"), pc = piccola.getContext("2d");
+      piccola.width = GW; piccola.height = GH;
+      var im = pc.createImageData(GW, GH), px = new Uint32Array(im.data.buffer), ROSSO = 0xFF1B24E3, inchiostro = 0, punti = null, tema = "";
       var peso = [0, 0, 0], sporco = true, mano = { x: 0, y: 0, forza: 0, dentro: false }, riga = new Int16Array(RH);
       figura.addEventListener("pointermove", function (e) {
         var R = figura.getBoundingClientRect(), x = (e.clientX - R.left) / R.width * RW, y = (e.clientY - R.top) / R.height * RH;
@@ -1268,14 +1667,14 @@
         /* i punti vicini al corpo se ne vanno, e tornano quando si ferma; restituisce quelli da non ridisegnare */
         var g = grana(), x0 = Math.max(0, Math.floor(cx - raggio)), x1 = Math.min(RW - 1, Math.ceil(cx + raggio)), y0 = Math.max(0, Math.floor(cy - raggio)), y1 = Math.min(RH - 1, Math.ceil(cy + raggio));
         for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
-          var i = y * RW + x;
-          if (!px[i] || nascosti[i]) continue;
+          var i = y * RW + x, j = (y + RM) * GW + x;
+          if (!px[j] || nascosti[i]) continue;
           var dx = x - cx, dy = y - cy, d = Math.sqrt(dx * dx + dy * dy);
           if (d >= raggio) continue;
           var k = 1 - d / raggio, f = forza * Math.min(1, k * 1.9) * 92, a = g[(y & 63) * 64 + (x & 63)], b = g[((y + 29) & 63) * 64 + ((x + 17) & 63)], c = g[((y + 11) & 63) * 64 + ((x + 41) & 63)];
           if (f < 1) continue;
           nascosti[i] = 1;
-          volo.push(x + (dx / (d || 1) * 0.55 + (a - 0.5) * 1.9) * f * c * 1.7 + Math.sin(ora * 3 + a * 9) * f * 0.06, y + (dy / (d || 1) * 0.55 + (b - 0.5) * 1.9) * f * c * 1.7 - f * 0.15, px[i], f * c > 7 ? 1 : 0);
+          volo.push(x + (dx / (d || 1) * 0.55 + (a - 0.5) * 1.9) * f * c * 1.7 + Math.sin(ora * 3 + a * 9) * f * 0.06, y + (dy / (d || 1) * 0.55 + (b - 0.5) * 1.9) * f * c * 1.7 - f * 0.15, px[j], f * c > 7 ? 1 : 0);
         }
       }
       var volo = [], nascosti = new Uint8Array(RW * RH);
@@ -1301,7 +1700,9 @@
           }
           riga[y] = s;
         }
-        for (y = 0, i = 0; y < RH; y++) {
+        px.fill(0);
+        for (y = 0; y < RH; y++) {
+          i = (y + RM) * GW;
           var sp = riga[y], tinta = Math.abs(sp) > 14 ? ROSSO : inchiostro;
           for (x = 0; x < RW; x++, i++) {
             var sx = x - sp, on = sx >= 0 && sx < RW ? punti[y * RW + sx] : 0;
@@ -1317,15 +1718,15 @@
             dissolvi(ora, bx, by, 150, peso[2], nascosti);
           }
           if (mano.forza > 0.012) dissolvi(ora, mano.x, mano.y, 120, mano.forza, nascosti);
-          for (i = 0; i < nascosti.length; i++) if (nascosti[i]) px[i] = 0;
+          for (i = 0; i < nascosti.length; i++) if (nascosti[i]) px[(((i / RW) | 0) + RM) * GW + i % RW] = 0;
           for (i = 0; i < volo.length; i += 4) {
-            x = Math.round(volo[i]); y = Math.round(volo[i + 1]);
-            if (x >= 0 && x < RW && y >= 0 && y < RH) px[y * RW + x] = volo[i + 3] ? ROSSO : volo[i + 2];
+            x = Math.round(volo[i]); y = Math.round(volo[i + 1]) + RM;
+            if (x >= 0 && x < GW && y >= 0 && y < GH) px[y * GW + x] = volo[i + 3] ? ROSSO : volo[i + 2];
           }
         }
         pc.putImageData(im, 0, 0);
         var sc = Math.max(1, Math.min(3, Math.ceil(figura.clientWidth * (window.devicePixelRatio || 1) / RW)));
-        if (tela.width !== RW * sc) { tela.width = RW * sc; tela.height = RH * sc; }
+        if (tela.width !== GW * sc) { tela.width = GW * sc; tela.height = GH * sc; }
         var tc = tela.getContext("2d"); tc.imageSmoothingEnabled = false;
         tc.clearRect(0, 0, tela.width, tela.height); tc.drawImage(piccola, 0, 0, tela.width, tela.height);
         if (!tela.parentNode) { figura.appendChild(tela); figura.classList.add("rete__figura--viva"); }
@@ -1381,6 +1782,8 @@
       var righe = lista(trad(D, "about"));
       righe.forEach(function (x) { box.appendChild(el("p", { text: x.replace(/R-esistenze/g, "R\u2060-\u2060esistenze") })); });
       $("#about").hidden = !rete && !c && !foto && !righe.length;
+      var m = $("#menu-about");
+      if (m) { m.textContent = ""; if (righe.length) m.appendChild(el("p", { text: righe[0] })); if (righe[1]) m.appendChild(el("p", { text: (righe[1].match(/^[\s\S]*?[.:](?=\s|$)/) || [righe[1]])[0].replace(/:$/, ".") })); }
     }
 
     /* ---------- curriculum ---------- */
@@ -1421,7 +1824,7 @@
       else link.hidden = true;
       disegnaIndiceCv();
     }
-    /* il menu sotto «curriculum»: le sue sezioni e il pdf */
+    /* nell'indice, accanto a «curriculum»: le sue sezioni e il pdf */
     function disegnaIndiceCv() {
       var ul = $("#indice-cv");
       if (!ul) return;
@@ -1437,8 +1840,6 @@
       if (link && !link.hidden) {
         ul.appendChild(el("li", null, [el("a", { class: "menu__pdf", href: link.getAttribute("href"), target: "_blank", rel: "noopener", text: t("scaricaCvBreve") })]));
       }
-      var apri = $('.menu[data-menu="curriculum"] .menu__apri');
-      if (apri) apri.hidden = !ul.children.length;
     }
     /* apre una sezione del curriculum e ci porta */
     function apriCv(i) {
@@ -1479,6 +1880,13 @@
       if (latoEmail) {
         latoEmail.hidden = !email;
         if (email) { latoEmail.textContent = email; latoEmail.setAttribute("href", "mailto:" + email); }
+      }
+
+      var mc = $("#menu-contatti");
+      if (mc) {
+        mc.textContent = "";
+        if (email) mc.appendChild(el("a", { class: "menu__email", href: "mailto:" + email, text: email }));
+        if ($("#social").children.length) mc.appendChild($("#social").cloneNode(true)).removeAttribute("id");
       }
 
       /* la mailing list: compare quando nel pannello c'è il nome dell'account Buttondown */
@@ -2069,7 +2477,7 @@
 
     /* ---------- navigazione: pagina d'ingresso, sezioni e lavori ----------
        Senza nulla dopo # nell'indirizzo si vede la pagina d'ingresso: logo, voci, contatti.
-       Scegliendo una voce logo e voci salgono nella barra in alto e compare la sezione scelta;
+       Scegliendo una voce tutto si stringe dentro il logo e compare la sezione scelta;
        il logo riporta all'ingresso. */
     var vista = "home", posizioneHome = 0, dopoPercorso = null;
 
@@ -2094,6 +2502,18 @@
         f();
       }
     }
+    /* i pezzi della pagina d'ingresso si stringono nel punto dove sta il logo (e tornando ne escono):
+       al foglio di stile serve sapere dove sta quel punto rispetto a ognuno */
+    function versoIlLogo() {
+      var m = parseFloat(getComputedStyle($(".lato")).paddingLeft) || 0;
+      var x = m + Math.max(0, (window.innerWidth - 1680) / 2) + 70, y = 38;
+      [["nome", ".lato__nome"], ["ruolo", ".lato__ruolo"], ["indice", ".lato__nav"], ["piede", ".lato__piede"]].forEach(function (c) {
+        var n = $(c[1]), q = n && n.getBoundingClientRect();
+        if (!q) return;
+        radice.style.setProperty("--x-" + c[0], (x - q.left).toFixed(1) + "px");
+        radice.style.setProperty("--y-" + c[0], (y - q.top).toFixed(1) + "px");
+      });
+    }
     function passaggio(fai, entrando) {
       if (calma) { fai(); finePassaggio(); return; }
       if (!document.startViewTransition) {
@@ -2107,7 +2527,8 @@
       }
       radice.classList.add("passaggio");
       try {
-        var vt = document.startViewTransition(fai);
+        if (entrando) versoIlLogo();
+        var vt = document.startViewTransition(function () { fai(); if (!entrando) versoIlLogo(); });
         vt.finished.then(finePassaggio, finePassaggio);
       } catch (e) {
         fai();
@@ -2181,12 +2602,13 @@
         $("#lavoro").hidden = false;
         vista = "lavoro";
         apriPagina("lavoro");
+        radice.classList.remove("testata-via");
         CATEGORIE.forEach(function (c) { if (c.chiave === p.chiave) segnaCategoria(c.id); });
         segnaIndice("portfolio");
         adattaTitolo();
         adattaEmail();
         vai(0);
-        requestAnimationFrame(function () { aggiornaBarra(); });
+        disegnaQui();
         return;
       }
 
@@ -2199,6 +2621,9 @@
       var bersaglio = document.getElementById(h);
       var sezione = SEZIONI.indexOf(h) >= 0 ? h : "portfolio";
       apriPagina(sezione);
+      radice.classList.remove("testata-via");
+      disegnaQui();
+      disponi();
       if (daIngresso || daLavoro || largo()) segnaIndice(sezione);
       adattaEmail();
       if (ripristina && daLavoro && posizioneHome > 0) vai(posizioneHome);
@@ -2214,7 +2639,6 @@
         else vai(posizioneHome);
       }
       ripristina = false;
-      requestAnimationFrame(function () { aggiornaBarra(); });
       if (dopoPercorso) {
         var f = dopoPercorso;
         dopoPercorso = null;
@@ -2236,6 +2660,7 @@
         document.title = TITOLO_BASE;
       }
       adattaEmail();
+      disegnaQui();
     };
 
     /* ---------- avvio ---------- */
@@ -2251,7 +2676,7 @@
       preparaMenu();
       preparaIndice();
       preparaCategorie();
-      preparaBarra();
+      preparaTestata();
       adattaEmail();
       window.addEventListener("hashchange", percorso);
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -2262,11 +2687,13 @@
         if (SEZIONI.indexOf(h) >= 0) segnaIndice(h);
       }
 
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { adattaTitolo(); adattaEmail(); controllaColonna(); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { adattaTitolo(); adattaEmail(); controllaColonna(); disponi(); });
       window.addEventListener("resize", function () {
         adattaTitolo();
         adattaEmail();
         controllaColonna();
+        if (!largo()) chiudiMenu();
+        disponi();
       });
 
       $$(".testata__firma, .lato__firma").forEach(function (a) { a.addEventListener("click", function () { posizioneHome = 0; }); });
