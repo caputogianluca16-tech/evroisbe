@@ -108,7 +108,7 @@
       "categoria": "creative coding",
       "breve": "Un video montato da un programma in Python: un corpo resta trattenuto nei ritardi della propria immagine digitale.",
       "copertina": "/immagini/latency/copertina-oggetto.webp",
-      "anteprima_video": "/video/anteprime/latency.mp4",
+      "anteprima_video": "/video/anteprime/latency-oggetto.mp4",
       "video": [
         {
           "file": "/video/latency.mp4",
@@ -169,7 +169,8 @@
       },
       "tecnica": "Marchio vettoriale, manuale d'uso in A4 orizzontale (21 pagine), stampa a un colore",
       "crediti": "Progetto personale",
-      "nascosto": false
+      "nascosto": false,
+      "anteprima_video": "/video/anteprime/evroisbe-oggetto.mp4"
     },
     {
       "titolo": "Genealogie dell'instabilità",
@@ -219,7 +220,8 @@
       ],
       "tecnica": "InDesign, due volumi in A5 (328 e 96 pagine)",
       "crediti": "Tesi di laurea magistrale in Nuove Tecnologie dell'Arte, relatore prof. Andrea Balzola",
-      "nascosto": false
+      "nascosto": false,
+      "anteprima_video": "/video/anteprime/genealogie-oggetto.mp4"
     },
     {
       "titolo": "Infrangere il cemento",
@@ -276,7 +278,8 @@
         "/immagini/infrangere-il-cemento/4.jpg",
         "/immagini/infrangere-il-cemento/6.jpg",
         "/immagini/infrangere-il-cemento/8.jpg"
-      ]
+      ],
+      "anteprima_video": "/video/anteprime/infrangere-oggetto.mp4"
     },
     {
       "titolo": "Franco Bassi",
@@ -314,7 +317,8 @@
           "cartella": "/libri/franco-bassi/",
           "quante": 19
         }
-      ]
+      ],
+      "anteprima_video": "/video/anteprime/bassi-oggetto.mp4"
     },
     {
       "titolo": "We Matter",
@@ -354,7 +358,8 @@
           "cartella": "/libri/we-matter/",
           "quante": 22
         }
-      ]
+      ],
+      "anteprima_video": "/video/anteprime/wematter-oggetto.mp4"
     },
     {
       "titolo": "Noia, Paura, Pelle",
@@ -362,7 +367,7 @@
       "categoria": "motion",
       "breve": "Tre studi sulla durata: un interno, un parco e un corpo, ridotti ciascuno a una sola immagine che non si spiega.",
       "copertina": "/immagini/noia-paura-pelle/copertina-oggetto.webp",
-      "anteprima_video": "/video/anteprime/noia-paura-pelle.mp4",
+      "anteprima_video": "/video/anteprime/trittico-oggetto.mp4",
       "video": [
         {
           "file": "/video/noia.mp4",
@@ -472,7 +477,8 @@
       "crediti": "Docente prof. Umberto Agnello",
       "nascosto": false,
       "presentazione": "sequenza",
-      "didascalie": "Collage 1\nCollage 2\nCollage 3\nCollage 4\nCollage 5\nCollage 6\nI sei collage in un'unica immagine continua"
+      "didascalie": "Collage 1\nCollage 2\nCollage 3\nCollage 4\nCollage 5\nCollage 6\nI sei collage in un'unica immagine continua",
+      "anteprima_video": "/video/anteprime/legami-oggetto.mp4"
     },
     {
       "titolo": "László Moholy-Nagy: dare forma alla luce",
@@ -500,7 +506,8 @@
       "crediti": "Tesi di laurea triennale in Nuove Tecnologie dell'Arte, Accademia di Belle Arti di Bari, relatore prof. Maurizio Guerri",
       "nascosto": false,
       "presentazione": "sequenza",
-      "didascalie": "Ombra: la figura e il suo profilo sul muro, da una fotografia di Moholy-Nagy\nSimmetria speculare e sovrapposizione\nRipetizione e innesto\nPositivo e negativo\nSimmetria speculare"
+      "didascalie": "Ombra: la figura e il suo profilo sul muro, da una fotografia di Moholy-Nagy\nSimmetria speculare e sovrapposizione\nRipetizione e innesto\nPositivo e negativo\nSimmetria speculare",
+      "anteprima_video": "/video/anteprime/moholy-oggetto.mp4"
     },
     {
       "titolo": "Grafiche per l'Accademia Albertina",
